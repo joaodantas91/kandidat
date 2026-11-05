@@ -446,7 +446,7 @@ Important form behaviors:
   - **Files:** `package.json`, `wxt.config.ts`.
   - **Criteria:** Produces clean `.zip` bundles ready for distribution with zero build warnings.
 
-- [ ] **TASK-45: One-Click Reset All Stored Profile & Extension Data with Confirmation**
+- [x] **TASK-45: One-Click Reset All Stored Profile & Extension Data with Confirmation**
   - **Goal:** Provide a secure "Clear All Data" action button inside the Danger Zone of Profile Settings with confirmation dialog, clearing local profile, settings, and detected state cleanly.
   - **Files:** `src/entrypoints/options/Options.svelte`, `src/entrypoints/options/profile/ProfileExportImport.svelte`.
   - **Criteria:** Confirmation modal prevents accidental data loss; resets storage to defaults; passes vitest.
