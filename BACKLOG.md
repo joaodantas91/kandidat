@@ -354,7 +354,7 @@ Important form behaviors:
   - **Files:** `src/entrypoints/options/ProfileManager.svelte`, `src/entrypoints/options/Options.svelte`, `src/styles/components.css`, `src/entrypoints/options/Options.test.ts`.
   - **Criteria:** All buttons share identical height, padding, and typography tokens; no mismatched `.reset-btn`; clear visual separation between form actions and backup actions; passes vitest and typecheck.
 
-- [ ] **TASK-34: Floating Quick Fill Bar Shadow DOM Styles & Theme Injection**
+- [x] **TASK-34: Floating Quick Fill Bar Shadow DOM Styles & Theme Injection**
   - **Goal:** Fix unstyled raw HTML / Times New Roman rendering of the floating quick fill bar by injecting encapsulated CSS design tokens and component styles into the Shadow DOM root.
   - **Files:** `src/entrypoints/floating.content.ts`, `src/lib/components/QuickFillBar.svelte`, `src/styles/tokens.css`.
   - **Criteria:** Floating bar renders with dark surface background, rounded corners, clean SVG icon, and token typography inside host ATS pages without host CSS interference; passes vitest and typecheck.
