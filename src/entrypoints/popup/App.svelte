@@ -5,10 +5,12 @@
   import { i18n, t } from '@/core/i18n';
   import { showToast } from '@/lib/toastStore';
   import Toast from '@/lib/Toast.svelte';
+  import ShortcutModal from '@/lib/components/ShortcutModal.svelte';
 
   type AutofillMessage = { type: 'KANDIDAT_TRIGGER_AUTOFILL' };
 
   let openOptionsPage = $state(false);
+  let shortcutModalOpen = $state(false);
   let profileName = $state('');
   let profileEmail = $state('');
   let hasProfile = $state(false);
@@ -63,9 +65,31 @@
     <button class="settings-btn" type="button" onclick="{handleSettingsClick}">
       {t('popup.settings_btn', 'Settings')}
     </button>
+    <button
+      class="shortcut-btn"
+      type="button"
+      title="{t('popup.shortcuts_title', 'Keyboard shortcuts')}"
+      aria-label="{t('popup.shortcuts_title', 'Keyboard shortcuts')}"
+      onclick="{() => (shortcutModalOpen = true)}"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 3h14v2H5zM4 7h16v10H4z" />
+      </svg>
+    </button>
   </header>
 
   <Toast />
+  <ShortcutModal open={shortcutModalOpen} onClose={() => (shortcutModalOpen = false)} />
 
   <main class="content">
     <section class="card profile-status">
@@ -177,6 +201,24 @@
   }
 
   .settings-btn:hover {
+    border-color: var(--color-border-hover);
+    color: var(--color-text-primary);
+  }
+
+  .shortcut-btn {
+    background: transparent;
+    border: 1px solid var(--color-border-default);
+    color: var(--color-text-secondary);
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--font-xs);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .shortcut-btn:hover {
     border-color: var(--color-border-hover);
     color: var(--color-text-primary);
   }

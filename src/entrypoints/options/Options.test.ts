@@ -191,4 +191,16 @@ describe('Options.svelte', () => {
 
     unmount(comp);
   });
+
+  it('renders a shortcuts trigger button in the header', async () => {
+    const comp = mount(Options, { target });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const shortcutBtn = target.querySelector('.shortcut-btn');
+    expect(shortcutBtn).not.toBeNull();
+    expect(shortcutBtn?.getAttribute('aria-label')).toContain('Keyboard shortcuts');
+    expect(target.querySelector('.shortcut-modal-overlay')).toBeNull();
+
+    unmount(comp);
+  });
 });

@@ -103,6 +103,37 @@ describe('popup entrypoint', () => {
     unmount(comp);
   });
 
+  it('renders a shortcuts trigger button in the header', async () => {
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    const comp = mount(App, { target });
+    await wait();
+
+    const shortcutBtn = target.querySelector('.shortcut-btn');
+    expect(shortcutBtn).not.toBeNull();
+    expect(shortcutBtn?.getAttribute('aria-label')).toContain('Keyboard shortcuts');
+    expect(target.querySelector('.shortcut-modal-overlay')).toBeNull();
+    unmount(comp);
+  });
+
+  it('clicking the shortcuts button opens the shortcut modal', async () => {
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    const comp = mount(App, { target });
+    await wait();
+
+    const shortcutBtn = target.querySelector('.shortcut-btn') as HTMLButtonElement;
+    shortcutBtn.click();
+    await wait();
+
+    expect(target.querySelector('[role="dialog"]')).not.toBeNull();
+    expect(target.textContent).toContain('Keyboard Shortcuts');
+    expect(target.textContent).toContain('Alt + Shift + F');
+    expect(target.textContent).toContain('Escape');
+    expect(target.textContent).toContain('Tab');
+    unmount(comp);
+  });
+
   it('does not render tracker elements', async () => {
     const target = document.createElement('div');
     document.body.appendChild(target);

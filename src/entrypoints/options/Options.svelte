@@ -13,6 +13,7 @@
   import { i18n } from '@/core/i18n';
   import ProfileManager from '@/entrypoints/options/ProfileManager.svelte';
   import Toast from '@/lib/Toast.svelte';
+  import ShortcutModal from '@/lib/components/ShortcutModal.svelte';
 
   import en from '@/locales/en/messages.json';
   import es from '@/locales/es/messages.json';
@@ -28,6 +29,7 @@
   let statusTimeout: ReturnType<typeof setTimeout> | undefined;
   let toastId: string | undefined;
   let language: 'auto' | 'en' | 'es' | 'pt' = $state('auto');
+  let shortcutModalOpen = $state(false);
 
   const t = $derived({
     header: locales[language === 'auto' ? 'en' : language].header,
@@ -121,6 +123,7 @@
 
 <div class="options-container">
   <Toast />
+  <ShortcutModal open={shortcutModalOpen} onClose={() => (shortcutModalOpen = false)} />
 
   <header>
     <div class="header-top">
@@ -144,6 +147,27 @@
           </select>
         </label>
       </div>
+      <button
+        class="shortcut-btn"
+        type="button"
+        title="Keyboard shortcuts"
+        aria-label="Keyboard shortcuts"
+        onclick="{() => (shortcutModalOpen = true)}"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 3h14v2H5zM4 7h16v10H4z" />
+        </svg>
+      </button>
     </div>
     <nav class="tabs" aria-label="Settings tabs">
       <button
@@ -364,6 +388,24 @@
   .language-label select:focus {
     outline: none;
     border-color: var(--color-border-focus);
+  }
+
+  .shortcut-btn {
+    background: transparent;
+    border: 1px solid var(--color-border-default);
+    color: var(--color-text-secondary);
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--font-xs);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .shortcut-btn:hover {
+    border-color: var(--color-border-hover);
+    color: var(--color-text-primary);
   }
 
   .status-banner {
