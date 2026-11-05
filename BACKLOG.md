@@ -401,7 +401,7 @@ Important form behaviors:
   - **Files:** `src/core/ats/workday.ts`, `src/entrypoints/floating.content.ts`.
   - **Criteria:** Detects step changes via DOM mutations, updates field detection state, and re-renders Quick Fill bar with accurate fillable field count; passes vitest.
 
-- [ ] **TASK-FIX-01: Fix Popup Sizing Dimensions and Shadow DOM Dark Theme in QuickFill Bar**
+- [x] **TASK-FIX-01: Fix Popup Sizing Dimensions and Shadow DOM Dark Theme in QuickFill Bar**
   - **Goal:** Resolve critical UI defects: (1) Add explicit dimensions (`width: 320px; min-height: 420px;`) to `src/entrypoints/popup/app.css` and `App.svelte` to prevent popup collapsing into a blank white box. (2) Encapsulate CSS variables under `:host` in `src/entrypoints/floating.content.ts` and ensure `.quickfill-bar` has solid dark background (`#181818`), token border, and dark text contrast so it does not render transparently over light page backgrounds.
   - **Files:** `src/entrypoints/popup/app.css`, `src/entrypoints/popup/App.svelte`, `src/entrypoints/floating.content.ts`, `src/lib/components/QuickFillBar.svelte`.
   - **Criteria:** Popup displays complete dark UI card with 320px width; Quick Fill floating bar renders on dark card with visible high-contrast typography; tests pass with exit code 0.
