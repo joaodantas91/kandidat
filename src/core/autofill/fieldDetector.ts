@@ -1,3 +1,8 @@
+import {
+  I18N_FIELD_DICTIONARY,
+  type SupportedLocale,
+} from './i18nFieldDictionary';
+
 export const FIELD_KEYS = ['fullName', 'email', 'phone', 'linkedin'] as const;
 
 export type FieldKey = (typeof FIELD_KEYS)[number];
@@ -16,44 +21,64 @@ type FieldRule = {
   exclude?: RegExp;
 };
 
-const FIELD_RULES: readonly FieldRule[] = [
-  {
-    key: 'fullName',
-    autocomplete: ['name'],
-    identifier:
-      /^(full name|name|nome|nome completo|candidate name|applicant name|your name)$/,
-    context:
-      /\b(full name|name|nome|nome completo|candidate name|applicant name)\b/,
-    exclude:
-      /\b(user name|username|company|organization|organisation|file|first name|last name|given name|family name|surname|middle name|maiden|nickname|display name|card|account|project|product)\b/,
-  },
-  {
-    key: 'email',
-    autocomplete: ['email'],
-    inputTypes: ['email'],
-    identifier:
-      /^(e mail|email|email address|candidate email|contact email|correio eletronico)$/,
-    context:
-      /\b(e mail|email|email address|candidate email|contact email|correio eletronico)\b/,
-  },
-  {
-    key: 'phone',
-    autocomplete: ['tel', 'tel-national'],
-    inputTypes: ['tel'],
-    identifier:
-      /^(phone|phone number|telephone|tel|mobile|mobile phone|cell|cell phone|celular|telefone|fone|whats app|whatsapp)$/,
-    context:
-      /\b(phone|phone number|telephone|tel|mobile|mobile phone|cell|cell phone|celular|telefone|fone|whats app|whatsapp)\b/,
-    exclude: /\b(fax|extension|ext)\b/,
-  },
-  {
-    key: 'linkedin',
-    autocomplete: ['linkedin'],
-    identifier:
-      /^(linked in|linkedin|linkedin url|linkedin profile|linkedin profile url)$/,
-    context: /\b(linked in|linkedin|linkedin url|linkedin profile)\b/,
-  },
-];
+// Compile rules dynamically across all supported locales (EN, ES, PT)
+function buildFieldRules(): readonly FieldRule[] {
+  const locales: SupportedLocale[] = ['en', 'es', 'pt'];
+
+  return FIELD_KEYS.map((key) => {
+    const exactTerms = new Set<string>();
+    const keywordTerms = new Set<string>();
+    const excludeTerms = new Set<string>();
+
+    for (const locale of locales) {
+      const dict = I18N_FIELD_DICTIONARY[locale][key];
+      dict.exact.forEach((term) => exactTerms.add(term));
+      dict.keywords.forEach((term) => keywordTerms.add(term));
+      dict.exclude.forEach((term) => excludeTerms.add(term));
+    }
+
+    const exactPattern = Array.from(exactTerms)
+      .sort((a, b) => b.length - a.length)
+      .map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('|');
+
+    const keywordPattern = Array.from(keywordTerms)
+      .sort((a, b) => b.length - a.length)
+      .map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('|');
+
+    const excludePattern = Array.from(excludeTerms)
+      .sort((a, b) => b.length - a.length)
+      .map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('|');
+
+    let autocomplete: readonly string[] | undefined;
+    let inputTypes: readonly string[] | undefined;
+
+    if (key === 'fullName') {
+      autocomplete = ['name'];
+    } else if (key === 'email') {
+      autocomplete = ['email'];
+      inputTypes = ['email'];
+    } else if (key === 'phone') {
+      autocomplete = ['tel', 'tel-national'];
+      inputTypes = ['tel'];
+    } else if (key === 'linkedin') {
+      autocomplete = ['linkedin'];
+    }
+
+    return {
+      key,
+      autocomplete,
+      inputTypes,
+      identifier: new RegExp(`^(${exactPattern})$`, 'i'),
+      context: new RegExp(`\\b(${keywordPattern || exactPattern})\\b`, 'i'),
+      exclude: excludePattern ? new RegExp(`\\b(${excludePattern})\\b`, 'i') : undefined,
+    };
+  });
+}
+
+const FIELD_RULES: readonly FieldRule[] = buildFieldRules();
 
 const UNSUPPORTED_INPUT_TYPES = new Set([
   'button',

@@ -3,6 +3,7 @@ import { WxtVitest } from 'wxt/testing/vitest-plugin';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 
 export default defineConfig({
+  cacheDir: '/tmp/vite-cache',
   plugins: [WxtVitest(), svelte()],
   resolve: {
     conditions: ['browser'],

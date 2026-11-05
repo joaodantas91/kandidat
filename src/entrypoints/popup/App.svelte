@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { getProfile } from '@/core/storage/storage';
+  import { getSettings } from '@/core/storage/settings';
+  import { i18n, t } from '@/core/i18n';
   import { showToast } from '@/lib/toastStore';
   import Toast from '@/lib/Toast.svelte';
 
@@ -39,17 +41,27 @@
     }
   }
 
-  onMount(loadProfile);
+  onMount(async () => {
+    try {
+      const settings = await getSettings();
+      if (settings?.language) {
+        i18n.init(settings.language);
+      }
+    } catch {
+      // Keep default locale
+    }
+    await loadProfile();
+  });
 </script>
 
 <div class="popup">
   <header class="header">
     <div class="brand">
       <span class="logo">K</span>
-      <h1 class="title">Kandidat</h1>
+      <h1 class="title">{t('popup.title', 'Kandidat')}</h1>
     </div>
     <button class="settings-btn" type="button" onclick="{handleSettingsClick}">
-      Settings
+      {t('popup.settings_btn', 'Settings')}
     </button>
   </header>
 
@@ -68,18 +80,18 @@
         <div class="profile-status-row">
           <span class="status-badge">
             <span class="status-dot" aria-hidden="true"></span>
-            Profile Ready
+            {t('popup.profile_ready', 'Profile Ready')}
           </span>
         <button class="edit-link" type="button" onclick="{handleSettingsClick}">
-          Edit profile
+          {t('popup.edit_profile', 'Edit profile')}
         </button>
         </div>
       {:else}
         <div class="profile-info empty">
-          <span class="profile-name">No profile configured</span>
+          <span class="profile-name">{t('popup.no_profile', 'No profile configured')}</span>
         </div>
         <button class="btn btn-secondary" type="button" onclick="{handleSettingsClick}">
-          Create Profile
+          {t('popup.create_profile', 'Create Profile')}
         </button>
       {/if}
     </section>
@@ -87,14 +99,14 @@
     <section class="card quickfill-status">
       <h2 class="section-title">Quick Fill</h2>
       {#if hasProfile}
-        <p class="quickfill-hint">Autofill application form on the active page.</p>
+        <p class="quickfill-hint">{t('popup.quickfill_hint', 'Autofill application form on the active page.')}</p>
         <button class="btn btn-primary" type="button" onclick="{handleTriggerAutofill}">
-          Fill Current Form
+          {t('popup.fill_btn', 'Fill Current Form')}
         </button>
       {:else}
-        <p class="quickfill-hint">Create profile to enable</p>
+        <p class="quickfill-hint">{t('popup.quickfill_hint_disabled', 'Create profile to enable')}</p>
         <button class="btn btn-secondary" type="button" disabled>
-          Fill Current Form
+          {t('popup.fill_btn', 'Fill Current Form')}
         </button>
       {/if}
     </section>

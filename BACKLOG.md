@@ -364,7 +364,7 @@ Important form behaviors:
   - **Files:** `src/entrypoints/popup/app.css`, `src/entrypoints/options/Options.svelte`.
   - **Criteria:** Add `scrollbar-gutter: stable` (and fallback `overflow-y: scroll`) to root container/HTML so content width remains identical across tab transitions; passes vitest and typecheck.
 
-- [ ] **TASK-25: Keyboard Hotkeys & Accessible Focus Ring Navigation**
+- [x] **TASK-25: Keyboard Hotkeys & Accessible Focus Ring Navigation**
   - **Goal:** Add keyboard shortcuts (e.g. `Alt+Shift+F` for quick autofill trigger, `Escape` to close modal/floating bar) and high-contrast accessible focus outlines for keyboard-only navigation.
   - **Files:** `src/entrypoints/floating.content.ts`, `src/lib/components/QuickFillBar.svelte`, `src/styles/components.css`.
   - **Criteria:** Keyboard shortcuts registered cleanly via browser commands API / keydown listeners; accessible focus ring styling across all inputs; unit tests verify event handlers with 100% pass rate.
@@ -376,17 +376,17 @@ Important form behaviors:
   - **Criteria:** Save button matches standard `.btn .btn-primary` height, padding, font-size, and focus outline; form actions layout aligns with `.form-actions` flex container; existing unit tests pass with zero regressions.
 
 
-- [ ] **TASK-27: Lever ATS Platform Adapter & Field Mapping Rules**
+- [x] **TASK-27: Lever ATS Platform Adapter & Field Mapping Rules**
   - **Goal:** Enable one-click autofill on Lever-hosted job application forms by mapping standard candidate profile fields to Lever DOM selectors and handling multi-step application flows.
   - **Files:** `src/core/autofill/adapters/lever.ts`, `src/core/autofill/fieldDetector.ts`, `src/entrypoints/floating.content.ts`.
   - **Criteria:** Detects Lever application pages, maps standard profile fields (name, email, phone, links, resume), triggers via Quick Fill Bar, passes unit tests with exit code 0.
 
-- [ ] **TASK-29: Multilingual ATS Form Field Detection Heuristics (EN, ES, PT)**
+- [x] **TASK-29: Multilingual ATS Form Field Detection Heuristics (EN, ES, PT)**
   - **Goal:** Expand `fieldDetector.ts` to detect and map job application input fields across English, Spanish, and Portuguese using diacritic-insensitive normalization and localized keyword dictionaries.
   - **Files:** `src/core/autofill/i18nFieldDictionary.ts`, `src/core/autofill/fieldDetector.ts`, `src/core/autofill/fieldDetector.test.ts`.
   - **Criteria:** Correctly identifies localized name, email, phone, CV, and link fields in EN, ES, and PT mock ATS DOMs with 100% test pass rate.
 
-- [ ] **TASK-30: Svelte 5 Reactive UI i18n Engine & Settings Language Selector**
+- [x] **TASK-30: Svelte 5 Reactive UI i18n Engine & Settings Language Selector**
   - **Goal:** Implement a zero-dependency Svelte 5 Rune-based localization engine supporting English, Spanish, and Portuguese with browser auto-detection and an instant language toggle in Profile Settings.
   - **Files:** `src/core/i18n/index.ts`, `src/core/i18n/locales/{en,es,pt}.json`, `src/entrypoints/options/Options.svelte`, `src/core/storage/settings.ts`.
   - **Criteria:** User can switch UI language in Settings dropdown; UI strings in Options and Popup update reactively without page reload; preference persists in storage.

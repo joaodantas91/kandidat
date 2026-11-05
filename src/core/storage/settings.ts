@@ -16,11 +16,13 @@ export const DEFAULT_BLACKLIST_KEYWORDS: string[] = [
 export interface Settings {
   blacklistKeywords: string[];
   autoFilterEnabled?: boolean;
+  language?: 'auto' | 'en' | 'es' | 'pt';
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   blacklistKeywords: DEFAULT_BLACKLIST_KEYWORDS,
   autoFilterEnabled: true,
+  language: 'auto',
 };
 
 const settings = storage.defineItem<Settings>('local:settings', {

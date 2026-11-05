@@ -7,6 +7,7 @@ import {
   getSettings,
   setSettings,
 } from '@/core/storage/settings';
+import { i18n } from '@/core/i18n';
 
 describe('Options.svelte', () => {
   let target: HTMLElement;
@@ -155,6 +156,38 @@ describe('Options.svelte', () => {
 
     const restored = await getSettings();
     expect(restored.blacklistKeywords).toContain('bootcamp');
+
+    unmount(comp);
+  });
+
+  it('updates language setting and triggers reactive updates', async () => {
+    const comp = mount(Options, { target });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const select = target.querySelector<HTMLSelectElement>('#lang-select')!;
+    expect(select).not.toBeNull();
+    expect(select.value).toBe('auto');
+
+    // Change to Spanish
+    select.value = 'es';
+    select.dispatchEvent(new Event('change'));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const updatedSettings = await getSettings();
+    expect(updatedSettings.language).toBe('es');
+    expect(i18n.locale).toBe('es');
+
+    const langLabel = target.querySelector('label[for="lang-select"]');
+    expect(langLabel?.textContent).toContain('Idioma:');
+
+    // Change to Portuguese
+    select.value = 'pt';
+    select.dispatchEvent(new Event('change'));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const ptSettings = await getSettings();
+    expect(ptSettings.language).toBe('pt');
+    expect(i18n.locale).toBe('pt');
 
     unmount(comp);
   });

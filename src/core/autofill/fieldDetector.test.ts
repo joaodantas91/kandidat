@@ -117,6 +117,56 @@ describe('detectFields()', () => {
     expect(fields.linkedin?.tagName).toBe('TEXTAREA');
   });
 
+  it('supports Spanish ATS form field names with diacritics', () => {
+    document.body.innerHTML = `
+      <form>
+        <label for="f-nom">Nombre y Apellidos</label>
+        <input id="f-nom" />
+
+        <label for="f-mail">Correo Electrónico</label>
+        <input id="f-mail" />
+
+        <label for="f-tel">Número de Teléfono</label>
+        <input id="f-tel" />
+
+        <label for="f-in">Perfil de LinkedIn</label>
+        <input id="f-in" />
+      </form>
+    `;
+
+    const fields = detectFields(document);
+
+    expect(fields.fullName?.id).toBe('f-nom');
+    expect(fields.email?.id).toBe('f-mail');
+    expect(fields.phone?.id).toBe('f-tel');
+    expect(fields.linkedin?.id).toBe('f-in');
+  });
+
+  it('supports Portuguese ATS form field names with diacritics', () => {
+    document.body.innerHTML = `
+      <form>
+        <label for="pt-nom">Nome Completo</label>
+        <input id="pt-nom" />
+
+        <label for="pt-mail">Endereço de E-mail</label>
+        <input id="pt-mail" />
+
+        <label for="pt-tel">Telefone Celular</label>
+        <input id="pt-tel" />
+
+        <label for="pt-in">Link do LinkedIn</label>
+        <input id="pt-in" />
+      </form>
+    `;
+
+    const fields = detectFields(document);
+
+    expect(fields.fullName?.id).toBe('pt-nom');
+    expect(fields.email?.id).toBe('pt-mail');
+    expect(fields.phone?.id).toBe('pt-tel');
+    expect(fields.linkedin?.id).toBe('pt-in');
+  });
+
   it('ignores hidden, disabled and non-fillable inputs', () => {
     document.body.innerHTML = `
       <input type="hidden" name="email" />

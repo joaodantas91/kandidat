@@ -3,6 +3,7 @@
   import { getProfile, setProfile, exportProfileJson, importProfileJson } from '@/core/storage/storage';
   import type { Profile } from '@/core/storage/storage';
   import { showToast } from '@/lib/toastStore';
+  import { t } from '@/core/i18n';
   import IdentitySection from './profile/IdentitySection.svelte';
   import LocationSection from './profile/LocationSection.svelte';
   import LinksSection from './profile/LinksSection.svelte';
@@ -46,7 +47,7 @@
       profile = parseProfileFormData(new FormData(form));
       await setProfile(profile);
       isDirty = false;
-      showToast('Profile saved successfully', 'success');
+      showToast(t('profile.saved_toast', 'Profile saved successfully'), 'success');
     } finally {
       isSaving = false;
     }
@@ -99,14 +100,14 @@
         class="btn btn-primary"
         disabled={!isDirty || isSaving}
       >
-        {isSaving ? 'Saving...' : 'Save Profile'}
+        {isSaving ? 'Saving...' : t('profile.save_profile', 'Save Profile')}
       </button>
       <button
         type="button"
         class="btn btn-secondary"
         onclick={handleReset}
       >
-        Reset Changes
+        {t('profile.reset_profile', 'Reset Changes')}
       </button>
     </div>
     <div class="action-group">
