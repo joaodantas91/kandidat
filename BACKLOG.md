@@ -436,7 +436,7 @@ Important form behaviors:
   - **Files:** `src/lib/Toast.svelte`, `src/lib/toastStore.ts`, `src/lib/Toast.test.ts`.
   - **Criteria:** Complies with WCAG 2.2 reduced-motion guidelines; unit tests verify accessibility attributes and dismiss handlers.
 
-- [ ] **TASK-43: Floating Quick Fill Bar Drag-to-Reposition & Boundary Clamping**
+- [x] **TASK-43: Floating Quick Fill Bar Drag-to-Reposition & Boundary Clamping**
   - **Goal:** Allow candidates to drag the Quick Fill bar to any comfortable position on dense ATS pages, clamping to viewport boundaries and persisting position in local storage.
   - **Files:** `src/lib/components/QuickFillBar.svelte`, `src/entrypoints/floating.content.ts`.
   - **Criteria:** Smooth mouse/touch drag handlers with boundary clamping; persists coordinates; unit tests cover reposition calculations.
