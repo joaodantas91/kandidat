@@ -461,7 +461,7 @@ Important form behaviors:
   - **Files:** `src/entrypoints/popup/App.svelte`, `src/core/ats/platform.ts`.
   - **Criteria:** Correctly displays ATS badge based on active tab URL; unit tests verify portal detection pill rendering.
 
-- [ ] **TASK-48: Options Page Tab Indicator Sliding Transition & Active Underline**
+- [x] **TASK-48: Options Page Tab Indicator Sliding Transition & Active Underline**
   - **Goal:** Add sleek, animated active underline tab transition (`transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)`) matching modern dark web dashboards.
   - **Files:** `src/entrypoints/options/Options.svelte`.
   - **Criteria:** Smooth indicator sliding without layout shift; respects `prefers-reduced-motion`; passes vitest.
