@@ -10,8 +10,14 @@
     type Settings,
   } from '@/core/storage/settings';
   import { showToast, dismissToast, toasts } from '@/lib/toastStore';
-import ProfileManager from '@/entrypoints/options/ProfileManager.svelte';
-import Toast from '@/lib/Toast.svelte';
+  import ProfileManager from '@/entrypoints/options/ProfileManager.svelte';
+  import Toast from '@/lib/Toast.svelte';
+
+  import en from '@/locales/en/messages.json';
+  import es from '@/locales/es/messages.json';
+  import pt from '@/locales/pt/messages.json';
+
+  const locales = { en, es, pt };
 
   let activeTab: 'keywords' | 'profile' = $state('keywords');
   let keywords: string[] = $state([]);
@@ -20,6 +26,32 @@ import Toast from '@/lib/Toast.svelte';
   let statusMessage: string = $state('');
   let statusTimeout: ReturnType<typeof setTimeout> | undefined;
   let toastId: string | undefined;
+  let language: 'en' | 'es' | 'pt' = $state('en');
+
+  const t = $derived({
+    header: locales[language].header,
+    subtitle: locales[language].subtitle,
+    section_keyword: locales[language].section_keywords,
+    description: locales[language].description,
+    toggle_label: locales[language].toggle_label,
+    placeholder: locales[language].placeholder,
+    add_filter: locales[language].add_filter,
+    reset_defaults: locales[language].reset_defaults,
+    empty_state: locales[language].empty_state,
+    keywords_aria_label: locales[language].keywords_aria_label,
+    remove_keyword: locales[language].remove_keyword,
+    status_already_exists: locales[language].status_already_exists,
+    status_added: locales[language].status_added,
+    status_removed: locales[language].status_removed,
+    status_auto_filter_enabled: locales[language].status_auto_filter_enabled,
+    status_auto_filter_disabled: locales[language].status_auto_filter_disabled,
+    status_settings_saved: locales[language].status_settings_saved,
+    status_reset_defaults: locales[language].status_reset_defaults,
+  });
+
+  function setLanguage(lang: 'en' | 'es' | 'pt') {
+    language = lang;
+  }
 
   function showStatus(msg: string) {
     statusMessage = msg;
@@ -33,11 +65,9 @@ import Toast from '@/lib/Toast.svelte';
     toastId = showToast(msg, type);
   }
 
-  onMount(async () => {
-    const settings = await getSettings();
-    keywords = settings.blacklistKeywords ?? [...DEFAULT_BLACKLIST_KEYWORDS];
-    autoFilterEnabled = settings.autoFilterEnabled ?? true;
-  });
+  function interpolate(msg: string, keyword: string): string {
+    return msg.replace('${keyword}', keyword);
+  }
 
   async function handleAddKeyword(event: SubmitEvent) {
     event.preventDefault();
@@ -45,18 +75,18 @@ import Toast from '@/lib/Toast.svelte';
     if (!trimmed) return;
 
     if (keywords.includes(trimmed)) {
-      showStatus(`"${trimmed}" is already in the filter list`);
+      showStatus(interpolate(t.status_already_exists, trimmed));
       return;
     }
 
     keywords = await addBlacklistKeyword(trimmed);
     newKeywordInput = '';
-    showStatus(`Added "${trimmed}" to blacklist`);
+    showStatus(interpolate(t.status_added, trimmed));
   }
 
   async function handleRemoveKeyword(kw: string) {
     keywords = await removeBlacklistKeyword(kw);
-    showStatus(`Removed "${kw}"`);
+    showStatus(interpolate(t.status_removed, kw));
   }
 
   async function handleToggleAutoFilter() {
@@ -66,7 +96,7 @@ import Toast from '@/lib/Toast.svelte';
       autoFilterEnabled,
     });
     showStatus(
-      autoFilterEnabled ? 'Auto-filter enabled' : 'Auto-filter disabled',
+      autoFilterEnabled ? t.status_auto_filter_enabled : t.status_auto_filter_disabled,
     );
   }
 
@@ -74,37 +104,57 @@ import Toast from '@/lib/Toast.svelte';
     const res = await resetSettings();
     keywords = [...res.blacklistKeywords];
     autoFilterEnabled = res.autoFilterEnabled ?? true;
-    showToastMessage('Settings saved', 'success');
-    showStatus('Reset keywords to defaults');
+    showToastMessage(t.status_settings_saved, 'success');
+    showStatus(t.status_reset_defaults);
   }
+
+  onMount(async () => {
+    const settings = await getSettings();
+    keywords = settings.blacklistKeywords ?? [...DEFAULT_BLACKLIST_KEYWORDS];
+    autoFilterEnabled = settings.autoFilterEnabled ?? true;
+  });
 </script>
 
 <div class="options-container">
   <Toast />
 
   <header>
-    <h1>Kandidat Options</h1>
-    <p class="subtitle">Customize job feed filters & candidate profile</p>
+    <h1>{t.header}</h1>
+    <p class="subtitle">{t.subtitle}</p>
+    <nav class="tabs" aria-label="Settings tabs">
+      <button
+        type="button"
+        class="tab-btn"
+        class:active={activeTab === 'keywords'}
+        onclick={() => (activeTab = 'keywords')}
+      >
+        {t.section_keyword} ({keywords.length})
+      </button>
+      <button
+        type="button"
+        class="tab-btn"
+        class:active={activeTab === 'profile'}
+        onclick={() => (activeTab = 'profile')}
+      >
+        Profile Settings
+      </button>
+    </nav>
+    <div class="language-selector">
+      <label class="language-label" for="language-select">Language
+        <select
+          id="language-select"
+          bind:value={language}
+          onchange={(e) =>
+            setLanguage((e.target as HTMLSelectElement).value as 'en' | 'es' | 'pt')
+          }
+        >
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+          <option value="pt">PT</option>
+        </select>
+      </label>
+    </div>
   </header>
-
-  <nav class="tabs" aria-label="Settings tabs">
-    <button
-      type="button"
-      class="tab-btn"
-      class:active={activeTab === 'keywords'}
-      onclick={() => (activeTab = 'keywords')}
-    >
-      Keyword Filters ({keywords.length})
-    </button>
-    <button
-      type="button"
-      class="tab-btn"
-      class:active={activeTab === 'profile'}
-      onclick={() => (activeTab = 'profile')}
-    >
-      Profile Settings
-    </button>
-  </nav>
 
   {#if statusMessage}
     <div class="status-banner" role="status">
@@ -115,10 +165,9 @@ import Toast from '@/lib/Toast.svelte';
   <main class="tab-content">
     {#if activeTab === 'keywords'}
       <section class="section" aria-labelledby="keywords-heading">
-        <h2 id="keywords-heading">LinkedIn Job Filter Keywords</h2>
+        <h2 id="keywords-heading">{t.section_keyword}</h2>
         <p class="description">
-          Posts and job postings containing any of these keywords will be
-          automatically hidden from your LinkedIn feed and search results.
+          {t.description}
         </p>
 
         <div class="toggle-row">
@@ -129,19 +178,19 @@ import Toast from '@/lib/Toast.svelte';
               checked={autoFilterEnabled}
               onchange={handleToggleAutoFilter}
             />
-            <span>Enable LinkedIn job feed auto-filtering</span>
+            <span>{t.toggle_label}</span>
           </label>
         </div>
 
         <form class="add-keyword-form" onsubmit={handleAddKeyword}>
           <input
             type="text"
-            placeholder="Add keyword or company..."
+            placeholder={t.placeholder}
             bind:value={newKeywordInput}
             aria-label="New keyword to blacklist"
             class="input-field"
           />
-          <button type="submit" class="btn btn-primary btn-sm">Add Filter</button>
+          <button type="submit" class="btn btn-primary btn-sm">{t.add_filter}</button>
         </form>
 
         <div class="keywords-header">
@@ -151,16 +200,16 @@ import Toast from '@/lib/Toast.svelte';
               : 's'}</span
           >
           <button type="button" class="btn btn-secondary btn-sm" onclick={handleResetDefaults}>
-            Reset to Defaults
+            {t.reset_defaults}
           </button>
         </div>
 
         {#if keywords.length === 0}
           <p class="empty-state">
-            No blacklist keywords configured. Add one above.
+            {t.empty_state}
           </p>
         {:else}
-          <ul class="keywords-list" aria-label="Active blacklist keywords">
+          <ul class="keywords-list" aria-label={t.keywords_aria_label}>
             {#each keywords as kw}
               <li class="keyword-tag">
                 <span class="keyword-text">{kw}</span>
@@ -216,6 +265,9 @@ import Toast from '@/lib/Toast.svelte';
     margin-bottom: var(--space-5);
     border-bottom: 1px solid var(--color-border-subtle);
     padding-bottom: var(--space-3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
   h1 {
@@ -259,6 +311,32 @@ import Toast from '@/lib/Toast.svelte';
     background: var(--color-bg-elevated);
     color: var(--color-text-primary);
     border: 1px solid var(--color-text-primary);
+  }
+
+  .language-selector {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .language-label {
+    font-size: var(--font-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .language-label select {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-sm);
+    background: var(--color-bg-input);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+
+  .language-label select:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
   }
 
   .status-banner {

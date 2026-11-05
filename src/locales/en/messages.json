@@ -1,0 +1,20 @@
+{
+  "header": "Kandidat Options",
+  "subtitle": "Customize job feed filters & candidate profile",
+  "section_keywords": "LinkedIn Job Filter Keywords",
+  "description": "Posts and job postings containing any of these keywords will be automatically hidden from your LinkedIn feed and search results.",
+  "toggle_label": "Enable LinkedIn job feed auto-filtering",
+  "placeholder": "Add keyword or company...",
+  "add_filter": "Add Filter",
+  "reset_defaults": "Reset to Defaults",
+  "empty_state": "No blacklist keywords configured. Add one above.",
+  "keywords_aria_label": "Active blacklist keywords",
+  "remove_keyword": "Remove",
+  "status_already_exists": "\"${keyword}\" is already in the filter list",
+  "status_added": "Added \"${keyword}\" to blacklist",
+  "status_removed": "Removed \"${keyword}\"",
+  "status_auto_filter_enabled": "Auto-filter enabled",
+  "status_auto_filter_disabled": "Auto-filter disabled",
+  "status_settings_saved": "Settings saved",
+  "status_reset_defaults": "Reset keywords to defaults"
+}

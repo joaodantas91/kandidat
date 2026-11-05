@@ -1,0 +1,20 @@
+{
+  "header": "Opções do Kandidat",
+  "subtitle": "Personalizar filtros de feed de vagas e perfil de candidato",
+  "section_keywords": "Palavras-chave de filtro de LinkedIn",
+  "description": "Publicações e postagens de emprego contendo alguma dessas palavras-chave serão ocultadas automaticamente do seu feed do LinkedIn e dos resultados de busca.",
+  "toggle_label": "Habilitar filtragem automática de vagas do LinkedIn",
+  "placeholder": "Adicionar palavra-chave ou empresa...",
+  "add_filter": "Adicionar filtro",
+  "reset_defaults": "Restaurar padrões",
+  "empty_state": "Nenhuma palavra-chave de blacklist configurada. Adicione uma acima.",
+  "keywords_aria_label": "Palavras-chave de blacklist ativas",
+  "remove_keyword": "Remover",
+  "status_already_exists": "\"${keyword}\" já está na lista de filtros",
+  "status_added": "\"${keyword}\" foi adicionado à blacklist",
+  "status_removed": "\"${keyword}\" foi removido",
+  "status_auto_filter_enabled": "Filtragem automática ativada",
+  "status_auto_filter_disabled": "Filtragem automática desativada",
+  "status_settings_saved": "Configurações salvas",
+  "status_reset_defaults": "Palavras-chave restauradas aos padrões"
+}
