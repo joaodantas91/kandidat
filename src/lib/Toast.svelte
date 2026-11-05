@@ -1,5 +1,17 @@
 <script lang="ts">
-  import { toasts, dismissToast } from '@/lib/toastStore';
+  import { onMount, onDestroy } from 'svelte';
+  import { toasts, dismissToast, dismissAllToasts } from '@/lib/toastStore';
+
+  function onEscape(e: KeyboardEvent) {
+    if (e.key === 'Escape') {
+      dismissAllToasts();
+    }
+  }
+
+  onMount(() => {
+    window.addEventListener('keydown', onEscape);
+    return () => window.removeEventListener('keydown', onEscape);
+  });
 </script>
 
 <div class="toast-container" aria-live="polite" aria-atomic="true">
@@ -47,10 +59,23 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    min-width: 240px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    animation: slideIn 0.3s ease-out;
+  min-width: 240px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+    opacity: 1;
   }
+}
+
+@media (prefers-contrast: high), (forced-colors: active) {
+  .toast {
+    border: 2px solid var(--color-border-focus);
+  }
+}
 
   .toast-info {
     border-left: 3px solid var(--color-info);

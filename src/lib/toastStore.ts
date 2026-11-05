@@ -29,4 +29,8 @@ export function dismissToast(id: string) {
   }
 }
 
+export function dismissAllToasts() {
+  toasts.length = 0;
+}
+
 export { toasts };
