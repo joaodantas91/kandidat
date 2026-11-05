@@ -456,7 +456,7 @@ Important form behaviors:
   - **Files:** `src/entrypoints/popup/App.svelte`, `src/styles/components.css`.
   - **Criteria:** High contrast tokens; smooth animation with reduced-motion support; passes vitest.
 
-- [ ] **TASK-47: Dynamic ATS Detection Badge & Current Portal Status Pill in Popup**
+- [x] **TASK-47: Dynamic ATS Detection Badge & Current Portal Status Pill in Popup**
   - **Goal:** In the popup header, show an active detection pill indicating whether the active tab is an ATS portal (e.g. `Lever`, `Greenhouse`, `Workday`, or `General Form`), giving immediate user context.
   - **Files:** `src/entrypoints/popup/App.svelte`, `src/core/ats/platform.ts`.
   - **Criteria:** Correctly displays ATS badge based on active tab URL; unit tests verify portal detection pill rendering.
