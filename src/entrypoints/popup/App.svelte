@@ -3,7 +3,6 @@
   import { getProfile } from '@/core/storage/storage';
   import { getSettings } from '@/core/storage/settings';
   import { i18n, t } from '@/core/i18n';
-  import { showToast } from '@/lib/toastStore';
   import Toast from '@/lib/Toast.svelte';
   import ShortcutModal from '@/lib/components/ShortcutModal.svelte';
 
@@ -14,6 +13,9 @@
   let profileName = $state('');
   let profileEmail = $state('');
   let hasProfile = $state(false);
+  let showSuccessPill = $state(false);
+  let filledCount = $state(0);
+  let successPillTimer: ReturnType<typeof setTimeout> | null = null;
 
   function handleSettingsClick() {
     openOptionsPage = true;
@@ -21,13 +23,22 @@
   }
 
   async function handleTriggerAutofill() {
+    if (successPillTimer) {
+      clearTimeout(successPillTimer);
+      successPillTimer = null;
+    }
+    filledCount += 1;
+    showSuccessPill = true;
     try {
       const message: AutofillMessage = { type: 'KANDIDAT_TRIGGER_AUTOFILL' };
       await browser.runtime.sendMessage(message);
     } catch {
       // No content script listener; autofill still handled locally by content script.
     }
-    showToast('Autofill triggered', 'success');
+    successPillTimer = setTimeout(() => {
+      showSuccessPill = false;
+      successPillTimer = null;
+    }, 3000);
   }
 
   async function loadProfile() {
@@ -127,6 +138,24 @@
         <button class="btn btn-primary" type="button" onclick="{handleTriggerAutofill}">
           {t('popup.fill_btn', 'Fill Current Form')}
         </button>
+        {#if showSuccessPill}
+          <div class="success-pill" role="status" aria-live="polite">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>{filledCount} field{filledCount === 1 ? '' : 's'} filled</span>
+          </div>
+        {/if}
       {:else}
         <p class="quickfill-hint">{t('popup.quickfill_hint_disabled', 'Create profile to enable')}</p>
         <button class="btn btn-secondary" type="button" disabled>
@@ -312,5 +341,35 @@
     font-size: var(--font-sm);
     color: var(--color-text-secondary);
     margin: 0;
+  }
+
+  .success-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    background: var(--color-success);
+    color: var(--color-bg-canvas);
+    border-radius: var(--radius-sm);
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--font-sm);
+    font-weight: 600;
+    animation: successPillSlide 200ms ease-out forwards;
+  }
+
+  @keyframes successPillSlide {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .success-pill {
+      animation: none;
+    }
   }
 </style>

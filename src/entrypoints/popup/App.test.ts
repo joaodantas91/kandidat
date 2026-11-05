@@ -92,6 +92,34 @@ describe('popup entrypoint', () => {
     unmount(comp);
   });
 
+  it('shows success pill with filled field counter and auto-resets after 3s', async () => {
+    await setProfile({
+      name: 'John Doe',
+      email: 'john@example.com',
+      schemaVersion: 2,
+    });
+
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    const comp = mount(App, { target });
+    await wait();
+
+    const fillBtn = target.querySelector('.quickfill-status .btn-primary') as HTMLButtonElement;
+    fillBtn.click();
+    await wait();
+    const pill = target.querySelector('.success-pill');
+    expect(pill).not.toBeNull();
+    expect(pill?.textContent).toContain('1 field filled');
+
+    fillBtn.click();
+    await wait();
+    expect(target.querySelector('.success-pill')?.textContent).toContain('2 fields filled');
+
+    await new Promise((resolve) => setTimeout(resolve, 3100));
+    expect(target.querySelector('.success-pill')).toBeNull();
+    unmount(comp);
+  });
+
   it('clicking Settings calls browser.runtime.openOptionsPage', async () => {
     const target = document.createElement('div');
     document.body.appendChild(target);
