@@ -1,0 +1,44 @@
+{
+  "settings": {
+    "title": "Configurações",
+    "language": "Idioma",
+    "language_auto": "Detecção automática (Navegador)",
+    "language_en": "English",
+    "language_es": "Español",
+    "language_pt": "Português",
+    "tab_keywords": "Filtros de Palavras-chave",
+    "tab_profile": "Configurações do Perfil",
+    "save": "Salvar",
+    "saved": "Salvo com sucesso",
+    "reset": "Restaurar padrões"
+  },
+  "keywords": {
+    "title": "Palavras-chave Bloqueadas",
+    "subtitle": "Oculte posts irrelevantes e vagas de baixa qualidade no feed do LinkedIn.",
+    "placeholder": "Adicionar palavra-chave para bloquear...",
+    "add_btn": "Adicionar",
+    "empty": "Nenhuma palavra-chave adicionada ainda.",
+    "auto_filter": "Ativar filtragem automática no feed"
+  },
+  "profile": {
+    "title": "Perfil do Candidato",
+    "save_profile": "Salvar Perfil",
+    "reset_profile": "Redefinir Alterações",
+    "export": "Exportar Perfil (JSON)",
+    "import": "Importar Perfil (JSON)",
+    "saved_toast": "Perfil salvo com sucesso"
+  },
+  "popup": {
+    "title": "Kandidat",
+    "status_ready": "Pronto",
+    "profile_ready": "Perfil Pronto",
+    "status_incomplete": "Perfil Incompleto",
+    "no_profile": "Nenhum perfil configurado",
+    "create_profile": "Criar Perfil",
+    "fill_btn": "Preencher Formulário Atual",
+    "settings_btn": "Configurações",
+    "edit_profile": "Editar perfil",
+    "quickfill_hint": "Preencher formulário de candidatura na página ativa.",
+    "quickfill_hint_disabled": "Crie um perfil para habilitar"
+  }
+}

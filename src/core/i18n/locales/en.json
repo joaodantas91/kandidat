@@ -1,0 +1,44 @@
+{
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "language_auto": "Auto-detect (Browser)",
+    "language_en": "English",
+    "language_es": "Español",
+    "language_pt": "Português",
+    "tab_keywords": "Keywords Filters",
+    "tab_profile": "Profile Settings",
+    "save": "Save",
+    "saved": "Saved successfully",
+    "reset": "Reset to Defaults"
+  },
+  "keywords": {
+    "title": "Blacklist Keywords",
+    "subtitle": "Hide noisy posts and low-quality job listings on LinkedIn feed.",
+    "placeholder": "Add keyword to block...",
+    "add_btn": "Add",
+    "empty": "No keywords added yet.",
+    "auto_filter": "Enable automatic filtering on feed"
+  },
+  "profile": {
+    "title": "Candidate Profile",
+    "save_profile": "Save Profile",
+    "reset_profile": "Reset Changes",
+    "export": "Export Profile (JSON)",
+    "import": "Import Profile (JSON)",
+    "saved_toast": "Profile saved successfully"
+  },
+  "popup": {
+    "title": "Kandidat",
+    "status_ready": "Ready",
+    "profile_ready": "Profile Ready",
+    "status_incomplete": "Incomplete Profile",
+    "no_profile": "No profile configured",
+    "create_profile": "Create Profile",
+    "fill_btn": "Fill Current Form",
+    "settings_btn": "Settings",
+    "edit_profile": "Edit profile",
+    "quickfill_hint": "Autofill application form on the active page.",
+    "quickfill_hint_disabled": "Create profile to enable"
+  }
+}
