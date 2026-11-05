@@ -3,6 +3,8 @@
   import { getProfile } from '@/core/storage/storage';
   import { getSettings } from '@/core/storage/settings';
   import { i18n, t } from '@/core/i18n';
+  import { detectAts } from '@/core/ats/platform';
+  import type { AtsPlatform } from '@/core/ats/types';
   import Toast from '@/lib/Toast.svelte';
   import ShortcutModal from '@/lib/components/ShortcutModal.svelte';
 
@@ -16,6 +18,35 @@
   let showSuccessPill = $state(false);
   let filledCount = $state(0);
   let successPillTimer: ReturnType<typeof setTimeout> | null = null;
+  let atsLabel = $state<'Lever' | 'Greenhouse' | 'Workday' | 'Web Form'>('Web Form');
+
+  function atsDisplayName(platform: AtsPlatform | null): 'Lever' | 'Greenhouse' | 'Workday' | 'Web Form' {
+    switch (platform) {
+      case 'lever':
+        return 'Lever';
+      case 'greenhouse':
+        return 'Greenhouse';
+      case 'workday':
+        return 'Workday';
+      default:
+        return 'Web Form';
+    }
+  }
+
+  async function detectActiveTabAts() {
+    try {
+      const tabs = await browser.tabs.query({ active: true, currentWindow: true });
+      const url = tabs[0]?.url;
+      if (!url) {
+        atsLabel = 'Web Form';
+        return;
+      }
+      const adapter = detectAts(url);
+      atsLabel = atsDisplayName(adapter?.platform ?? null);
+    } catch {
+      atsLabel = 'Web Form';
+    }
+  }
 
   function handleSettingsClick() {
     openOptionsPage = true;
@@ -64,6 +95,7 @@
       // Keep default locale
     }
     await loadProfile();
+    await detectActiveTabAts();
   });
 </script>
 
@@ -72,6 +104,15 @@
     <div class="brand">
       <span class="logo">K</span>
       <h1 class="title">{t('popup.title', 'Kandidat')}</h1>
+      {#if atsLabel}
+        <span
+          class="ats-badge"
+          aria-label="ATS: {atsLabel}"
+          aria-hidden="true"
+        >
+          {atsLabel}
+        </span>
+      {/if}
     </div>
     <button class="settings-btn" type="button" onclick="{handleSettingsClick}">
       {t('popup.settings_btn', 'Settings')}
@@ -321,6 +362,20 @@
     height: 6px;
     border-radius: 50%;
     background: var(--color-text-primary);
+  }
+
+  .ats-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-sm);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-left: var(--space-2);
   }
 
   .edit-link {

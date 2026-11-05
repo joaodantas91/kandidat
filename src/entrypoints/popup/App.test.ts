@@ -12,6 +12,9 @@ describe('popup entrypoint', () => {
     document.body.innerHTML = '';
     browser.runtime.openOptionsPage = vi.fn();
     browser.runtime.sendMessage = vi.fn();
+    browser.tabs = {
+      query: vi.fn().mockResolvedValue([{ url: 'https://example.com' }]),
+    } as unknown as typeof browser.tabs;
   });
 
   it('renders header, title, and a single settings button', async () => {
@@ -173,6 +176,66 @@ describe('popup entrypoint', () => {
     expect(target.querySelector('.application-card')).toBeNull();
     expect(target.querySelector('.add-form')).toBeNull();
     expect(target.textContent).not.toContain('Application Tracker');
+    unmount(comp);
+  });
+
+  it('renders Web Form ATS badge for a non-ATS tab', async () => {
+    browser.tabs = {
+      query: vi.fn().mockResolvedValue([{ url: 'https://example.com' }]),
+    } as unknown as typeof browser.tabs;
+
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    const comp = mount(App, { target });
+    await wait();
+    const badge = target.querySelector('.ats-badge');
+    expect(badge).not.toBeNull();
+    expect(badge?.textContent).toContain('Web Form');
+    unmount(comp);
+  });
+
+  it('renders Lever ATS badge for a lever tab', async () => {
+    browser.tabs = {
+      query: vi.fn().mockResolvedValue([{ url: 'https://jobs.lever.co/company/abc' }]),
+    } as unknown as typeof browser.tabs;
+
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    const comp = mount(App, { target });
+    await wait();
+    const badge = target.querySelector('.ats-badge');
+    expect(badge).not.toBeNull();
+    expect(badge?.textContent).toContain('Lever');
+    unmount(comp);
+  });
+
+  it('renders Greenhouse ATS badge for a greenhouse tab', async () => {
+    browser.tabs = {
+      query: vi.fn().mockResolvedValue([{ url: 'https://boards.greenhouse.io/company/abc' }]),
+    } as unknown as typeof browser.tabs;
+
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    const comp = mount(App, { target });
+    await wait();
+    const badge = target.querySelector('.ats-badge');
+    expect(badge).not.toBeNull();
+    expect(badge?.textContent).toContain('Greenhouse');
+    unmount(comp);
+  });
+
+  it('renders Workday ATS badge for a workday tab', async () => {
+    browser.tabs = {
+      query: vi.fn().mockResolvedValue([{ url: 'https://mycompany.myworkdayjobs.com/en-US/abc' }]),
+    } as unknown as typeof browser.tabs;
+
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    const comp = mount(App, { target });
+    await wait();
+    const badge = target.querySelector('.ats-badge');
+    expect(badge).not.toBeNull();
+    expect(badge?.textContent).toContain('Workday');
     unmount(comp);
   });
 });

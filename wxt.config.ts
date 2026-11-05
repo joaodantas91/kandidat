@@ -5,7 +5,7 @@ export default defineConfig({
   srcDir: 'src',
   modules: ['@wxt-dev/module-svelte'],
   manifest: {
-    permissions: ['storage'],
+    permissions: ['storage', 'tabs'],
     options_ui: {
       open_in_tab: true,
     },
