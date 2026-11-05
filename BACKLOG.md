@@ -416,7 +416,7 @@ Important form behaviors:
   - **Files:** `wxt.config.ts`, `package.json`.
   - **Criteria:** `wxt build` runs cleanly with exit code 0, emitting valid `.output/chrome-mv3` package.
 
-- [ ] **TASK-39: Workday & Greenhouse Job Title & Company Dynamic Context Extraction**
+- [x] **TASK-39: Workday & Greenhouse Job Title & Company Dynamic Context Extraction**
   - **Goal:** Extract real-time target company name and job title from the host DOM on Lever, Greenhouse, and Workday application pages to populate AI context and match field mapping hints.
   - **Files:** `src/core/ats/jobContext.ts`, `src/entrypoints/floating.content.ts`, `src/core/ats/jobContext.test.ts`.
   - **Criteria:** Dynamically reads page heading/metadata for company and job title, passes to Quick Fill bar preview; vitest tests pass 100%.
