@@ -200,11 +200,6 @@ import Toast from '@/lib/Toast.svelte';
     scrollbar-color: var(--color-border-default) var(--color-bg-canvas);
   }
 
-  :global(body) {
-    scrollbar-gutter: stable;
-    overflow-y: scroll;
-  }
-
   .options-container {
     max-width: 640px;
     width: 100%;
