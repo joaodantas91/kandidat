@@ -391,7 +391,7 @@ Important form behaviors:
   - **Files:** `src/core/i18n/index.ts`, `src/core/i18n/locales/{en,es,pt}.json`, `src/entrypoints/options/Options.svelte`, `src/core/storage/settings.ts`.
   - **Criteria:** User can switch UI language in Settings dropdown; UI strings in Options and Popup update reactively without page reload; preference persists in storage.
 
-- [ ] **TASK-36: Greenhouse ATS Multi-Tier Question Heuristics & Radio Field Matching**
+- [x] **TASK-36: Greenhouse ATS Multi-Tier Question Heuristics & Radio Field Matching**
   - **Goal:** Expand Greenhouse adapter (`src/core/ats/greenhouse.ts`) to handle complex multi-tiered custom questions (EEO radio groups, custom demographic selects, and file attachment fallback triggers) ensuring native change events are fired.
   - **Files:** `src/core/ats/greenhouse.ts`, `src/core/ats/greenhouse.test.ts`, `tests/fixtures/greenhouse-form.html`.
   - **Criteria:** Correctly maps and selects matching radio and dropdown options without altering untracked custom questions; vitest tests pass with 100% exit code 0.
