@@ -396,7 +396,7 @@ Important form behaviors:
   - **Files:** `src/core/ats/greenhouse.ts`, `src/core/ats/greenhouse.test.ts`, `tests/fixtures/greenhouse-form.html`.
   - **Criteria:** Correctly maps and selects matching radio and dropdown options without altering untracked custom questions; vitest tests pass with 100% exit code 0.
 
-- [ ] **TASK-37: Workday ATS Dynamic Step Navigation & Multi-Page Field Rescan**
+- [x] **TASK-37: Workday ATS Dynamic Step Navigation & Multi-Page Field Rescan**
   - **Goal:** Implement dynamic mutation and URL watchers on Workday application pages (`/apply/`, `/myworkdayjobs.com`) to re-trigger field detection and Quick Fill injection across wizard steps without requiring manual page reload.
   - **Files:** `src/core/ats/workday.ts`, `src/entrypoints/floating.content.ts`.
   - **Criteria:** Detects step changes via DOM mutations, updates field detection state, and re-renders Quick Fill bar with accurate fillable field count; passes vitest.
