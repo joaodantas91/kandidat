@@ -7,6 +7,7 @@ import {
   getSettings,
   setSettings,
 } from '@/core/storage/settings';
+import { getProfile, setProfile } from '@/core/storage/storage';
 import { i18n } from '@/core/i18n';
 
 describe('Options.svelte', () => {
@@ -200,6 +201,68 @@ describe('Options.svelte', () => {
     expect(shortcutBtn).not.toBeNull();
     expect(shortcutBtn?.getAttribute('aria-label')).toContain('Keyboard shortcuts');
     expect(target.querySelector('.shortcut-modal-overlay')).toBeNull();
+
+    unmount(comp);
+  });
+
+  it('clears all stored data when Clear All Data is confirmed', async () => {
+    const comp = mount(Options, { target });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const tabButtons = target.querySelectorAll<HTMLButtonElement>('.tab-btn');
+    const profileTabBtn = tabButtons[1]!;
+    profileTabBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    await setProfile({ name: 'John Doe', email: 'john@test.com' });
+    await setSettings({ blacklistKeywords: ['custom'], autoFilterEnabled: false, language: 'en' });
+
+    const openBtn = target.querySelector<HTMLButtonElement>(
+      'button.btn-destructive',
+    )!;
+    openBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(target.querySelector('.modal-overlay')).not.toBeNull();
+
+    const clearBtn = target
+      .querySelector('.modal-overlay')
+      ?.querySelector<HTMLButtonElement>('button.btn-destructive')!;
+    clearBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(target.querySelector('.modal-overlay')).toBeNull();
+    expect((await getSettings()).blacklistKeywords).toEqual(DEFAULT_BLACKLIST_KEYWORDS);
+    expect((await getProfile())).toBeNull();
+
+    unmount(comp);
+  });
+
+  it('does not clear data when Cancel is clicked', async () => {
+    const comp = mount(Options, { target });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const tabButtons = target.querySelectorAll<HTMLButtonElement>('.tab-btn');
+    const profileTabBtn = tabButtons[1]!;
+    profileTabBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    await setSettings({ blacklistKeywords: ['custom'], autoFilterEnabled: false });
+
+    const openBtn = target.querySelector<HTMLButtonElement>(
+      'button.btn-destructive',
+    )!;
+    openBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const cancelBtn = Array.from(
+      target.querySelectorAll<HTMLButtonElement>('button.btn-secondary'),
+    ).find((el) => el.textContent?.includes('Cancel'))!;
+    cancelBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(target.querySelector('.modal-overlay')).toBeNull();
+    expect((await getSettings()).blacklistKeywords).toEqual(['custom']);
 
     unmount(comp);
   });

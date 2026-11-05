@@ -9,6 +9,7 @@ import {
   ProfileValidationError,
   deriveFullName,
   exportProfileJson,
+  clearAllData,
   getProfile,
   importProfileJson,
   profile,
@@ -17,6 +18,7 @@ import {
   updateProfile,
   onChangeProfile,
 } from './storage';
+import { DEFAULT_BLACKLIST_KEYWORDS, DEFAULT_SETTINGS, getSettings, setSettings } from './settings';
 
 describe('storage schema version', () => {
   it('has PROFILE_SCHEMA_VERSION = 2', () => {
@@ -222,5 +224,39 @@ describe('importProfileJson', () => {
     );
     expect(result.success).toBe(false);
     expect(result.error).toContain('name');
+  });
+});
+
+describe('clearAllData', () => {
+  beforeEach(async () => {
+    fakeBrowser.reset();
+  });
+
+  it('purges profile and resets settings to defaults', async () => {
+    await setProfile({ name: 'John Doe', email: 'john@test.com' });
+    await setSettings({
+      blacklistKeywords: ['custom'],
+      autoFilterEnabled: false,
+      language: 'en',
+    });
+
+    await clearAllData();
+
+    const storedProfile = await profile.getValue();
+    expect(storedProfile?.name).toBe('');
+    expect(storedProfile?.schemaVersion).toBe(PROFILE_SCHEMA_VERSION);
+
+    const settings = await getSettings();
+    expect(settings).toEqual(DEFAULT_SETTINGS);
+  });
+
+  it('clears customized keyword filters back to defaults', async () => {
+    await setSettings({ blacklistKeywords: ['spam', 'junk'] });
+    await clearAllData();
+
+    const settings = await getSettings();
+    expect(settings.blacklistKeywords).toEqual(DEFAULT_BLACKLIST_KEYWORDS);
+    expect(settings.autoFilterEnabled).toBe(true);
+    expect(settings.language).toBe('auto');
   });
 });

@@ -11,6 +11,7 @@
   } from '@/core/storage/settings';
   import { showToast, dismissToast, toasts } from '@/lib/toastStore';
   import { i18n } from '@/core/i18n';
+  import { clearAllData } from '@/core/storage/storage';
   import ProfileManager from '@/entrypoints/options/ProfileManager.svelte';
   import Toast from '@/lib/Toast.svelte';
   import ShortcutModal from '@/lib/components/ShortcutModal.svelte';
@@ -30,6 +31,7 @@
   let toastId: string | undefined;
   let language: 'auto' | 'en' | 'es' | 'pt' = $state('auto');
   let shortcutModalOpen = $state(false);
+  let clearAllModalOpen = $state(false);
 
   const t = $derived({
     header: locales[language === 'auto' ? 'en' : language].header,
@@ -112,6 +114,17 @@
     autoFilterEnabled = res.autoFilterEnabled ?? true;
     showToastMessage(t.status_settings_saved, 'success');
     showStatus(t.status_reset_defaults);
+  }
+
+  async function handleClearAllData() {
+    await clearAllData();
+    keywords = [...DEFAULT_BLACKLIST_KEYWORDS];
+    autoFilterEnabled = true;
+    language = 'auto';
+    i18n.setPreference('auto');
+    showToastMessage('All data cleared and restored to defaults', 'success');
+    showStatus('All data cleared');
+    clearAllModalOpen = false;
   }
 
   onMount(async () => {
@@ -268,9 +281,58 @@
           Saved profile details used for autofilling job application forms.
         </p>
         <ProfileManager />
+        <div class="reset-section">
+          <button
+            type="button"
+            class="btn btn-destructive btn-sm"
+            onclick="{() => (clearAllModalOpen = true)}"
+          >
+            Clear All Data
+          </button>
+        </div>
       </section>
     {/if}
   </main>
+
+  {#if clearAllModalOpen}
+    <div
+      class="modal-overlay"
+      role="button"
+      aria-label="Close dialog"
+      tabindex="0"
+      onclick="{ (e) => { if (e.target === e.currentTarget) clearAllModalOpen = false; } }"
+      onkeydown="{(e) => { if (e.key === 'Escape') clearAllModalOpen = false; }}"
+    >
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="clear-modal-title"
+      >
+        <h3 id="clear-modal-title" class="modal-title">Clear All Stored Data</h3>
+        <p class="modal-body">
+          This will purge your saved profile, keyword filters, and app settings,
+          restoring everything to defaults. This action cannot be undone.
+        </p>
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="{() => (clearAllModalOpen = false)}"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="btn btn-destructive"
+            onclick={handleClearAllData}
+          >
+            Clear All Data
+          </button>
+        </div>
+      </div>
+    </div>
+  {/if}
 </div><style>
   @import '/src/styles/tokens.css';
   @import '/src/styles/components.css';
@@ -513,5 +575,55 @@
     font-size: var(--font-sm);
     color: var(--color-text-muted);
     font-style: italic;
+  }
+
+  .reset-section {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-subtle);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: var(--space-4);
+  }
+
+  .modal {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+    width: 100%;
+    max-width: 420px;
+    box-sizing: border-box;
+    color: var(--color-text-primary);
+  }
+
+  .modal-title {
+    font-size: var(--font-lg);
+    margin: 0 0 var(--space-3) 0;
+    color: var(--color-text-primary);
+  }
+
+  .modal-body {
+    font-size: var(--font-sm);
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    margin: 0 0 var(--space-5) 0;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
   }
 </style>

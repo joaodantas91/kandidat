@@ -1,6 +1,7 @@
 import { storage } from '#imports';
 import type { WatchCallback } from 'wxt/utils/storage';
 import { splitName } from '../dom/setter';
+import { resetSettings } from './settings';
 
 export type ProfileLocation = {
   addressLine1?: string;
@@ -251,4 +252,9 @@ export const getFloatingBarPosition = async (): Promise<FloatingBarPosition | nu
 
 export const setFloatingBarPosition = async (value: FloatingBarPosition): Promise<void> => {
   await floatingBarPosition.setValue(value);
+};
+
+export const clearAllData = async (): Promise<void> => {
+  await profile.setValue({ name: '', schemaVersion: PROFILE_SCHEMA_VERSION });
+  await resetSettings();
 };
