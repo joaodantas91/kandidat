@@ -13,6 +13,12 @@
   import { showToast, dismissToast, toasts } from '@/lib/toastStore';
   import { i18n } from '@/core/i18n';
   import { clearAllData } from '@/core/storage/storage';
+  import {
+    getProfiles,
+    getActiveProfileId,
+    setActiveProfileId,
+    type StoredProfile,
+  } from '@/core/storage/storage';
   import ProfileManager from '@/entrypoints/options/ProfileManager.svelte';
   import Toast from '@/lib/Toast.svelte';
   import ShortcutModal from '@/lib/components/ShortcutModal.svelte';
@@ -36,6 +42,8 @@
   let shortcutModalOpen = $state(false);
   let clearAllModalOpen = $state(false);
   let tabsNav: HTMLElement | undefined;
+  let optionProfiles: StoredProfile[] = $state([]);
+  let optionActiveProfileId: string | null = $state(null);
   let indicator: HTMLDivElement | undefined;
   let indicatorLeft = $state(0);
   let indicatorWidth = $state(0);
@@ -178,6 +186,24 @@
     clearAllModalOpen = false;
   }
 
+  async function loadOptionProfiles() {
+    try {
+      optionProfiles = await getProfiles();
+      optionActiveProfileId = await getActiveProfileId();
+    } catch {
+      optionProfiles = [];
+      optionActiveProfileId = null;
+    }
+  }
+
+  async function handleOptionProfileChange(event: Event) {
+    const value = (event.target as HTMLSelectElement).value;
+    const id = value || null;
+    await setActiveProfileId(id);
+    optionActiveProfileId = id;
+    await loadOptionProfiles();
+  }
+
   onMount(async () => {
     const settings = await getSettings();
     keywords = settings.blacklistKeywords ?? [...DEFAULT_BLACKLIST_KEYWORDS];
@@ -185,6 +211,7 @@
     soundEnabled = settings.soundEnabled ?? false;
     soundVolume = settings.soundVolume ?? 0.2;
     updateIndicator();
+    await loadOptionProfiles();
   });
 </script>
 
@@ -382,6 +409,23 @@
         <p class="description">
           Saved profile details used for autofilling job application forms.
         </p>
+        {#if optionProfiles.length}
+          <div class="profile-switcher">
+            <label class="profile-select-label" for="option-profile-select">Active profile</label>
+            <select
+              id="option-profile-select"
+              bind:value={optionActiveProfileId}
+              onchange="{handleOptionProfileChange}"
+              class="input-field"
+              aria-label="Active profile"
+            >
+              <option value="">None</option>
+              {#each optionProfiles as p}
+                <option value="{p.id}">{p.name}</option>
+              {/each}
+            </select>
+          </div>
+        {/if}
         <ProfileManager />
         <div class="reset-section">
           <button
@@ -590,6 +634,35 @@
   .shortcut-btn:hover {
     border-color: var(--color-border-hover);
     color: var(--color-text-primary);
+  }
+
+  .profile-switcher {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  .profile-select-label {
+    font-size: var(--font-xs);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  .profile-switcher select {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-xs);
+    background: var(--color-bg-input);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    min-width: 140px;
+  }
+
+  .profile-switcher select:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
   }
 
   .status-banner {

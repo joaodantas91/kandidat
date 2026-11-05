@@ -75,6 +75,8 @@ export type Profile = {
   schemaVersion?: number;
 };
 
+export type StoredProfile = Profile & { id: string };
+
 export const PROFILE_SCHEMA_VERSION = 2;
 
 export class ProfileValidationError extends Error {
@@ -145,12 +147,41 @@ const profile = storage.defineItem<Profile>('local:profile', {
   },
 });
 
+const profiles = storage.defineItem<Record<string, StoredProfile>>('local:profiles', {
+  fallback: {},
+});
+
+const activeProfileIdItem = storage.defineItem<string | null>('local:activeProfileId', {
+  fallback: null,
+});
+
 export { profile };
 
+const slugify = (name: string): string =>
+  name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'profile';
+
+export const makeProfileId = (
+  name: string,
+  existing: Record<string, StoredProfile>,
+): string => {
+  let candidate = slugify(name);
+  let counter = 1;
+  while (existing[candidate]) {
+    candidate = `${slugify(name)}-${counter++}`;
+  }
+  return candidate;
+};
+
 export const getProfile = async (): Promise<Profile | null> => {
-  const value = await profile.getValue();
-  if (!value || !value.name) return null;
-  return normalizeProfile(value);
+  const id = await activeProfileIdItem.getValue();
+  if (id) {
+    const stored = (await profiles.getValue())[id];
+    if (stored) return normalizeProfile(stored);
+  }
+  // Backwards compatibility: legacy single-profile storage.
+  const legacy = await profile.getValue();
+  if (legacy && legacy.name) return normalizeProfile(legacy);
+  return null;
 };
 
 export const setProfile = async (profileValue: Profile): Promise<void> => {
@@ -159,7 +190,72 @@ export const setProfile = async (profileValue: Profile): Promise<void> => {
     throw new ProfileValidationError('Profile name must not be empty');
   }
   normalized.schemaVersion = PROFILE_SCHEMA_VERSION;
+  // Legacy single-profile storage (backwards compatibility).
   await profile.setValue(normalized);
+  // Register as the active named profile in the multi-profile store.
+  const all = await profiles.getValue();
+  const id = makeProfileId(normalized.name, all);
+  all[id] = { ...normalized, id };
+  await profiles.setValue(all);
+  await activeProfileIdItem.setValue(id);
+};
+
+export const getProfiles = async (): Promise<StoredProfile[]> => {
+  const all = await profiles.getValue();
+  return Object.values(all);
+};
+
+export const getActiveProfileId = async (): Promise<string | null> => {
+  return await activeProfileIdItem.getValue();
+};
+
+export const setActiveProfileId = async (id: string | null): Promise<void> => {
+  await activeProfileIdItem.setValue(id);
+};
+
+export const createProfile = async (profileValue: Profile): Promise<string> => {
+  const normalized = normalizeProfile(profileValue);
+  if (!normalized.name.trim()) {
+    throw new ProfileValidationError('Profile name must not be empty');
+  }
+  normalized.schemaVersion = PROFILE_SCHEMA_VERSION;
+  const all = await profiles.getValue();
+  const id = makeProfileId(normalized.name, all);
+  all[id] = { ...normalized, id };
+  await profiles.setValue(all);
+  await activeProfileIdItem.setValue(id);
+  await profile.setValue(normalized);
+  return id;
+};
+
+export const saveProfile = async (stored: StoredProfile): Promise<void> => {
+  if (!stored.name.trim()) {
+    throw new ProfileValidationError('Profile name must not be empty');
+  }
+  const normalized = normalizeProfile(stored);
+  normalized.schemaVersion = PROFILE_SCHEMA_VERSION;
+  const all = await profiles.getValue();
+  all[stored.id] = { ...normalized, id: stored.id };
+  await profiles.setValue(all);
+  const active = await activeProfileIdItem.getValue();
+  if (active === stored.id) {
+    await profile.setValue(normalized);
+  }
+};
+
+export const deleteProfile = async (id: string): Promise<void> => {
+  const all = await profiles.getValue();
+  if (!all[id]) return;
+  delete all[id];
+  await profiles.setValue(all);
+    const active = await activeProfileIdItem.getValue();
+    if (active === id) {
+      const remaining = Object.keys(all);
+      await activeProfileIdItem.setValue(remaining[0] ?? null);
+      if (!remaining.length) {
+        await profile.setValue({ name: '', schemaVersion: PROFILE_SCHEMA_VERSION });
+      }
+    }
 };
 
 export const exportProfileJson = async (): Promise<string> => {
@@ -225,8 +321,7 @@ export const updateProfile = async (patch: Partial<Profile>): Promise<Profile> =
   if (!normalized.name.trim()) {
     throw new ProfileValidationError('Profile name must not be empty');
   }
-  normalized.schemaVersion = PROFILE_SCHEMA_VERSION;
-  await profile.setValue(normalized);
+  await setProfile(normalized);
   return normalized;
 };
 
@@ -256,5 +351,7 @@ export const setFloatingBarPosition = async (value: FloatingBarPosition): Promis
 
 export const clearAllData = async (): Promise<void> => {
   await profile.setValue({ name: '', schemaVersion: PROFILE_SCHEMA_VERSION });
+  await profiles.setValue({});
+  await activeProfileIdItem.setValue(null);
   await resetSettings();
 };

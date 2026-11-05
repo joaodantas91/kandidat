@@ -1,6 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { getProfile } from '@/core/storage/storage';
+  import {
+    getProfile,
+    getProfiles,
+    getActiveProfileId,
+    setActiveProfileId,
+    type StoredProfile,
+  } from '@/core/storage/storage';
   import { getSettings } from '@/core/storage/settings';
   import { i18n, t } from '@/core/i18n';
   import { detectAts } from '@/core/ats/platform';
@@ -19,6 +25,8 @@
   let filledCount = $state(0);
   let successPillTimer: ReturnType<typeof setTimeout> | null = null;
   let atsLabel = $state<'Lever' | 'Greenhouse' | 'Workday' | 'Web Form'>('Web Form');
+  let profiles: StoredProfile[] = $state([]);
+  let activeProfileId: string | null = $state(null);
 
   function atsDisplayName(platform: AtsPlatform | null): 'Lever' | 'Greenhouse' | 'Workday' | 'Web Form' {
     switch (platform) {
@@ -79,10 +87,33 @@
         profileName = profile.name;
         profileEmail = profile.email ?? '';
         hasProfile = true;
+      } else {
+        profileName = '';
+        profileEmail = '';
+        hasProfile = false;
       }
     } catch {
       hasProfile = false;
     }
+  }
+
+  async function loadProfiles() {
+    try {
+      profiles = await getProfiles();
+      activeProfileId = await getActiveProfileId();
+    } catch {
+      profiles = [];
+      activeProfileId = null;
+    }
+  }
+
+  async function handleProfileChange(event: Event) {
+    const value = (event.target as HTMLSelectElement).value;
+    const id = value || null;
+    await setActiveProfileId(id);
+    activeProfileId = id;
+    await loadProfile();
+    profiles = await getProfiles();
   }
 
   onMount(async () => {
@@ -95,6 +126,7 @@
       // Keep default locale
     }
     await loadProfile();
+    await loadProfiles();
     await detectActiveTabAts();
   });
 </script>
@@ -117,6 +149,23 @@
     <button class="settings-btn" type="button" onclick="{handleSettingsClick}">
       {t('popup.settings_btn', 'Settings')}
     </button>
+    {#if profiles.length}
+      <div class="profile-switcher">
+        <label class="profile-select-label" for="popup-profile-select">{t('popup.active_profile', 'Active profile')}</label>
+        <select
+          id="popup-profile-select"
+          bind:value={activeProfileId}
+          onchange="{handleProfileChange}"
+          class="input-field"
+          aria-label="{t('popup.active_profile', 'Active profile')}"
+        >
+          <option value="">{t('popup.profile_none', 'None')}</option>
+          {#each profiles as p}
+            <option value="{p.id}">{p.name}</option>
+          {/each}
+        </select>
+      </div>
+    {/if}
     <button
       class="shortcut-btn"
       type="button"
@@ -291,6 +340,35 @@
   .shortcut-btn:hover {
     border-color: var(--color-border-hover);
     color: var(--color-text-primary);
+  }
+
+  .profile-switcher {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-right: var(--space-3);
+  }
+
+  .profile-select-label {
+    font-size: var(--font-xs);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  .profile-switcher select {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-xs);
+    background: var(--color-bg-input);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    min-width: 110px;
+  }
+
+  .profile-switcher select:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
   }
 
   .content {
