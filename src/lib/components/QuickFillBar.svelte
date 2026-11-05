@@ -339,15 +339,15 @@
 
   .quickfill-avatar {
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius-md);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
     background: var(--color-bg-elevated);
     border: 1px solid var(--color-border-default);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: var(--font-xs);
+    font-size: var(--font-sm);
     font-weight: 600;
     color: var(--color-text-primary);
   }

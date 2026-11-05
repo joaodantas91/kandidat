@@ -123,8 +123,28 @@
   <Toast />
 
   <header>
-    <h1>{t.header}</h1>
-    <p class="subtitle">{t.subtitle}</p>
+    <div class="header-top">
+      <div class="header-brand">
+        <h1>{t.header}</h1>
+        <p class="subtitle">{t.subtitle}</p>
+      </div>
+      <div class="language-selector">
+        <label class="language-label" for="lang-select">Idioma:
+          <select
+            id="lang-select"
+            bind:value={language}
+            onchange={(e) =>
+              setLanguage((e.target as HTMLSelectElement).value as 'en' | 'es' | 'pt')
+            }
+          >
+            <option value="auto">Auto-detect (Browser)</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+          </select>
+        </label>
+      </div>
+    </div>
     <nav class="tabs" aria-label="Settings tabs">
       <button
         type="button"
@@ -143,22 +163,6 @@
         Profile Settings
       </button>
     </nav>
-    <div class="language-selector">
-      <label class="language-label" for="lang-select">Idioma:
-        <select
-          id="lang-select"
-          bind:value={language}
-          onchange={(e) =>
-            setLanguage((e.target as HTMLSelectElement).value as 'en' | 'es' | 'pt')
-          }
-        >
-          <option value="auto">Auto-detect (Browser)</option>
-          <option value="en">English</option>
-          <option value="es">Español</option>
-          <option value="pt">Português</option>
-        </select>
-      </label>
-    </div>
   </header>
 
   {#if statusMessage}
@@ -267,17 +271,33 @@
   }
 
   header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
     margin-bottom: var(--space-5);
     border-bottom: 1px solid var(--color-border-subtle);
     padding-bottom: var(--space-3);
+  }
+
+  .header-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .header-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
   }
 
   h1 {
     font-size: var(--font-xl);
-    margin: 0 0 var(--space-3) 0;
+    margin: 0;
   }
 
   .subtitle {
@@ -288,10 +308,12 @@
 
   .tabs {
     display: flex;
+    justify-content: center;
     gap: var(--space-2);
-    margin-bottom: var(--space-5);
+    width: 100%;
     border-bottom: 1px solid var(--color-border-subtle);
     padding-bottom: var(--space-2);
+    margin-bottom: var(--space-5);
   }
 
   .tab-btn {
