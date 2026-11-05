@@ -481,7 +481,7 @@ Important form behaviors:
   - **Files:** `src/core/storage/storage.ts`, `src/entrypoints/popup/App.svelte`, `src/entrypoints/options/Options.svelte`.
   - **Criteria:** Multi-profile schema with active profile pointer; instant reactive switch across popup and floating bar; unit tests pass 100%.
 
-- [ ] **TASK-52: Automated GitHub Release Packaging & Asset Checksum Verification**
+- [x] **TASK-52: Automated GitHub Release Packaging & Asset Checksum Verification**
   - **Goal:** Create automated release script (`scripts/package-release.sh`) that computes SHA256 checksums for Chrome and Firefox `.zip` packages and verifies manifest version alignment.
   - **Files:** `scripts/package-release.sh`, `package.json`.
   - **Criteria:** Script runs cleanly, generating `checksums.txt` and verified `.zip` distributions.
