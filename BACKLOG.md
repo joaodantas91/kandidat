@@ -441,7 +441,17 @@ Important form behaviors:
   - **Files:** `src/lib/components/QuickFillBar.svelte`, `src/entrypoints/floating.content.ts`.
   - **Criteria:** Smooth mouse/touch drag handlers with boundary clamping; persists coordinates; unit tests cover reposition calculations.
 
-- [ ] **TASK-44: Cross-Platform End-to-End Build Packaging & Zip Release Pipeline**
+- [x] **TASK-44: Cross-Platform End-to-End Build Packaging & Zip Release Pipeline**
   - **Goal:** Automate distribution package generation (`bun run build` + `wxt zip` + `wxt zip -b firefox`), producing signed/ready `.zip` archives in `.output/` for Chrome Web Store and Firefox Add-ons.
   - **Files:** `package.json`, `wxt.config.ts`.
   - **Criteria:** Produces clean `.zip` bundles ready for distribution with zero build warnings.
+
+- [ ] **TASK-45: One-Click Reset All Stored Profile & Extension Data with Confirmation**
+  - **Goal:** Provide a secure "Clear All Data" action button inside the Danger Zone of Profile Settings with confirmation dialog, clearing local profile, settings, and detected state cleanly.
+  - **Files:** `src/entrypoints/options/Options.svelte`, `src/entrypoints/options/profile/ProfileExportImport.svelte`.
+  - **Criteria:** Confirmation modal prevents accidental data loss; resets storage to defaults; passes vitest.
+
+- [ ] **TASK-46: Popup Quick Fill Feedback Pill & Success Counter Animation**
+  - **Goal:** Add subtle reactive success feedback to the popup Fill button when invoked (pulsing success badge with filled field counter and auto-reset after 3s).
+  - **Files:** `src/entrypoints/popup/App.svelte`, `src/styles/components.css`.
+  - **Criteria:** High contrast tokens; smooth animation with reduced-motion support; passes vitest.
