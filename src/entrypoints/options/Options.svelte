@@ -243,6 +243,7 @@ import Toast from '@/lib/Toast.svelte';
   }
 
   .tab-btn {
+    box-sizing: border-box;
     background: transparent;
     border: 1px solid transparent;
     color: var(--color-text-secondary);
@@ -259,9 +260,10 @@ import Toast from '@/lib/Toast.svelte';
   }
 
   .tab-btn.active {
+    box-sizing: border-box;
     background: var(--color-bg-elevated);
     color: var(--color-text-primary);
-    border-color: var(--color-text-primary);
+    border: 1px solid var(--color-text-primary);
   }
 
   .status-banner {
