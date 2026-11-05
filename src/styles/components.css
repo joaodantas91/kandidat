@@ -231,6 +231,40 @@ legend,
   margin-bottom: var(--space-8);
 }
 
+/* ATS resume upload helpers */
+.ats-resume-input {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-color: var(--color-border-focus);
+}
+
+.ats-resume-dropzone {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border: 2px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-elevated);
+}
+
+.ats-resume-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-xs);
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  margin-top: var(--space-1);
+  line-height: 1.4;
+}
+
+.ats-resume-hint svg {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
 /* Scrollbar: eliminate layout shift & force consistent dark scrollbar across pages */
 ::-webkit-scrollbar {
   width: 10px;

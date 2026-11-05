@@ -1,5 +1,12 @@
 import type { Profile } from '../storage/storage';
-import { resolveLocation, resolveLinks, resolveWorkAuthorization, setFieldValue, resolveIdentity } from './fieldMapping';
+import {
+  resolveLocation,
+  resolveLinks,
+  resolveWorkAuthorization,
+  setFieldValue,
+  resolveIdentity,
+} from './fieldMapping';
+import { annotateResumeUploads } from './resumeUpload';
 
 export type LeverProfile = Profile & {
   company?: string;
@@ -114,5 +121,7 @@ export const fillLever = (
         if (inputNo) setFieldValue(inputNo, 'no');
       }
     }
-  }
+  };
+
+  annotateResumeUploads(root);
 };

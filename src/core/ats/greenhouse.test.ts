@@ -262,4 +262,21 @@ describe('fillGreenhouse', () => {
       )?.checked,
     ).toBe(false);
   });
+
+  it('annotates a resume file input with guidance', () => {
+    document.body.innerHTML = `
+      <form id="application_form">
+        <input id="first_name" />
+        <input id="resume" type="file" />
+      </form>
+    `;
+
+    fillGreenhouse({ name: 'John Doe' }, document);
+
+    const resume = input('#resume');
+    expect(resume?.classList.contains('ats-resume-input')).toBe(true);
+    expect(document.querySelector('.ats-resume-hint')?.textContent).toContain(
+      'Attach your resume/CV here',
+    );
+  });
 });

@@ -1,5 +1,12 @@
 import type { Profile } from '../storage/storage';
-import { resolveLocation, resolveLinks, resolveWorkAuthorization, setFieldValue, splitName } from '../ats/fieldMapping';
+import {
+  resolveLocation,
+  resolveLinks,
+  resolveWorkAuthorization,
+  setFieldValue,
+  splitName,
+} from '../ats/fieldMapping';
+import { annotateResumeUploads } from './resumeUpload';
 
 export { splitName };
 
@@ -209,4 +216,6 @@ export const fillGreenhouse = (
     );
     if (decline) setFieldValue(select, decline.value);
   }
+
+  annotateResumeUploads(root);
 };

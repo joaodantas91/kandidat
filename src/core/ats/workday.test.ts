@@ -275,6 +275,24 @@ describe('fillWorkday', () => {
     const yesRadio = input('input[value="yes"]') as HTMLInputElement;
     expect(yesRadio?.checked).toBe(true);
   });
+
+  it('annotates a resume file input with guidance', () => {
+    document.body.innerHTML = `
+      <form id="my-information">
+        <h2>My Information</h2>
+        <input data-automation-id="legalNameSection_firstName" />
+        <input id="resume" type="file" />
+      </form>
+    `;
+
+    fillWorkday({ name: 'John Doe' }, document);
+
+    const resume = input('#resume');
+    expect(resume?.classList.contains('ats-resume-input')).toBe(true);
+    expect(document.querySelector('.ats-resume-hint')?.textContent).toContain(
+      'Attach your resume/CV here',
+    );
+  });
 });
 
 describe('detectWorkdayStep', () => {

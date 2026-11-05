@@ -195,4 +195,21 @@ describe('fillLever()', () => {
     const noRadio = document.querySelector<HTMLInputElement>('card input[type="radio"][value="no"]');
     expect(noRadio?.value).toBe('no');
   });
+
+  it('annotates a resume file input with guidance', () => {
+    document.body.innerHTML = `
+      <form id="application-form">
+        <input id="name" />
+        <input id="resume" type="file" />
+      </form>
+    `;
+
+    fillLever({ name: 'John Doe' }, document);
+
+    const resume = input('#resume');
+    expect(resume?.classList.contains('ats-resume-input')).toBe(true);
+    expect(document.querySelector('.ats-resume-hint')?.textContent).toContain(
+      'Attach your resume/CV here',
+    );
+  });
 });
