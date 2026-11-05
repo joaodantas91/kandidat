@@ -193,14 +193,28 @@ import Toast from '@/lib/Toast.svelte';
   @import '/src/styles/tokens.css';
   @import '/src/styles/components.css';
 
+  :global(html) {
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-default) var(--color-bg-canvas);
+  }
+
+  :global(body) {
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
+  }
+
   .options-container {
     max-width: 640px;
+    width: 100%;
     margin: var(--space-8) auto;
     padding: var(--space-4);
     background: var(--color-bg-canvas);
     color: var(--color-text-primary);
     border: 1px solid var(--color-border-default);
     border-radius: var(--radius-md);
+    box-sizing: border-box;
   }
 
   header {

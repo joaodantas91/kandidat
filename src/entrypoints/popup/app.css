@@ -31,6 +31,8 @@ html {
   font-size: 100%;
   scrollbar-gutter: stable;
   overflow-y: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-default) var(--color-bg-canvas);
 }
 
 body {
@@ -39,6 +41,8 @@ body {
   background-color: var(--color-bg-canvas);
   color: var(--color-text-primary);
   font-family: 'JetBrains Mono', monospace;
+  scrollbar-gutter: stable;
+  overflow-y: scroll;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;

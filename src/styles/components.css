@@ -217,4 +217,22 @@ legend,
   margin-bottom: var(--space-8);
 }
 
+/* Scrollbar: eliminate layout shift & force consistent dark scrollbar across pages */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-default);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-hover);
+}
+
 
