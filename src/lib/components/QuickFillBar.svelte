@@ -125,7 +125,7 @@
       <div class="quickfill-actions">
         <button
           type="button"
-          class="btn-secondary btn-sm"
+          class="btn btn-secondary btn-sm"
           onclick={() => (showPreview = !showPreview)}
           aria-expanded={showPreview}
           aria-controls="profile-preview"
@@ -138,7 +138,7 @@
         </button>
         <button
           type="button"
-          class="btn-primary btn-sm"
+          class="btn btn-primary btn-sm"
           onclick={handleFill}
           disabled={isFilling}
           aria-busy={isFilling}
@@ -269,7 +269,7 @@
     <div class="quickfill-empty">
       <button
         type="button"
-        class="btn-secondary btn-sm"
+        class="btn btn-secondary btn-sm"
         onclick={() => browser.runtime.openOptionsPage()}
       >
         Setup Profile

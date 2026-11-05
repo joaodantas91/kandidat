@@ -16,6 +16,8 @@ export const FLOATING_HOST_ID = 'kandidat-floating-root';
 const HOST_STYLES = `
   :host {
     all: initial;
+    font-family: var(--font-sans, system-ui, sans-serif);
+    color: var(--color-text-primary);
     position: fixed !important;
     right: 24px !important;
     bottom: 24px !important;
