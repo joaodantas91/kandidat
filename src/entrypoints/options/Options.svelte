@@ -194,8 +194,9 @@ import Toast from '@/lib/Toast.svelte';
   @import '/src/styles/components.css';
 
   .options-container {
-    max-width: 640px;
-    margin: var(--space-8) auto;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
     padding: var(--space-4);
     background: var(--color-bg-canvas);
     color: var(--color-text-primary);

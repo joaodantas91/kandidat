@@ -29,6 +29,8 @@
 
 html {
   font-size: 100%;
+  scrollbar-gutter: stable;
+  overflow-y: scroll;
 }
 
 body {
