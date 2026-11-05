@@ -359,6 +359,11 @@ Important form behaviors:
   - **Files:** `src/entrypoints/floating.content.ts`, `src/lib/components/QuickFillBar.svelte`, `src/styles/tokens.css`.
   - **Criteria:** Floating bar renders with dark surface background, rounded corners, clean SVG icon, and token typography inside host ATS pages without host CSS interference; passes vitest and typecheck.
 
+- [ ] **TASK-35: Prevent Options Page Tab Switching Layout Shift via Stable Scrollbar Gutter**
+  - **Goal:** Eliminate jarring horizontal layout shifts when toggling between Keywords Filter (short page) and Profile Settings (scrollable page) by reserving scrollbar space.
+  - **Files:** `src/entrypoints/popup/app.css`, `src/entrypoints/options/Options.svelte`.
+  - **Criteria:** Add `scrollbar-gutter: stable` (and fallback `overflow-y: scroll`) to root container/HTML so content width remains identical across tab transitions; passes vitest and typecheck.
+
 - [ ] **TASK-25: Keyboard Hotkeys & Accessible Focus Ring Navigation**
   - **Goal:** Add keyboard shortcuts (e.g. `Alt+Shift+F` for quick autofill trigger, `Escape` to close modal/floating bar) and high-contrast accessible focus outlines for keyboard-only navigation.
   - **Files:** `src/entrypoints/floating.content.ts`, `src/lib/components/QuickFillBar.svelte`, `src/styles/components.css`.
