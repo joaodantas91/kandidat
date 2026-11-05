@@ -431,7 +431,7 @@ Important form behaviors:
   - **Files:** `src/entrypoints/popup/App.svelte`, `src/entrypoints/options/Options.svelte`.
   - **Criteria:** Accessible ARIA dialog displaying shortcuts, dismissible with Escape or backdrop click; passes vitest.
 
-- [ ] **TASK-42: Toast Notification Center Sound & Reduced Motion Accessibility**
+- [x] **TASK-42: Toast Notification Center Sound & Reduced Motion Accessibility**
   - **Goal:** Enhance `src/lib/Toast.svelte` and `src/lib/toastStore.ts` with `prefers-reduced-motion` compliance (fade instead of slide), high-contrast accessibility borders, and keyboard dismiss (`Escape`).
   - **Files:** `src/lib/Toast.svelte`, `src/lib/toastStore.ts`, `src/lib/Toast.test.ts`.
   - **Criteria:** Complies with WCAG 2.2 reduced-motion guidelines; unit tests verify accessibility attributes and dismiss handlers.
