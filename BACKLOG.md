@@ -349,7 +349,7 @@ Important form behaviors:
   - **Files:** `src/entrypoints/popup/App.svelte`, `src/entrypoints/popup/App.test.ts`.
   - **Criteria:** Exactly 1 global settings button; active profile shows status badge and edit link without giant button; Quick Fill triggers tab autofill when profile exists; 100% vitest and typecheck pass.
 
-- [ ] **TASK-32: Standardize Options & Profile Settings Button Sizes & Form Actions Layout**
+- [x] **TASK-32: Standardize Options & Profile Settings Button Sizes & Form Actions Layout**
   - **Goal:** Unify all action buttons in `ProfileManager.svelte` and `Options.svelte` using consistent `.btn` design tokens, eliminate mismatched `.reset-btn`, remove monospace code fonts from Export/Import, and separate form actions (Save / Reset) from file migration actions (Export / Import) with clean visual grouping.
   - **Files:** `src/entrypoints/options/ProfileManager.svelte`, `src/entrypoints/options/Options.svelte`, `src/styles/components.css`, `src/entrypoints/options/Options.test.ts`.
   - **Criteria:** All buttons share identical height, padding, and typography tokens; no mismatched `.reset-btn`; clear visual separation between form actions and backup actions; passes vitest and typecheck.
