@@ -28,19 +28,31 @@ export function resolveLocale(preference: AppLocale = 'auto'): ResolvedLocale {
   return preference;
 }
 
-// Reactive store pattern for Svelte 5 runes and TS components
 class I18nStore {
-  locale: ResolvedLocale = $state('en');
-  preference: AppLocale = $state('auto');
+  locale: ResolvedLocale = 'en';
+  preference: AppLocale = 'auto';
+  private listeners = new Set<(locale: ResolvedLocale) => void>();
 
   init(preference: AppLocale = 'auto') {
     this.preference = preference;
     this.locale = resolveLocale(preference);
+    this.notify();
   }
 
   setPreference(preference: AppLocale) {
     this.preference = preference;
     this.locale = resolveLocale(preference);
+    this.notify();
+  }
+
+  subscribe(fn: (locale: ResolvedLocale) => void) {
+    this.listeners.add(fn);
+    fn(this.locale);
+    return () => this.listeners.delete(fn);
+  }
+
+  private notify() {
+    for (const fn of this.listeners) fn(this.locale);
   }
 
   t(path: string, fallback?: string): string {

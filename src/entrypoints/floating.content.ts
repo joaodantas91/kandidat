@@ -19,6 +19,7 @@ const HOST_STYLES = `
     all: initial;
     font-family: var(--font-sans, system-ui, sans-serif);
     color: var(--color-text-primary);
+    background: var(--color-bg-surface);
     position: fixed !important;
     right: 24px !important;
     bottom: 24px !important;

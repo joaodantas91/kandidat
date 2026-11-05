@@ -10,6 +10,7 @@
     type Settings,
   } from '@/core/storage/settings';
   import { showToast, dismissToast, toasts } from '@/lib/toastStore';
+  import { i18n } from '@/core/i18n';
   import ProfileManager from '@/entrypoints/options/ProfileManager.svelte';
   import Toast from '@/lib/Toast.svelte';
 
@@ -26,31 +27,34 @@
   let statusMessage: string = $state('');
   let statusTimeout: ReturnType<typeof setTimeout> | undefined;
   let toastId: string | undefined;
-  let language: 'en' | 'es' | 'pt' = $state('en');
+  let language: string = $state('auto');
 
   const t = $derived({
-    header: locales[language].header,
-    subtitle: locales[language].subtitle,
-    section_keyword: locales[language].section_keywords,
-    description: locales[language].description,
-    toggle_label: locales[language].toggle_label,
-    placeholder: locales[language].placeholder,
-    add_filter: locales[language].add_filter,
-    reset_defaults: locales[language].reset_defaults,
-    empty_state: locales[language].empty_state,
-    keywords_aria_label: locales[language].keywords_aria_label,
-    remove_keyword: locales[language].remove_keyword,
-    status_already_exists: locales[language].status_already_exists,
-    status_added: locales[language].status_added,
-    status_removed: locales[language].status_removed,
-    status_auto_filter_enabled: locales[language].status_auto_filter_enabled,
-    status_auto_filter_disabled: locales[language].status_auto_filter_disabled,
-    status_settings_saved: locales[language].status_settings_saved,
-    status_reset_defaults: locales[language].status_reset_defaults,
+    header: locales[language === 'auto' ? 'en' : language].header,
+    subtitle: locales[language === 'auto' ? 'en' : language].subtitle,
+    section_keyword: locales[language === 'auto' ? 'en' : language].section_keywords,
+    description: locales[language === 'auto' ? 'en' : language].description,
+    toggle_label: locales[language === 'auto' ? 'en' : language].toggle_label,
+    placeholder: locales[language === 'auto' ? 'en' : language].placeholder,
+    add_filter: locales[language === 'auto' ? 'en' : language].add_filter,
+    reset_defaults: locales[language === 'auto' ? 'en' : language].reset_defaults,
+    empty_state: locales[language === 'auto' ? 'en' : language].empty_state,
+    keywords_aria_label: locales[language === 'auto' ? 'en' : language].keywords_aria_label,
+    remove_keyword: locales[language === 'auto' ? 'en' : language].remove_keyword,
+    status_already_exists: locales[language === 'auto' ? 'en' : language].status_already_exists,
+    status_added: locales[language === 'auto' ? 'en' : language].status_added,
+    status_removed: locales[language === 'auto' ? 'en' : language].status_removed,
+    status_auto_filter_enabled: locales[language === 'auto' ? 'en' : language].status_auto_filter_enabled,
+    status_auto_filter_disabled: locales[language === 'auto' ? 'en' : language].status_auto_filter_disabled,
+    status_settings_saved: locales[language === 'auto' ? 'en' : language].status_settings_saved,
+    status_reset_defaults: locales[language === 'auto' ? 'en' : language].status_reset_defaults,
   });
 
-  function setLanguage(lang: 'en' | 'es' | 'pt') {
+  async function setLanguage(lang: string) {
     language = lang;
+    const current = await getSettings();
+    await setSettings({ ...current, language: lang as any });
+    i18n.setPreference(lang as any);
   }
 
   function showStatus(msg: string) {
@@ -140,17 +144,18 @@
       </button>
     </nav>
     <div class="language-selector">
-      <label class="language-label" for="language-select">Language
+      <label class="language-label" for="lang-select">Idioma:
         <select
-          id="language-select"
+          id="lang-select"
           bind:value={language}
           onchange={(e) =>
             setLanguage((e.target as HTMLSelectElement).value as 'en' | 'es' | 'pt')
           }
         >
-          <option value="en">EN</option>
-          <option value="es">ES</option>
-          <option value="pt">PT</option>
+          <option value="auto">Auto-detect (Browser)</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="pt">Português</option>
         </select>
       </label>
     </div>

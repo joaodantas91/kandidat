@@ -54,7 +54,7 @@
   });
 </script>
 
-<div class="popup">
+<div class="popup-container">
   <header class="header">
     <div class="brand">
       <span class="logo">K</span>
@@ -117,8 +117,14 @@
   @import '/src/styles/tokens.css';
   @import '/src/styles/components.css';
 
-  .popup {
-    min-width: 320px;
+  html,
+  body {
+    width: 320px;
+    min-height: 420px;
+  }
+
+  .popup-container {
+    width: 320px;
     min-height: 420px;
     font-family: system-ui, -apple-system, sans-serif;
     background: var(--color-bg-canvas);

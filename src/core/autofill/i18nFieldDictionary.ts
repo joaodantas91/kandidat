@@ -98,7 +98,7 @@ export const I18N_FIELD_DICTIONARY: Record<SupportedLocale, I18nFieldDictionary>
         'primer nombre',
         'segundo nombre',
         'apellido',
-        'apellidos',
+        // 'apellidos',
         'apellido paterno',
         'apellido materno',
         'apodo',
