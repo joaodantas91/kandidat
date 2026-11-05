@@ -4,6 +4,7 @@
   import { fillApplication } from '@/core/ats';
   import { detectFields, FIELD_KEYS, type DetectedFields } from '@/core/autofill/fieldDetector';
   import { showToast } from '@/lib/toastStore';
+  import type { JobContext } from '@/core/ats/jobContext';
 
   let profile: Profile | null = $state(null);
   let isLoading: boolean = $state(true);
@@ -12,6 +13,7 @@
   let showPreview: boolean = $state(false);
   let totalDetected: number = $state(0);
   let fieldCheckInterval: ReturnType<typeof setInterval> | null = null;
+  const { jobContext = null }: { jobContext?: JobContext | null } = $props();
 
   async function loadProfile() {
     try {
@@ -263,6 +265,25 @@
               <div class="preview-row">
                 <span class="preview-key">Years</span>
                 <span class="preview-value">{profile.experience.yearsOfExperience}</span>
+              </div>
+            {/if}
+          </div>
+        {/if}
+
+        {#if jobContext?.company || jobContext?.title}
+          <div class="preview-divider"></div>
+          <div class="preview-section">
+            <span class="preview-label">Target Job</span>
+            {#if jobContext.company}
+              <div class="preview-row">
+                <span class="preview-key">Company</span>
+                <span class="preview-value">{jobContext.company}</span>
+              </div>
+            {/if}
+            {#if jobContext.title}
+              <div class="preview-row">
+                <span class="preview-key">Title</span>
+                <span class="preview-value">{jobContext.title}</span>
               </div>
             {/if}
           </div>

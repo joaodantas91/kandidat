@@ -2,6 +2,7 @@ import tokensCss from '/src/styles/tokens.css?raw';
 import componentsCss from '/src/styles/components.css?raw';
 import { mount } from 'svelte';
 import { fillApplication } from '@/core/ats';
+import { extractJobContext, type JobContext } from '@/core/ats/jobContext';
 import { getProfile } from '@/core/storage/storage';
 import { ATS_MATCHES } from '@/core/ats/matches';
 import { detectFields } from '@/core/autofill/fieldDetector';
@@ -83,7 +84,9 @@ async function injectFloatingBar(doc: Document = document) {
   componentsStyle.textContent = componentsCss;
   shadow.appendChild(componentsStyle);
 
-  mount(QuickFillBar, { target: container });
+  const jobContext = extractJobContext(new URL(location.href), doc);
+
+  mount(QuickFillBar, { target: container, props: { jobContext } });
 
   (doc.body ?? doc.documentElement).append(host);
 

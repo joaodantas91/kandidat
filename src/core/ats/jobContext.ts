@@ -6,6 +6,43 @@ export type JobContext = {
   readonly description: string;
 };
 
+const META_SITE_NAME = 'og:site_name';
+const META_TITLE = 'og:title';
+const META_TWITTER_TITLE = 'twitter:title';
+
+const extractMetaContent = (
+  root: ParentNode,
+  property: string,
+): string | null => {
+  const el = root.querySelector<HTMLMetaElement>(
+    `meta[property="${property}" i], meta[name="${property}" i]`,
+  );
+  return el?.content?.trim() ?? null;
+};
+
+const extractHeadingText = (root: ParentNode): string | null => {
+  const el = root.querySelector<HTMLHeadingElement>('h1');
+  return el?.textContent?.trim() ?? null;
+};
+
+const extractDocumentTitle = (): string | null => {
+  if (typeof document === 'undefined') return null;
+  return document.title.trim() || null;
+};
+
+const fallbackCompany = (root: ParentNode): string =>
+  extractMetaContent(root, META_SITE_NAME) ??
+  extractMetaContent(root, META_TITLE) ??
+  extractDocumentTitle() ??
+  '';
+
+const fallbackTitle = (root: ParentNode): string =>
+  extractHeadingText(root) ??
+  extractMetaContent(root, META_TITLE) ??
+  extractMetaContent(root, META_TWITTER_TITLE) ??
+  extractDocumentTitle() ??
+  '';
+
 const extractCompany = (
   platform: 'lever' | 'greenhouse' | 'workday',
   root: ParentNode,
@@ -17,13 +54,17 @@ const extractCompany = (
     }
     case 'greenhouse': {
       const el = root.querySelector<HTMLElement>('.company-name');
-      return (el?.textContent ?? '').trim();
+      const direct = (el?.textContent ?? '').trim();
+      if (direct) return direct;
+      return fallbackCompany(root);
     }
     case 'workday': {
       const el = root.querySelector<HTMLElement>(
         '[data-automation-id="companyName"]',
       );
-      return (el?.textContent ?? '').trim();
+      const direct = (el?.textContent ?? '').trim();
+      if (direct) return direct;
+      return fallbackCompany(root);
     }
   }
 };
@@ -39,13 +80,17 @@ const extractTitle = (
     }
     case 'greenhouse': {
       const el = root.querySelector<HTMLElement>('h1');
-      return (el?.textContent ?? '').trim();
+      const direct = (el?.textContent ?? '').trim();
+      if (direct) return direct;
+      return fallbackTitle(root);
     }
     case 'workday': {
       const el = root.querySelector<HTMLElement>(
         '[data-automation-id="jobTitle"]',
       );
-      return (el?.textContent ?? '').trim();
+      const direct = (el?.textContent ?? '').trim();
+      if (direct) return direct;
+      return fallbackTitle(root);
     }
   }
 };
