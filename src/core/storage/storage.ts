@@ -232,3 +232,23 @@ export const updateProfile = async (patch: Partial<Profile>): Promise<Profile> =
 export const onChangeProfile = async (cb: WatchCallback<Profile | null>) => {
   return profile.watch(cb);
 };
+
+export type FloatingBarPosition = {
+  x: number;
+  y: number;
+};
+
+const floatingBarPosition = storage.defineItem<FloatingBarPosition | null>(
+  'local:floatingBarPosition',
+  {
+    fallback: null,
+  },
+);
+
+export const getFloatingBarPosition = async (): Promise<FloatingBarPosition | null> => {
+  return await floatingBarPosition.getValue();
+};
+
+export const setFloatingBarPosition = async (value: FloatingBarPosition): Promise<void> => {
+  await floatingBarPosition.setValue(value);
+};

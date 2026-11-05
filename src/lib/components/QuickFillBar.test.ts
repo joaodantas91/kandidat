@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, unmount } from 'svelte';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
-import { setProfile, getProfile } from '@/core/storage/storage';
+import { setProfile, getProfile, getFloatingBarPosition } from '@/core/storage/storage';
 import QuickFillBar from './QuickFillBar.svelte';
 import { detectFields } from '@/core/autofill/fieldDetector';
 
@@ -203,6 +203,66 @@ describe('QuickFillBar.svelte', () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
 
     expect(target.querySelector('#profile-preview')).toBeNull();
+
+    unmount(comp);
+  });
+
+  it('renders an accessible drag handle with a dots grip icon', async () => {
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    await setProfile({ name: 'John Doe', email: 'john@example.com' });
+
+    document.body.innerHTML = '<input name="fullName" value="John Doe" />';
+
+    const comp = mount(QuickFillBar, { target });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+
+    const handle = target.querySelector('.drag-handle');
+    expect(handle).not.toBeNull();
+    expect(handle?.getAttribute('aria-label')).toBe('Drag to reposition the bar');
+    expect(handle?.querySelector('svg circle')).not.toBeNull();
+    expect(handle?.getAttribute('type')).toBe('button');
+
+    unmount(comp);
+  });
+
+  it('clamps drag position within window bounds and persists it', async () => {
+    window.innerWidth = 800;
+    window.innerHeight = 600;
+
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    await setProfile({ name: 'John Doe' });
+
+    document.body.innerHTML = '<input name="fullName" value="John Doe" />';
+
+    const comp = mount(QuickFillBar, { target });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+
+    const bar = target.querySelector('.quickfill-bar')!;
+    const handle = target.querySelector('.drag-handle')!;
+
+    handle.dispatchEvent(
+      new MouseEvent('mousedown', { clientX: 100, clientY: 100, bubbles: true, cancelable: true }),
+    );
+    expect(bar.classList.contains('is-dragging')).toBe(true);
+
+    document.dispatchEvent(
+      new MouseEvent('mousemove', { clientX: 5000, clientY: 5000, bubbles: true, cancelable: true }),
+    );
+
+    document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true }));
+
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(bar.classList.contains('is-dragging')).toBe(false);
+
+    const pos = await getFloatingBarPosition();
+    expect(pos).not.toBeNull();
+    expect(pos!.x).toBeGreaterThanOrEqual(0);
+    expect(pos!.y).toBeGreaterThanOrEqual(0);
+    expect(pos!.x).toBeLessThanOrEqual(800);
+    expect(pos!.y).toBeLessThanOrEqual(600);
 
     unmount(comp);
   });

@@ -3,7 +3,7 @@ import componentsCss from '/src/styles/components.css?raw';
 import { mount } from 'svelte';
 import { fillApplication } from '@/core/ats';
 import { extractJobContext, type JobContext } from '@/core/ats/jobContext';
-import { getProfile } from '@/core/storage/storage';
+import { getProfile, getFloatingBarPosition } from '@/core/storage/storage';
 import { ATS_MATCHES } from '@/core/ats/matches';
 import { detectFields } from '@/core/autofill/fieldDetector';
 import { detectWorkdayStep, type WorkdayStep } from '@/core/ats/workday';
@@ -15,20 +15,25 @@ export const AUTO_FILL_MESSAGE = 'AUTO_FILL';
 
 export const FLOATING_HOST_ID = 'kandidat-floating-root';
 
-const HOST_STYLES = `
-  :host {
-    all: initial;
-    font-family: var(--font-sans, system-ui, sans-serif);
-    color: var(--color-text-primary);
-    background: var(--color-bg-surface);
-    position: fixed !important;
-    right: 24px !important;
-    bottom: 24px !important;
-    z-index: 2147483647 !important;
-    display: block !important;
-    isolation: isolate !important;
-  }
-`;
+function hostStyles(position: { x: number; y: number } | null): string {
+  const offset = position
+    ? `left: ${position.x}px !important;\n      top: ${position.y}px !important;`
+    : `right: 24px !important;\n      bottom: 24px !important;`;
+
+  return `
+    :host {
+      all: initial;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      color: var(--color-text-primary);
+      background: var(--color-bg-surface);
+      position: fixed !important;
+      ${offset}
+      z-index: 2147483647 !important;
+      display: block !important;
+      isolation: isolate !important;
+    }
+  `;
+}
 
 async function fillProfile() {
   try {
@@ -64,13 +69,15 @@ async function injectFloatingBar(doc: Document = document) {
   const hasFields = detectFields(doc);
   if (Object.keys(hasFields).length === 0) return null;
 
+  const position = await getFloatingBarPosition();
+
   const host = doc.createElement('div');
   host.id = FLOATING_HOST_ID;
 
   const shadow = host.attachShadow({ mode: 'open' });
 
   const style = doc.createElement('style');
-  style.textContent = HOST_STYLES;
+  style.textContent = hostStyles(position);
   shadow.appendChild(style);
 
   const container = doc.createElement('div');

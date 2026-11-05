@@ -5,6 +5,11 @@
   import { detectFields, FIELD_KEYS, type DetectedFields } from '@/core/autofill/fieldDetector';
   import { showToast } from '@/lib/toastStore';
   import type { JobContext } from '@/core/ats/jobContext';
+  import {
+    getFloatingBarPosition,
+    setFloatingBarPosition,
+    type FloatingBarPosition,
+  } from '@/core/storage/storage';
 
   let profile: Profile | null = $state(null);
   let isLoading: boolean = $state(true);
@@ -13,6 +18,13 @@
   let showPreview: boolean = $state(false);
   let totalDetected: number = $state(0);
   let fieldCheckInterval: ReturnType<typeof setInterval> | null = null;
+  let barPosition: FloatingBarPosition | null = $state(null);
+  let isDragging = $state(false);
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let startPosX = 0;
+  let startPosY = 0;
+  let barEl: HTMLElement | null = null;
   const { jobContext = null }: { jobContext?: JobContext | null } = $props();
 
   async function loadProfile() {
@@ -36,6 +48,7 @@
   onMount(async () => {
     await loadProfile();
     checkFields();
+    await loadPosition();
     fieldCheckInterval = setInterval(checkFields, 2000);
   });
 
@@ -53,9 +66,74 @@
       showToast('Profile filled', 'success');
     } catch {
       showToast('Failed to fill profile', 'error');
-    } finally {
+    }     finally {
       isFilling = false;
     }
+  }
+
+  function clampPosition(x: number, y: number, width: number, height: number) {
+    const maxX = Math.max(0, window.innerWidth - width);
+    const maxY = Math.max(0, window.innerHeight - height);
+    return {
+      x: Math.min(Math.max(0, x), maxX),
+      y: Math.min(Math.max(0, y), maxY),
+    };
+  }
+
+  async function savePosition(x: number, y: number) {
+    barPosition = { x, y };
+    await setFloatingBarPosition({ x, y });
+  }
+
+  async function loadPosition() {
+    barPosition = await getFloatingBarPosition();
+    if (barPosition && barEl) {
+      barEl.style.left = `${barPosition.x}px`;
+      barEl.style.top = `${barPosition.y}px`;
+      barEl.style.right = 'auto';
+      barEl.style.bottom = 'auto';
+    }
+  }
+
+  function handleDragStart(event: MouseEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!barEl) return;
+    isDragging = true;
+    const rect = barEl.getBoundingClientRect();
+    dragStartX = event.clientX;
+    dragStartY = event.clientY;
+    startPosX = rect.left;
+    startPosY = rect.top;
+    document.addEventListener('mousemove', handleDragMove);
+    document.addEventListener('mouseup', handleDragEnd);
+    barEl.classList.add('is-dragging');
+    barEl.style.cursor = 'grabbing';
+  }
+
+  function handleDragMove(event: MouseEvent) {
+    if (!isDragging || !barEl) return;
+    event.preventDefault();
+    const dx = event.clientX - dragStartX;
+    const dy = event.clientY - dragStartY;
+    const rect = barEl.getBoundingClientRect();
+    const { x, y } = clampPosition(startPosX + dx, startPosY + dy, rect.width, rect.height);
+    barPosition = { x, y };
+    barEl.style.left = `${x}px`;
+    barEl.style.top = `${y}px`;
+  }
+
+  function handleDragEnd() {
+    if (!isDragging || !barEl) return;
+    isDragging = false;
+    document.removeEventListener('mousemove', handleDragMove);
+    document.removeEventListener('mouseup', handleDragEnd);
+    barEl.classList.remove('is-dragging');
+    barEl.style.cursor = '';
+    const rect = barEl.getBoundingClientRect();
+    const x = Math.min(Math.max(0, barPosition?.x ?? rect.left), Math.max(0, window.innerWidth - rect.width));
+    const y = Math.min(Math.max(0, barPosition?.y ?? rect.top), Math.max(0, window.innerHeight - rect.height));
+    void savePosition(x, y);
   }
 
   function getInitials(name: string): string {
@@ -113,7 +191,35 @@
   });
 </script>
 
-<div class="quickfill-bar" role="region" aria-label="Quick fill profile">
+<div
+  class="quickfill-bar"
+  role="region"
+  aria-label="Quick fill profile"
+  bind:this={barEl}
+>
+  <button
+    type="button"
+    class="drag-handle"
+    aria-label="Drag to reposition the bar"
+    title="Drag to reposition"
+    onmousedown={handleDragStart}
+  >
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="5" r="1"></circle>
+      <circle cx="12" cy="12" r="1"></circle>
+      <circle cx="12" cy="19" r="1"></circle>
+    </svg>
+  </button>
   {#if isLoading}
     <div class="quickfill-loading" aria-busy="true">
       <span class="spinner"></span>
@@ -326,7 +432,44 @@
     min-width: 280px;
     max-width: 360px;
     box-sizing: border-box;
-    position: relative;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2147483647;
+  }
+
+  .drag-handle {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    padding: var(--space-1);
+    margin-right: var(--space-1);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+    cursor: grab;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+
+  .drag-handle:hover {
+    background: var(--color-bg-elevated);
+    border-color: var(--color-border-hover);
+    color: var(--color-text-primary);
+  }
+
+  .drag-handle:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+
+  .drag-handle svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
   }
 
   .quickfill-loading {
