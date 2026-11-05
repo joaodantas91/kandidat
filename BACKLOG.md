@@ -411,7 +411,7 @@ Important form behaviors:
   - **Files:** `src/entrypoints/popup/app.css`, `src/entrypoints/popup/App.svelte`, `src/entrypoints/floating.content.ts`, `src/lib/components/QuickFillBar.svelte`.
   - **Criteria:** Popup displays complete dark UI card with 320px width; Quick Fill floating bar renders on dark card with visible high-contrast typography; tests pass with exit code 0.
 
-- [ ] **TASK-38: End-to-End WXT Build Verification & Distribution Packaging**
+- [x] **TASK-38: End-to-End WXT Build Verification & Distribution Packaging**
   - **Goal:** Verify production packaging with `wxt build` for Chromium and Firefox targets, ensuring zero type errors, asset bundling integrity, and clean manifest output.
   - **Files:** `wxt.config.ts`, `package.json`.
   - **Criteria:** `wxt build` runs cleanly with exit code 0, emitting valid `.output/chrome-mv3` package.
