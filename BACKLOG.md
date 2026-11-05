@@ -466,7 +466,22 @@ Important form behaviors:
   - **Files:** `src/entrypoints/options/Options.svelte`.
   - **Criteria:** Smooth indicator sliding without layout shift; respects `prefers-reduced-motion`; passes vitest.
 
-- [ ] **TASK-49: Production Chrome & Firefox Package Integrity CI Verification**
+- [x] **TASK-49: Production Chrome & Firefox Package Integrity CI Verification**
   - **Goal:** Run full end-to-end distribution builds (`bun run build` + `bun run build:firefox` + `bun run check` + `bun run test`), verifying asset sizes, manifest permissions, and zero packaging errors.
   - **Files:** `wxt.config.ts`, `package.json`.
   - **Criteria:** Exits with code 0 across all verification steps; generates ready-to-publish packages in `.output/`.
+
+- [ ] **TASK-50: Autofill Form Success Sound Notification Toggle in Options**
+  - **Goal:** Add an optional subtle audio chime upon successful form autofill, with volume slider and toggle in Options page settings.
+  - **Files:** `src/entrypoints/options/Options.svelte`, `src/core/storage/settings.ts`, `src/entrypoints/floating.content.ts`.
+  - **Criteria:** Audio synthesized cleanly via Web Audio API without asset dependencies; user can enable/disable and test sound in settings.
+
+- [ ] **TASK-51: Candidate Profile Multi-Profile Switcher (e.g. Technical vs Management CV)**
+  - **Goal:** Allow candidates to save and toggle between multiple named profiles (e.g. "Software Engineer" vs "Tech Lead"), with an instant switcher dropdown in the popup.
+  - **Files:** `src/core/storage/storage.ts`, `src/entrypoints/popup/App.svelte`, `src/entrypoints/options/Options.svelte`.
+  - **Criteria:** Multi-profile schema with active profile pointer; instant reactive switch across popup and floating bar; unit tests pass 100%.
+
+- [ ] **TASK-52: Automated GitHub Release Packaging & Asset Checksum Verification**
+  - **Goal:** Create automated release script (`scripts/package-release.sh`) that computes SHA256 checksums for Chrome and Firefox `.zip` packages and verifies manifest version alignment.
+  - **Files:** `scripts/package-release.sh`, `package.json`.
+  - **Criteria:** Script runs cleanly, generating `checksums.txt` and verified `.zip` distributions.
