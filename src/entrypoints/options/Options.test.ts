@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { mount, unmount } from 'svelte';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import Options from './Options.svelte';
@@ -9,6 +9,12 @@ import {
 } from '@/core/storage/settings';
 import { getProfile, setProfile } from '@/core/storage/storage';
 import { i18n } from '@/core/i18n';
+
+const mocks = vi.hoisted(() => ({
+  playChime: vi.fn(),
+}));
+
+vi.mock('@/core/audio/chime', () => ({ playChime: mocks.playChime }));
 
 describe('Options.svelte', () => {
   let target: HTMLElement;
@@ -263,6 +269,73 @@ describe('Options.svelte', () => {
 
     expect(target.querySelector('.modal-overlay')).toBeNull();
     expect((await getSettings()).blacklistKeywords).toEqual(['custom']);
+
+    unmount(comp);
+  });
+
+  it('renders sound toggle, volume slider, and test button', async () => {
+    const comp = mount(Options, { target });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const toggle = target.querySelector<HTMLInputElement>('#sound-toggle')!;
+    expect(toggle).not.toBeNull();
+    expect(toggle.checked).toBe(false);
+
+    const volume = target.querySelector<HTMLInputElement>('#sound-volume')!;
+    expect(volume).not.toBeNull();
+    expect(volume.disabled).toBe(true);
+
+    const testBtn = target.querySelector<HTMLButtonElement>(
+      'button.btn-secondary.btn-sm',
+    )!;
+    expect(testBtn.textContent).toContain('Test sound');
+    expect(testBtn.disabled).toBe(true);
+
+    unmount(comp);
+  });
+
+  it('toggles sound setting and enables controls', async () => {
+    const comp = mount(Options, { target });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const toggle = target.querySelector<HTMLInputElement>('#sound-toggle')!;
+    toggle.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const settings = await getSettings();
+    expect(settings.soundEnabled).toBe(true);
+
+    const volume = target.querySelector<HTMLInputElement>('#sound-volume')!;
+    expect(volume.disabled).toBe(false);
+
+    const testBtn = target.querySelector<HTMLButtonElement>(
+      'button.btn-secondary.btn-sm',
+    )!;
+    expect(testBtn.disabled).toBe(false);
+
+    unmount(comp);
+  });
+
+  it('test button plays chime with current volume', async () => {
+    const comp = mount(Options, { target });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const toggle = target.querySelector<HTMLInputElement>('#sound-toggle')!;
+    toggle.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const volume = target.querySelector<HTMLInputElement>('#sound-volume')!;
+    volume.value = '0.8';
+    volume.dispatchEvent(new Event('input'));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const testBtn = target.querySelector<HTMLButtonElement>(
+      'button.btn-secondary.btn-sm',
+    )!;
+    testBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(mocks.playChime).toHaveBeenCalledWith({ volume: 0.8 });
 
     unmount(comp);
   });

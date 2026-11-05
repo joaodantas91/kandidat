@@ -9,6 +9,7 @@
     DEFAULT_BLACKLIST_KEYWORDS,
     type Settings,
   } from '@/core/storage/settings';
+  import { playChime } from '@/core/audio/chime';
   import { showToast, dismissToast, toasts } from '@/lib/toastStore';
   import { i18n } from '@/core/i18n';
   import { clearAllData } from '@/core/storage/storage';
@@ -30,6 +31,8 @@
   let statusTimeout: ReturnType<typeof setTimeout> | undefined;
   let toastId: string | undefined;
   let language: 'auto' | 'en' | 'es' | 'pt' = $state('auto');
+  let soundEnabled: boolean = $state(false);
+  let soundVolume: number = $state(0.2);
   let shortcutModalOpen = $state(false);
   let clearAllModalOpen = $state(false);
   let tabsNav: HTMLElement | undefined;
@@ -67,6 +70,11 @@
     status_auto_filter_disabled: locales[language === 'auto' ? 'en' : language].status_auto_filter_disabled,
     status_settings_saved: locales[language === 'auto' ? 'en' : language].status_settings_saved,
     status_reset_defaults: locales[language === 'auto' ? 'en' : language].status_reset_defaults,
+    sound_toggle: locales[language === 'auto' ? 'en' : language].sound_toggle,
+    sound_volume: locales[language === 'auto' ? 'en' : language].sound_volume,
+    sound_test: locales[language === 'auto' ? 'en' : language].sound_test,
+    status_sound_enabled: locales[language === 'auto' ? 'en' : language].status_sound_enabled,
+    status_sound_disabled: locales[language === 'auto' ? 'en' : language].status_sound_disabled,
   });
 
   async function setLanguage(lang: 'auto' | 'en' | 'es' | 'pt') {
@@ -123,6 +131,34 @@
     );
   }
 
+  async function handleToggleSound() {
+    soundEnabled = !soundEnabled;
+    const current = await getSettings();
+    await setSettings({
+      ...current,
+      soundEnabled,
+      soundVolume,
+    });
+    showStatus(
+      soundEnabled ? t.status_sound_enabled : t.status_sound_disabled,
+    );
+  }
+
+  async function handleTestSound() {
+    playChime({ volume: soundVolume });
+    showStatus('Sound test played');
+  }
+
+  async function handleSoundVolumeChange(event: Event) {
+    const value = Number((event.target as HTMLInputElement).value);
+    soundVolume = value;
+    const current = await getSettings();
+    await setSettings({
+      ...current,
+      soundVolume,
+    });
+  }
+
   async function handleResetDefaults() {
     const res = await resetSettings();
     keywords = [...res.blacklistKeywords];
@@ -146,6 +182,8 @@
     const settings = await getSettings();
     keywords = settings.blacklistKeywords ?? [...DEFAULT_BLACKLIST_KEYWORDS];
     autoFilterEnabled = settings.autoFilterEnabled ?? true;
+    soundEnabled = settings.soundEnabled ?? false;
+    soundVolume = settings.soundVolume ?? 0.2;
     updateIndicator();
   });
 </script>
@@ -253,6 +291,43 @@
             />
             <span>{t.toggle_label}</span>
           </label>
+        </div>
+
+        <div class="toggle-row">
+          <label class="toggle-label" for="sound-toggle">
+            <input
+              id="sound-toggle"
+              type="checkbox"
+              checked={soundEnabled}
+              onchange={handleToggleSound}
+            />
+            <span>{t.sound_toggle}</span>
+          </label>
+          <div class="sound-controls">
+            <label class="sound-volume-label" for="sound-volume">
+              {t.sound_volume}
+            </label>
+            <input
+              id="sound-volume"
+              type="range"
+              min="0"
+              max="1"
+              step="0.1"
+              bind:value={soundVolume}
+              oninput={handleSoundVolumeChange}
+              class="input-field"
+              aria-label={t.sound_volume}
+              disabled={!soundEnabled}
+            />
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              onclick={handleTestSound}
+              disabled={!soundEnabled}
+            >
+              {t.sound_test}
+            </button>
+          </div>
         </div>
 
         <form class="add-keyword-form" onsubmit={handleAddKeyword}>
@@ -554,6 +629,37 @@
   .toggle-label input[type='checkbox'] {
     cursor: pointer;
     accent-color: var(--color-text-primary);
+  }
+
+  .sound-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-left: var(--space-4);
+  }
+
+  .sound-volume-label {
+    font-size: var(--font-sm);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+
+  .sound-controls input[type='range'] {
+    width: 110px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  .sound-controls input[type='range']:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .sound-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .add-keyword-form {

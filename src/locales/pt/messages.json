@@ -16,5 +16,10 @@
   "status_auto_filter_enabled": "Filtragem automática ativada",
   "status_auto_filter_disabled": "Filtragem automática desativada",
   "status_settings_saved": "Configurações salvas",
-  "status_reset_defaults": "Palavras-chave restauradas aos padrões"
+  "status_reset_defaults": "Palavras-chave restauradas aos padrões",
+  "sound_toggle": "Tocar som de sucesso ao preenchimento automático",
+  "sound_volume": "Volume",
+  "sound_test": "Testar som",
+  "status_sound_enabled": "Som de sucesso ativado",
+  "status_sound_disabled": "Som de sucesso desativado"
 }

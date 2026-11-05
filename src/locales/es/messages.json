@@ -16,5 +16,10 @@
   "status_auto_filter_enabled": "Filtrado automático activado",
   "status_auto_filter_disabled": "Filtrado automático desactivado",
   "status_settings_saved": "Configuración guardada",
-  "status_reset_defaults": "Restablecer palabras clave a valores predeterminados"
+  "status_reset_defaults": "Restablecer palabras clave a valores predeterminados",
+  "sound_toggle": "Reproducir sonido de éxito al autocompletar",
+  "sound_volume": "Volumen",
+  "sound_test": "Probar sonido",
+  "status_sound_enabled": "Sonido de éxito activado",
+  "status_sound_disabled": "Sonido de éxito desactivado"
 }

@@ -4,10 +4,12 @@ import { mount } from 'svelte';
 import { fillApplication } from '@/core/ats';
 import { extractJobContext, type JobContext } from '@/core/ats/jobContext';
 import { getProfile, getFloatingBarPosition } from '@/core/storage/storage';
+import { getSettings } from '@/core/storage/settings';
 import { ATS_MATCHES } from '@/core/ats/matches';
 import { detectFields } from '@/core/autofill/fieldDetector';
 import { detectWorkdayStep, type WorkdayStep } from '@/core/ats/workday';
 import QuickFillBar from '@/lib/components/QuickFillBar.svelte';
+import { playChime } from '@/core/audio/chime';
 
 export { ATS_MATCHES };
 
@@ -35,10 +37,24 @@ function hostStyles(position: { x: number; y: number } | null): string {
   `;
 }
 
+async function playAutofillChime() {
+  try {
+    const settings = await getSettings();
+    if (settings.soundEnabled) {
+      playChime({ volume: settings.soundVolume ?? 0.2 });
+    }
+  } catch {
+    // Sound is non-critical; never block autofill.
+  }
+}
+
 async function fillProfile() {
   try {
     const profile = await getProfile();
-    if (profile) fillApplication(profile, new URL(location.href));
+    if (profile) {
+      fillApplication(profile, new URL(location.href));
+      void playAutofillChime();
+    }
   } catch (error) {
     console.error('Kandidat autofill failed:', error);
   }

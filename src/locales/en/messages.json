@@ -16,5 +16,10 @@
   "status_auto_filter_enabled": "Auto-filter enabled",
   "status_auto_filter_disabled": "Auto-filter disabled",
   "status_settings_saved": "Settings saved",
-  "status_reset_defaults": "Reset keywords to defaults"
+  "status_reset_defaults": "Reset keywords to defaults",
+  "sound_toggle": "Play success sound on autofill",
+  "sound_volume": "Volume",
+  "sound_test": "Test sound",
+  "status_sound_enabled": "Success sound enabled",
+  "status_sound_disabled": "Success sound disabled"
 }

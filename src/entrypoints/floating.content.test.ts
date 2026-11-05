@@ -9,16 +9,24 @@ import {
 const mocks = vi.hoisted(() => ({
   fillApplication: vi.fn(),
   getProfile: vi.fn(),
+  getSettings: vi.fn(),
+  playChime: vi.fn(),
 }));
 
 vi.mock('@/core/ats', () => ({ fillApplication: mocks.fillApplication }));
 vi.mock('@/core/storage/storage', () => ({ getProfile: mocks.getProfile }));
+vi.mock('@/core/storage/settings', () => ({ getSettings: mocks.getSettings }));
+vi.mock('@/core/audio/chime', () => ({ playChime: mocks.playChime }));
 
 describe('floating.content keyboard hotkeys', () => {
   beforeEach(() => {
     fakeBrowser.reset();
     vi.clearAllMocks();
     document.body.innerHTML = '';
+    mocks.getSettings.mockResolvedValue({
+      soundEnabled: false,
+      soundVolume: 0.2,
+    });
   });
 
   it('triggers autofill on Alt+Shift+F', () => {
@@ -89,5 +97,52 @@ describe('floating.content keyboard hotkeys', () => {
     handleGlobalKeydown(escapeEvent, document);
 
     expect(document.getElementById(FLOATING_HOST_ID)).toBeNull();
+  });
+
+  it('plays chime when autofill completes and sound is enabled', async () => {
+    mocks.getProfile.mockResolvedValue({ name: 'Jane Doe', email: 'jane@example.com' });
+    mocks.getSettings.mockResolvedValue({
+      soundEnabled: true,
+      soundVolume: 0.7,
+    });
+
+    const event = new KeyboardEvent('keydown', {
+      code: 'KeyF',
+      key: 'F',
+      altKey: true,
+      shiftKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+
+    handleGlobalKeydown(event, document);
+
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(mocks.getSettings).toHaveBeenCalled();
+    expect(mocks.playChime).toHaveBeenCalledWith({ volume: 0.7 });
+  });
+
+  it('does not play chime when sound is disabled', async () => {
+    mocks.getProfile.mockResolvedValue({ name: 'Jane Doe', email: 'jane@example.com' });
+    mocks.getSettings.mockResolvedValue({
+      soundEnabled: false,
+      soundVolume: 0.2,
+    });
+
+    const event = new KeyboardEvent('keydown', {
+      code: 'KeyF',
+      key: 'F',
+      altKey: true,
+      shiftKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+
+    handleGlobalKeydown(event, document);
+
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(mocks.playChime).not.toHaveBeenCalled();
   });
 });

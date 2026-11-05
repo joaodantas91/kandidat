@@ -17,12 +17,16 @@ export interface Settings {
   blacklistKeywords: string[];
   autoFilterEnabled?: boolean;
   language?: 'auto' | 'en' | 'es' | 'pt';
+  soundEnabled?: boolean;
+  soundVolume?: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   blacklistKeywords: DEFAULT_BLACKLIST_KEYWORDS,
   autoFilterEnabled: true,
   language: 'auto',
+  soundEnabled: false,
+  soundVolume: 0.2,
 };
 
 const settings = storage.defineItem<Settings>('local:settings', {
