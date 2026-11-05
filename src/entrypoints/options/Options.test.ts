@@ -170,7 +170,7 @@ describe('Options.svelte', () => {
 
     // Change to Spanish
     select.value = 'es';
-    select.dispatchEvent(new Event('change'));
+    select.dispatchEvent(new Event('change', { bubbles: true }));
     await new Promise((resolve) => setTimeout(resolve, 50));
 
     const updatedSettings = await getSettings();
@@ -182,7 +182,7 @@ describe('Options.svelte', () => {
 
     // Change to Portuguese
     select.value = 'pt';
-    select.dispatchEvent(new Event('change'));
+    select.dispatchEvent(new Event('change', { bubbles: true }));
     await new Promise((resolve) => setTimeout(resolve, 50));
 
     const ptSettings = await getSettings();

@@ -117,8 +117,8 @@
   @import '/src/styles/tokens.css';
   @import '/src/styles/components.css';
 
-  html,
-  body {
+  :global(html),
+  :global(body) {
     width: 320px;
     min-height: 420px;
   }

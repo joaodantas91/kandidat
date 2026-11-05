@@ -27,7 +27,7 @@
   let statusMessage: string = $state('');
   let statusTimeout: ReturnType<typeof setTimeout> | undefined;
   let toastId: string | undefined;
-  let language: string = $state('auto');
+  let language: 'auto' | 'en' | 'es' | 'pt' = $state('auto');
 
   const t = $derived({
     header: locales[language === 'auto' ? 'en' : language].header,
@@ -50,11 +50,11 @@
     status_reset_defaults: locales[language === 'auto' ? 'en' : language].status_reset_defaults,
   });
 
-  async function setLanguage(lang: string) {
+  async function setLanguage(lang: 'auto' | 'en' | 'es' | 'pt') {
     language = lang;
     const current = await getSettings();
-    await setSettings({ ...current, language: lang as any });
-    i18n.setPreference(lang as any);
+    await setSettings({ ...current, language: lang });
+    i18n.setPreference(lang);
   }
 
   function showStatus(msg: string) {
