@@ -491,7 +491,7 @@
   }
 
   .options-container {
-    max-width: 640px;
+    max-width: 800px;
     width: 100%;
     margin: var(--space-8) auto;
     padding: var(--space-4);

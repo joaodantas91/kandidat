@@ -1,4 +1,4 @@
-:root {
+:root, :host {
   --color-bg-canvas: #111111;
   --color-bg-surface: #181818;
   --color-bg-elevated: #1c1c1c;
