@@ -471,7 +471,7 @@ Important form behaviors:
   - **Files:** `wxt.config.ts`, `package.json`.
   - **Criteria:** Exits with code 0 across all verification steps; generates ready-to-publish packages in `.output/`.
 
-- [ ] **TASK-50: Autofill Form Success Sound Notification Toggle in Options**
+- [x] **TASK-50: Autofill Form Success Sound Notification Toggle in Options**
   - **Goal:** Add an optional subtle audio chime upon successful form autofill, with volume slider and toggle in Options page settings.
   - **Files:** `src/entrypoints/options/Options.svelte`, `src/core/storage/settings.ts`, `src/entrypoints/floating.content.ts`.
   - **Criteria:** Audio synthesized cleanly via Web Audio API without asset dependencies; user can enable/disable and test sound in settings.
