@@ -476,7 +476,7 @@ Important form behaviors:
   - **Files:** `src/entrypoints/options/Options.svelte`, `src/core/storage/settings.ts`, `src/entrypoints/floating.content.ts`.
   - **Criteria:** Audio synthesized cleanly via Web Audio API without asset dependencies; user can enable/disable and test sound in settings.
 
-- [ ] **TASK-51: Candidate Profile Multi-Profile Switcher (e.g. Technical vs Management CV)**
+- [x] **TASK-51: Candidate Profile Multi-Profile Switcher (e.g. Technical vs Management CV)**
   - **Goal:** Allow candidates to save and toggle between multiple named profiles (e.g. "Software Engineer" vs "Tech Lead"), with an instant switcher dropdown in the popup.
   - **Files:** `src/core/storage/storage.ts`, `src/entrypoints/popup/App.svelte`, `src/entrypoints/options/Options.svelte`.
   - **Criteria:** Multi-profile schema with active profile pointer; instant reactive switch across popup and floating bar; unit tests pass 100%.
