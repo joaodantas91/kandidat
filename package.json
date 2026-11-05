@@ -2,7 +2,7 @@
   "name": "kandidat",
   "description": "Extensão de navegador inteligente para autofill de vagas",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "wxt",
@@ -14,6 +14,7 @@
     "check": "svelte-check --tsconfig ./tsconfig.json",
     "postinstall": "wxt prepare",
     "test": "vitest",
+    "release": "bash scripts/package-release.sh",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
