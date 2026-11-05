@@ -22,6 +22,37 @@ const LINK_SELECTORS = {
   website: '[data-automation-id="website"]',
 };
 
+export const WORKDAY_STEP_SELECTORS = {
+  'my-information': '[data-automation-id="legalNameSection_firstName"]',
+  'work-experience': '[data-automation-id="workExperienceSection_jobTitle"]',
+  'education': '[data-automation-id="educationSection_schoolName"]',
+  'questions': '[data-automation-id="applyFlowQuestionsPage"]',
+  'review': '[data-automation-id="applyFlowReviewPage"]',
+} as const;
+
+export type WorkdayStep = keyof typeof WORKDAY_STEP_SELECTORS;
+
+const STEP_HEADINGS: Record<string, WorkdayStep> = {
+  'my information': 'my-information',
+  'work experience': 'work-experience',
+  'education': 'education',
+  'application questions': 'questions',
+  'review': 'review',
+};
+
+export const detectWorkdayStep = (root: ParentNode = document): WorkdayStep | null => {
+  for (const heading of root.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+    const key = STEP_HEADINGS[(heading as HTMLHeadingElement).textContent?.trim().toLowerCase() ?? ''];
+    if (key) return key;
+  }
+
+  for (const [key, selector] of Object.entries(WORKDAY_STEP_SELECTORS)) {
+    if (root.querySelector(selector)) return key as WorkdayStep;
+  }
+
+  return null;
+};
+
 const findInput = (root: ParentNode, selector: string) => {
   return root.querySelector<HTMLInputElement>(selector);
 };

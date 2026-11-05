@@ -5,6 +5,7 @@ import { fillApplication } from '@/core/ats';
 import { getProfile } from '@/core/storage/storage';
 import { ATS_MATCHES } from '@/core/ats/matches';
 import { detectFields } from '@/core/autofill/fieldDetector';
+import { detectWorkdayStep, type WorkdayStep } from '@/core/ats/workday';
 import QuickFillBar from '@/lib/components/QuickFillBar.svelte';
 
 export { ATS_MATCHES };
@@ -52,6 +53,8 @@ export function triggerAutoFill() {
 
 let floatingHost: HTMLDivElement | null = null;
 let fieldCheckInterval: ReturnType<typeof setInterval> | null = null;
+let urlWatcher: { stop: () => void } | null = null;
+let stepWatcher: { stop: () => void } | null = null;
 
 async function injectFloatingBar(doc: Document = document) {
   if (doc.getElementById(FLOATING_HOST_ID)) return null;
@@ -95,12 +98,13 @@ function removeFloatingBar(doc: Document = document) {
   floatingHost = null;
 }
 
-async function checkAndUpdateBar(doc: Document = document) {
+async function checkAndUpdateBar(doc: Document = document, force = false) {
   const hasFields = detectFields(doc);
   const hasHost = doc.getElementById(FLOATING_HOST_ID);
 
   if (Object.keys(hasFields).length > 0) {
-    if (!hasHost) {
+    if (!hasHost || force) {
+      if (force && hasHost) removeFloatingBar(doc);
       await injectFloatingBar(doc);
     }
   } else {
@@ -108,6 +112,56 @@ async function checkAndUpdateBar(doc: Document = document) {
       removeFloatingBar();
     }
   }
+}
+
+export function startUrlWatcher(onChange: () => void, doc: Document = document) {
+  const win = doc.defaultView ?? window;
+  const notify = () => void onChange();
+
+  const originalPushState = win.history.pushState.bind(win.history);
+  const originalReplaceState = win.history.replaceState.bind(win.history);
+
+  win.history.pushState = ((...args: Parameters<History['pushState']>) => {
+    originalPushState(...args);
+    notify();
+  }) as History['pushState'];
+
+  win.history.replaceState = ((...args: Parameters<History['replaceState']>) => {
+    originalReplaceState(...args);
+    notify();
+  }) as History['replaceState'];
+
+  win.addEventListener('popstate', notify);
+  win.addEventListener('hashchange', notify);
+
+  return {
+    stop: () => {
+      win.history.pushState = originalPushState;
+      win.history.replaceState = originalReplaceState;
+      win.removeEventListener('popstate', notify);
+      win.removeEventListener('hashchange', notify);
+    },
+  };
+}
+
+export function startStepWatcher(
+  onStepChange: (step: WorkdayStep | null) => void,
+  root: ParentNode = document,
+) {
+  let current = detectWorkdayStep(root);
+  const observer = new MutationObserver(() => {
+    const next = detectWorkdayStep(root);
+    if (next !== current) {
+      current = next;
+      void onStepChange(next);
+    }
+  });
+
+  observer.observe(root, { childList: true, subtree: true });
+
+  return {
+    stop: () => observer.disconnect(),
+  };
 }
 
 export function handleGlobalKeydown(e: KeyboardEvent, doc: Document = document): void {
@@ -146,11 +200,21 @@ export default defineContentScript({
       subtree: true,
     });
 
+    urlWatcher = startUrlWatcher(() => {
+      void checkAndUpdateBar(document, true);
+    });
+
+    stepWatcher = startStepWatcher((step) => {
+      void checkAndUpdateBar(document, true);
+    }, document);
+
     return () => {
       window.removeEventListener('keydown', onKeydown);
       if (fieldCheckInterval) clearInterval(fieldCheckInterval);
       removeFloatingBar();
       observer.disconnect();
+      urlWatcher?.stop();
+      stepWatcher?.stop();
     };
   },
 });

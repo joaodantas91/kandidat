@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fillWorkday, splitName } from './workday';
+import { detectWorkdayStep, fillWorkday, splitName } from './workday';
 import type { Profile } from '../storage/storage';
 
 const fixture = readFileSync(
@@ -274,5 +274,50 @@ describe('fillWorkday', () => {
 
     const yesRadio = input('input[value="yes"]') as HTMLInputElement;
     expect(yesRadio?.checked).toBe(true);
+  });
+});
+
+describe('detectWorkdayStep', () => {
+  beforeEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('detects My Information step by heading', () => {
+    document.body.innerHTML = '<h2>My Information</h2>';
+    expect(detectWorkdayStep(document)).toBe('my-information');
+  });
+
+  it('detects Work Experience step by heading', () => {
+    document.body.innerHTML = '<h2>Work Experience</h2>';
+    expect(detectWorkdayStep(document)).toBe('work-experience');
+  });
+
+  it('detects Education step by heading', () => {
+    document.body.innerHTML = '<h2>Education</h2>';
+    expect(detectWorkdayStep(document)).toBe('education');
+  });
+
+  it('detects Application Questions step by heading', () => {
+    document.body.innerHTML = '<h2>Application Questions</h2>';
+    expect(detectWorkdayStep(document)).toBe('questions');
+  });
+
+  it('detects Review step by heading', () => {
+    document.body.innerHTML = '<h2>Review</h2>';
+    expect(detectWorkdayStep(document)).toBe('review');
+  });
+
+  it('detects step by section marker fallback', () => {
+    document.body.innerHTML = '<input data-automation-id="workExperienceSection_jobTitle" />';
+    expect(detectWorkdayStep(document)).toBe('work-experience');
+  });
+
+  it('returns null when no step markers are present', () => {
+    document.body.innerHTML = '<div>unrelated content</div>';
+    expect(detectWorkdayStep(document)).toBeNull();
+  });
+
+  it('returns null on an empty document', () => {
+    expect(detectWorkdayStep(document)).toBeNull();
   });
 });
