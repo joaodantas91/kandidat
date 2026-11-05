@@ -451,7 +451,22 @@ Important form behaviors:
   - **Files:** `src/entrypoints/options/Options.svelte`, `src/entrypoints/options/profile/ProfileExportImport.svelte`.
   - **Criteria:** Confirmation modal prevents accidental data loss; resets storage to defaults; passes vitest.
 
-- [ ] **TASK-46: Popup Quick Fill Feedback Pill & Success Counter Animation**
+- [x] **TASK-46: Popup Quick Fill Feedback Pill & Success Counter Animation**
   - **Goal:** Add subtle reactive success feedback to the popup Fill button when invoked (pulsing success badge with filled field counter and auto-reset after 3s).
   - **Files:** `src/entrypoints/popup/App.svelte`, `src/styles/components.css`.
   - **Criteria:** High contrast tokens; smooth animation with reduced-motion support; passes vitest.
+
+- [ ] **TASK-47: Dynamic ATS Detection Badge & Current Portal Status Pill in Popup**
+  - **Goal:** In the popup header, show an active detection pill indicating whether the active tab is an ATS portal (e.g. `Lever`, `Greenhouse`, `Workday`, or `General Form`), giving immediate user context.
+  - **Files:** `src/entrypoints/popup/App.svelte`, `src/core/ats/platform.ts`.
+  - **Criteria:** Correctly displays ATS badge based on active tab URL; unit tests verify portal detection pill rendering.
+
+- [ ] **TASK-48: Options Page Tab Indicator Sliding Transition & Active Underline**
+  - **Goal:** Add sleek, animated active underline tab transition (`transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)`) matching modern dark web dashboards.
+  - **Files:** `src/entrypoints/options/Options.svelte`.
+  - **Criteria:** Smooth indicator sliding without layout shift; respects `prefers-reduced-motion`; passes vitest.
+
+- [ ] **TASK-49: Production Chrome & Firefox Package Integrity CI Verification**
+  - **Goal:** Run full end-to-end distribution builds (`bun run build` + `bun run build:firefox` + `bun run check` + `bun run test`), verifying asset sizes, manifest permissions, and zero packaging errors.
+  - **Files:** `wxt.config.ts`, `package.json`.
+  - **Criteria:** Exits with code 0 across all verification steps; generates ready-to-publish packages in `.output/`.
