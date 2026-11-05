@@ -94,12 +94,20 @@
     }
   }
 
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.code === 'Escape' && showPreview) {
+      showPreview = false;
+    }
+  }
+
   onMount(() => {
     document.addEventListener('click', handleOutsideClick);
+    window.addEventListener('keydown', handleKeydown);
   });
 
   onDestroy(() => {
     document.removeEventListener('click', handleOutsideClick);
+    window.removeEventListener('keydown', handleKeydown);
   });
 </script>
 

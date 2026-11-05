@@ -87,11 +87,12 @@ async function injectFloatingBar(doc: Document = document) {
   return host;
 }
 
-function removeFloatingBar() {
-  if (floatingHost && floatingHost.parentNode) {
-    floatingHost.parentNode.removeChild(floatingHost);
-    floatingHost = null;
+function removeFloatingBar(doc: Document = document) {
+  const host = floatingHost ?? doc.getElementById(FLOATING_HOST_ID);
+  if (host && host.parentNode) {
+    host.parentNode.removeChild(host);
   }
+  floatingHost = null;
 }
 
 async function checkAndUpdateBar(doc: Document = document) {
@@ -109,9 +110,27 @@ async function checkAndUpdateBar(doc: Document = document) {
   }
 }
 
+export function handleGlobalKeydown(e: KeyboardEvent, doc: Document = document): void {
+  if (e.altKey && e.shiftKey && (e.code === 'KeyF' || e.key.toUpperCase() === 'F')) {
+    e.preventDefault();
+    triggerAutoFill();
+    return;
+  }
+
+  if (e.code === 'Escape') {
+    const host = doc.getElementById(FLOATING_HOST_ID);
+    if (host) {
+      removeFloatingBar(doc);
+    }
+  }
+}
+
 export default defineContentScript({
   matches: ATS_MATCHES,
   main() {
+    const onKeydown = (e: KeyboardEvent) => handleGlobalKeydown(e, document);
+    window.addEventListener('keydown', onKeydown);
+
     void checkAndUpdateBar();
 
     fieldCheckInterval = setInterval(() => {
@@ -128,6 +147,7 @@ export default defineContentScript({
     });
 
     return () => {
+      window.removeEventListener('keydown', onKeydown);
       if (fieldCheckInterval) clearInterval(fieldCheckInterval);
       removeFloatingBar();
       observer.disconnect();

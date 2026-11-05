@@ -178,4 +178,32 @@ describe('QuickFillBar.svelte', () => {
 
     unmount(comp);
   });
+
+  it('closes preview when Escape key is pressed', async () => {
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    await setProfile({ name: 'John Doe', email: 'john@example.com' });
+
+    document.body.innerHTML = `
+      <input name="fullName" value="John Doe" />
+      <input name="email" value="john@example.com" />
+    `;
+
+    const comp = mount(QuickFillBar, { target });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const previewBtn = target.querySelector<HTMLButtonElement>('.btn-secondary.btn-sm');
+    expect(previewBtn).not.toBeNull();
+
+    previewBtn!.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(target.querySelector('#profile-preview')).not.toBeNull();
+
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape', key: 'Escape', bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(target.querySelector('#profile-preview')).toBeNull();
+
+    unmount(comp);
+  });
 });

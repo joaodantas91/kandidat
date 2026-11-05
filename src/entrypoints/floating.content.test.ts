@@ -1,0 +1,93 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { fakeBrowser } from 'wxt/testing/fake-browser';
+import {
+  handleGlobalKeydown,
+  triggerAutoFill,
+  FLOATING_HOST_ID,
+} from './floating.content';
+
+const mocks = vi.hoisted(() => ({
+  fillApplication: vi.fn(),
+  getProfile: vi.fn(),
+}));
+
+vi.mock('@/core/ats', () => ({ fillApplication: mocks.fillApplication }));
+vi.mock('@/core/storage/storage', () => ({ getProfile: mocks.getProfile }));
+
+describe('floating.content keyboard hotkeys', () => {
+  beforeEach(() => {
+    fakeBrowser.reset();
+    vi.clearAllMocks();
+    document.body.innerHTML = '';
+  });
+
+  it('triggers autofill on Alt+Shift+F', () => {
+    mocks.getProfile.mockResolvedValue({ name: 'Jane Doe', email: 'jane@example.com' });
+
+    const event = new KeyboardEvent('keydown', {
+      code: 'KeyF',
+      key: 'F',
+      altKey: true,
+      shiftKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+
+    handleGlobalKeydown(event, document);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(mocks.getProfile).toHaveBeenCalled();
+  });
+
+  it('triggers autofill on lowercase key with Alt+Shift+F code', () => {
+    mocks.getProfile.mockResolvedValue({ name: 'Jane Doe', email: 'jane@example.com' });
+
+    const event = new KeyboardEvent('keydown', {
+      code: 'KeyF',
+      key: 'f',
+      altKey: true,
+      shiftKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+
+    handleGlobalKeydown(event, document);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(mocks.getProfile).toHaveBeenCalled();
+  });
+
+  it('does not trigger autofill without Alt or Shift', () => {
+    const event = new KeyboardEvent('keydown', {
+      code: 'KeyF',
+      key: 'f',
+      altKey: false,
+      shiftKey: false,
+      bubbles: true,
+      cancelable: true,
+    });
+
+    handleGlobalKeydown(event, document);
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(mocks.getProfile).not.toHaveBeenCalled();
+  });
+
+  it('dismisses floating host on Escape when host exists', () => {
+    const host = document.createElement('div');
+    host.id = FLOATING_HOST_ID;
+    document.body.appendChild(host);
+
+    expect(document.getElementById(FLOATING_HOST_ID)).not.toBeNull();
+
+    const escapeEvent = new KeyboardEvent('keydown', {
+      code: 'Escape',
+      key: 'Escape',
+      bubbles: true,
+    });
+
+    handleGlobalKeydown(escapeEvent, document);
+
+    expect(document.getElementById(FLOATING_HOST_ID)).toBeNull();
+  });
+});
