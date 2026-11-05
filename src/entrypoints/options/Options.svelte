@@ -32,6 +32,21 @@
   let language: 'auto' | 'en' | 'es' | 'pt' = $state('auto');
   let shortcutModalOpen = $state(false);
   let clearAllModalOpen = $state(false);
+  let tabsNav: HTMLElement | undefined;
+  let indicator: HTMLDivElement | undefined;
+  let indicatorLeft = $state(0);
+  let indicatorWidth = $state(0);
+
+  function updateIndicator() {
+    if (!tabsNav) return;
+    const active = tabsNav.querySelector<HTMLElement>('.tab-btn.active');
+    if (!active) {
+      indicatorWidth = 0;
+      return;
+    }
+    indicatorLeft = active.offsetLeft;
+    indicatorWidth = active.offsetWidth;
+  }
 
   const t = $derived({
     header: locales[language === 'auto' ? 'en' : language].header,
@@ -131,6 +146,7 @@
     const settings = await getSettings();
     keywords = settings.blacklistKeywords ?? [...DEFAULT_BLACKLIST_KEYWORDS];
     autoFilterEnabled = settings.autoFilterEnabled ?? true;
+    updateIndicator();
   });
 </script>
 
@@ -182,12 +198,15 @@
         </svg>
       </button>
     </div>
-    <nav class="tabs" aria-label="Settings tabs">
+    <nav class="tabs" aria-label="Settings tabs" bind:this={tabsNav}>
       <button
         type="button"
         class="tab-btn"
         class:active={activeTab === 'keywords'}
-        onclick={() => (activeTab = 'keywords')}
+        onclick={() => {
+          activeTab = 'keywords';
+          updateIndicator();
+        }}
       >
         {t.section_keyword} ({keywords.length})
       </button>
@@ -195,10 +214,18 @@
         type="button"
         class="tab-btn"
         class:active={activeTab === 'profile'}
-        onclick={() => (activeTab = 'profile')}
+        onclick={() => {
+          activeTab = 'profile';
+          updateIndicator();
+        }}
       >
         Profile Settings
       </button>
+      <div
+        class="tabs-indicator"
+        bind:this={indicator}
+        style="transform: translateX({indicatorLeft}px) scaleX({indicatorWidth > 0 ? 1 : 0});"
+      ></div>
     </nav>
   </header>
 
@@ -393,6 +420,7 @@
   }
 
   .tabs {
+    position: relative;
     display: flex;
     justify-content: center;
     gap: var(--space-2);
@@ -400,6 +428,25 @@
     border-bottom: 1px solid var(--color-border-subtle);
     padding-bottom: var(--space-2);
     margin-bottom: var(--space-5);
+  }
+
+  .tabs-indicator {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--color-text-primary);
+    border-radius: var(--radius-sm);
+    transform-origin: left center;
+    transform: translateX(0) scaleX(0);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tabs-indicator {
+      transition: none;
+    }
   }
 
   .tab-btn {
