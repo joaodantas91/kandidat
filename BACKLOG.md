@@ -426,7 +426,22 @@ Important form behaviors:
   - **Files:** `src/core/ats/lever.ts`, `src/core/ats/greenhouse.ts`, `src/core/ats/workday.ts`.
   - **Criteria:** Identifies resume input containers, provides visual indicator and helper toast; passes vitest.
 
-- [ ] **TASK-41: Keyboard Navigation Shortcut Help Modal in Popup & Options**
+- [x] **TASK-41: Keyboard Navigation Shortcut Help Modal in Popup & Options**
   - **Goal:** Add accessible keyboard shortcut guide modal (`?` key or hotkey pill click) showing all available shortcuts (`Alt+Shift+F`, `Escape`, `Tab` navigation).
   - **Files:** `src/entrypoints/popup/App.svelte`, `src/entrypoints/options/Options.svelte`.
   - **Criteria:** Accessible ARIA dialog displaying shortcuts, dismissible with Escape or backdrop click; passes vitest.
+
+- [ ] **TASK-42: Toast Notification Center Sound & Reduced Motion Accessibility**
+  - **Goal:** Enhance `src/lib/Toast.svelte` and `src/lib/toastStore.ts` with `prefers-reduced-motion` compliance (fade instead of slide), high-contrast accessibility borders, and keyboard dismiss (`Escape`).
+  - **Files:** `src/lib/Toast.svelte`, `src/lib/toastStore.ts`, `src/lib/Toast.test.ts`.
+  - **Criteria:** Complies with WCAG 2.2 reduced-motion guidelines; unit tests verify accessibility attributes and dismiss handlers.
+
+- [ ] **TASK-43: Floating Quick Fill Bar Drag-to-Reposition & Boundary Clamping**
+  - **Goal:** Allow candidates to drag the Quick Fill bar to any comfortable position on dense ATS pages, clamping to viewport boundaries and persisting position in local storage.
+  - **Files:** `src/lib/components/QuickFillBar.svelte`, `src/entrypoints/floating.content.ts`.
+  - **Criteria:** Smooth mouse/touch drag handlers with boundary clamping; persists coordinates; unit tests cover reposition calculations.
+
+- [ ] **TASK-44: Cross-Platform End-to-End Build Packaging & Zip Release Pipeline**
+  - **Goal:** Automate distribution package generation (`bun run build` + `wxt zip` + `wxt zip -b firefox`), producing signed/ready `.zip` archives in `.output/` for Chrome Web Store and Firefox Add-ons.
+  - **Files:** `package.json`, `wxt.config.ts`.
+  - **Criteria:** Produces clean `.zip` bundles ready for distribution with zero build warnings.
