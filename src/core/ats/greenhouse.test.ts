@@ -207,4 +207,59 @@ describe('fillGreenhouse', () => {
 
     expect(input('#question_456')?.value).toBe('');
   });
+
+  it('selects Prefer not to say for EEO radio groups', () => {
+    mountFixture();
+
+    fillGreenhouse(profile, document);
+
+    const gender = document.querySelector<HTMLInputElement>(
+      'input[name="eeo_gender"][value="prefer_not_to_say"]',
+    );
+    const race = document.querySelector<HTMLInputElement>(
+      'input[name="eeo_race"][value="prefer_not_to_say"]',
+    );
+    expect(gender?.checked).toBe(true);
+    expect(race?.checked).toBe(true);
+  });
+
+  it('selects Prefer not to say for demographic selects', () => {
+    mountFixture();
+
+    fillGreenhouse(profile, document);
+
+    const select = document.querySelector<HTMLSelectElement>('#disability_status');
+    expect(select?.value).toBe('prefer_not_to_say');
+  });
+
+  it('fires native change events for EEO radio groups and selects', () => {
+    mountFixture();
+    const handler = vi.fn();
+    document.addEventListener('change', handler);
+
+    fillGreenhouse(profile, document);
+
+    expect(handler).toHaveBeenCalled();
+    for (const call of handler.mock.calls) {
+      expect(call[0].bubbles).toBe(true);
+    }
+    document.removeEventListener('change', handler);
+  });
+
+  it('does not override an already answered EEO radio', () => {
+    mountFixture();
+    const male = document.querySelector<HTMLInputElement>(
+      'input[name="eeo_gender"][value="male"]',
+    );
+    if (male) male.checked = true;
+
+    fillGreenhouse(profile, document);
+
+    expect(male?.checked).toBe(true);
+    expect(
+      document.querySelector<HTMLInputElement>(
+        'input[name="eeo_gender"][value="prefer_not_to_say"]',
+      )?.checked,
+    ).toBe(false);
+  });
 });

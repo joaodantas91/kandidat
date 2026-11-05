@@ -50,6 +50,26 @@
 
       <label for="question_auth_no">No sponsorship required</label>
       <input id="question_auth_no" name="question_auth" type="radio" value="no" />
+
+      <fieldset id="eeo_gender">
+        <legend>Gender (voluntary self-identification)</legend>
+        <label><input type="radio" name="eeo_gender" value="male" /> Male</label>
+        <label><input type="radio" name="eeo_gender" value="female" /> Female</label>
+        <label><input type="radio" name="eeo_gender" value="prefer_not_to_say" /> Prefer not to say</label>
+      </fieldset>
+
+      <fieldset id="eeo_race">
+        <legend>Race / Ethnicity (EEO)</legend>
+        <label><input type="radio" name="eeo_race" value="asian" /> Asian</label>
+        <label><input type="radio" name="eeo_race" value="prefer_not_to_say" /> Prefer not to say</label>
+      </fieldset>
+
+      <label for="disability_status">Disability status (EEO self-identification)</label>
+      <select id="disability_status" name="disability_status">
+        <option value="">Select</option>
+        <option value="yes">Yes, I have a disability</option>
+        <option value="prefer_not_to_say">Prefer not to say</option>
+      </select>
     </form>
   </body>
 </html>

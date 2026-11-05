@@ -40,6 +40,9 @@ const QUESTION_FIELD = /(^|[\s_-])question_/i;
 const LINKEDIN_TEXT = /linked\s*in/i;
 const AUTH_TEXT = /(legally\s+authorized|sponsorship)/i;
 
+const EEO_TEXT = /(equal\s+employment|eeo|diversity|inclusion|self.identif|voluntary|demograph|race|ethnicity|gender|veteran|disability|disabled)/i;
+const DECLINE_TEXT = /(prefer\s+not|decline|do\s+not\s+wish|not\s+disclose)/i;
+
 const findInput = (root: ParentNode, selectors: readonly string[]) => {
   for (const selector of selectors) {
     const input = root.querySelector<HTMLInputElement>(selector);
@@ -100,6 +103,54 @@ const findAuthQuestion = (root: ParentNode) => {
   return null;
 };
 
+const fieldContextText = (el: Element): string => {
+  const parts: string[] = [];
+  const fieldset = el.closest('fieldset');
+  if (fieldset) {
+    const legend = fieldset.querySelector<HTMLElement>('legend');
+    if (legend) parts.push(legend.textContent ?? '');
+  }
+  const label = el.closest('label');
+  if (label) parts.push(label.textContent ?? '');
+  const labeled = el as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  for (const l of labeled.labels ?? []) parts.push(l.textContent ?? '');
+  parts.push(el.getAttribute('aria-label') ?? '', el.getAttribute('name') ?? '', el.id ?? '');
+  return parts.join(' ');
+};
+
+const isDeclineLabel = (el: Element): boolean => DECLINE_TEXT.test(fieldContextText(el));
+
+const findEeoRadioGroups = (root: ParentNode): HTMLInputElement[][] => {
+  const radios = Array.from(root.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+  const byName = new Map<string, HTMLInputElement[]>();
+  for (const radio of radios) {
+    const key = radio.name || radio.id;
+    if (!key) continue;
+    const group = byName.get(key);
+    if (group) group.push(radio);
+    else byName.set(key, [radio]);
+  }
+  const groups: HTMLInputElement[][] = [];
+  for (const group of byName.values()) {
+    if (group.some((radio) => EEO_TEXT.test(fieldContextText(radio)))) groups.push(group);
+  }
+  return groups;
+};
+
+const selectDeclineOption = (group: HTMLInputElement[]): void => {
+  if (group.some((radio) => radio.checked)) return;
+  const decline = group.find(isDeclineLabel);
+  if (!decline) return;
+  decline.checked = true;
+  decline.dispatchEvent(new Event('change', { bubbles: true }));
+};
+
+const findDemographicSelects = (root: ParentNode): HTMLSelectElement[] => {
+  return Array.from(root.querySelectorAll<HTMLSelectElement>('select')).filter(
+    (select) => EEO_TEXT.test(fieldContextText(select)),
+  );
+};
+
 const fillField = (
   root: ParentNode,
   selectors: readonly string[],
@@ -147,5 +198,15 @@ export const fillGreenhouse = (
     if (linkInput && value && linkInput.value.trim().length === 0) {
       setFieldValue(linkInput, value);
     }
+  }
+
+  for (const group of findEeoRadioGroups(root)) selectDeclineOption(group);
+
+  for (const select of findDemographicSelects(root)) {
+    if (select.value) continue;
+    const decline = Array.from(select.options).find(
+      (option) => DECLINE_TEXT.test(option.textContent ?? ''),
+    );
+    if (decline) setFieldValue(select, decline.value);
   }
 };
