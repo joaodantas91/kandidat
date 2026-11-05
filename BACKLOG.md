@@ -421,7 +421,7 @@ Important form behaviors:
   - **Files:** `src/core/ats/jobContext.ts`, `src/entrypoints/floating.content.ts`, `src/core/ats/jobContext.test.ts`.
   - **Criteria:** Dynamically reads page heading/metadata for company and job title, passes to Quick Fill bar preview; vitest tests pass 100%.
 
-- [ ] **TASK-40: Candidate Profile Resume Upload Helper & File Input Triggers**
+- [x] **TASK-40: Candidate Profile Resume Upload Helper & File Input Triggers**
   - **Goal:** Support one-click resume/CV attachment triggers on ATS file inputs (`input[type="file"]`), detecting resume upload dropzones and notifying candidate if manual drag-and-drop is required.
   - **Files:** `src/core/ats/lever.ts`, `src/core/ats/greenhouse.ts`, `src/core/ats/workday.ts`.
   - **Criteria:** Identifies resume input containers, provides visual indicator and helper toast; passes vitest.
