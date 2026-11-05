@@ -93,19 +93,11 @@ async function injectFloatingBar(doc: Document = document) {
   const shadow = host.attachShadow({ mode: 'open' });
 
   const style = doc.createElement('style');
-  style.textContent = hostStyles(position);
+  style.textContent = `${hostStyles(position)}\n${tokensCss}\n${componentsCss}`;
   shadow.appendChild(style);
 
   const container = doc.createElement('div');
   shadow.appendChild(container);
-
-  const tokensStyle = doc.createElement('style');
-  tokensStyle.textContent = tokensCss;
-  shadow.appendChild(tokensStyle);
-
-  const componentsStyle = doc.createElement('style');
-  componentsStyle.textContent = componentsCss;
-  shadow.appendChild(componentsStyle);
 
   const jobContext = extractJobContext(new URL(location.href), doc);
 

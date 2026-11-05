@@ -33,11 +33,9 @@ html {
   overflow-y: scroll;
   scrollbar-width: thin;
   scrollbar-color: var(--color-border-default) var(--color-bg-canvas);
-  width: 320px;
-  min-height: 420px;
 }
 
-body {
+body.popup-page {
   margin: 0;
   padding: 0;
   background-color: var(--color-bg-canvas);
