@@ -485,3 +485,8 @@ Important form behaviors:
   - **Goal:** Create automated release script (`scripts/package-release.sh`) that computes SHA256 checksums for Chrome and Firefox `.zip` packages and verifies manifest version alignment.
   - **Files:** `scripts/package-release.sh`, `package.json`.
   - **Criteria:** Script runs cleanly, generating `checksums.txt` and verified `.zip` distributions.
+
+- [x] **TASK-53: Fix Options Page Sizing and Shadow DOM Styling in QuickFill Floating Bar**
+  - **Goal:** Fix crushed 320px width on Options page and restore styling on floating QuickFill bar in Shadow DOM.
+  - **Files:** `src/entrypoints/popup/app.css`, `src/entrypoints/options/Options.svelte`, `src/styles/tokens.css`, `src/entrypoints/floating.content.ts`, `src/lib/components/QuickFillBar.svelte`.
+  - **Criteria:** Remove fixed 320px from global `html`/`body` in `app.css` (scope to popup only); inject `tokensCss` and `componentsCss` into Shadow DOM root in `floating.content.ts`; define `:root, :host` in `tokens.css`; ensure Options page occupies centered 800px container; `bunx vitest run` and `bun run check` pass with exit code 0.
