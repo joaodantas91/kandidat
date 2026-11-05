@@ -415,3 +415,18 @@ Important form behaviors:
   - **Goal:** Verify production packaging with `wxt build` for Chromium and Firefox targets, ensuring zero type errors, asset bundling integrity, and clean manifest output.
   - **Files:** `wxt.config.ts`, `package.json`.
   - **Criteria:** `wxt build` runs cleanly with exit code 0, emitting valid `.output/chrome-mv3` package.
+
+- [ ] **TASK-39: Workday & Greenhouse Job Title & Company Dynamic Context Extraction**
+  - **Goal:** Extract real-time target company name and job title from the host DOM on Lever, Greenhouse, and Workday application pages to populate AI context and match field mapping hints.
+  - **Files:** `src/core/ats/jobContext.ts`, `src/entrypoints/floating.content.ts`, `src/core/ats/jobContext.test.ts`.
+  - **Criteria:** Dynamically reads page heading/metadata for company and job title, passes to Quick Fill bar preview; vitest tests pass 100%.
+
+- [ ] **TASK-40: Candidate Profile Resume Upload Helper & File Input Triggers**
+  - **Goal:** Support one-click resume/CV attachment triggers on ATS file inputs (`input[type="file"]`), detecting resume upload dropzones and notifying candidate if manual drag-and-drop is required.
+  - **Files:** `src/core/ats/lever.ts`, `src/core/ats/greenhouse.ts`, `src/core/ats/workday.ts`.
+  - **Criteria:** Identifies resume input containers, provides visual indicator and helper toast; passes vitest.
+
+- [ ] **TASK-41: Keyboard Navigation Shortcut Help Modal in Popup & Options**
+  - **Goal:** Add accessible keyboard shortcut guide modal (`?` key or hotkey pill click) showing all available shortcuts (`Alt+Shift+F`, `Escape`, `Tab` navigation).
+  - **Files:** `src/entrypoints/popup/App.svelte`, `src/entrypoints/options/Options.svelte`.
+  - **Criteria:** Accessible ARIA dialog displaying shortcuts, dismissible with Escape or backdrop click; passes vitest.
