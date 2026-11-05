@@ -147,7 +147,9 @@ describe('Options.svelte', () => {
     expect((await getSettings()).blacklistKeywords).not.toContain('bootcamp');
 
     // Click reset button
-    const resetBtn = target.querySelector<HTMLButtonElement>('.reset-btn')!;
+    const resetBtn = Array.from(
+      target.querySelectorAll<HTMLButtonElement>('.btn.btn-secondary'),
+    ).find((el) => el.textContent?.includes('Reset to Defaults'))!;
     resetBtn.click();
     await new Promise((resolve) => setTimeout(resolve, 50));
 

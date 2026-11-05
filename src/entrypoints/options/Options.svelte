@@ -141,7 +141,7 @@ import Toast from '@/lib/Toast.svelte';
             aria-label="New keyword to blacklist"
             class="input-field"
           />
-          <button type="submit" class="btn-primary">Add Filter</button>
+          <button type="submit" class="btn btn-primary btn-sm">Add Filter</button>
         </form>
 
         <div class="keywords-header">
@@ -150,7 +150,7 @@ import Toast from '@/lib/Toast.svelte';
               ? ''
               : 's'}</span
           >
-          <button type="button" class="reset-btn" onclick={handleResetDefaults}>
+          <button type="button" class="btn btn-secondary btn-sm" onclick={handleResetDefaults}>
             Reset to Defaults
           </button>
         </div>
@@ -302,12 +302,6 @@ import Toast from '@/lib/Toast.svelte';
     font-size: var(--font-sm);
   }
 
-  .add-keyword-form button {
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--font-sm);
-    white-space: nowrap;
-  }
-
   .keywords-header {
     display: flex;
     justify-content: space-between;
@@ -318,21 +312,6 @@ import Toast from '@/lib/Toast.svelte';
   .count {
     font-size: var(--font-xs);
     color: var(--color-text-secondary);
-  }
-
-  .reset-btn {
-    font-size: var(--font-xs);
-    background: transparent;
-    border: 1px solid var(--color-border-default);
-    color: var(--color-text-secondary);
-    padding: var(--space-1) var(--space-2);
-    cursor: pointer;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-
-  .reset-btn:hover {
-    border-color: #888;
-    color: var(--color-text-primary);
   }
 
   .keywords-list {

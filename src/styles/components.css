@@ -31,16 +31,16 @@ textarea:focus {
 
 /* Buttons */
 .btn {
+  font-family: var(--font-sans, inherit);
+  font-size: var(--font-sm);
+  padding: var(--space-2) var(--space-4);
+  min-height: 38px;
+  min-width: 110px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  min-width: 120px;
-  padding: var(--space-3) var(--space-4);
-  font-size: var(--font-md);
-  font-weight: 500;
-  border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -48,28 +48,28 @@ textarea:focus {
 .btn-primary {
   background: var(--color-accent);
   color: #111;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: #3a8ff5;
+  font-weight: 600;
+  border: 1px solid var(--color-accent);
 }
 
 .btn-primary:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  background: #222;
-  color: #666;
+  background: var(--color-bg-elevated);
+  color: var(--color-text-muted);
+  border-color: var(--color-border-subtle);
 }
 
 .btn-secondary {
   background: transparent;
   border: 1px solid var(--color-border-default);
   color: var(--color-text-primary);
+  font-weight: 500;
 }
 
-.btn-secondary:hover {
-  border-color: #888;
-  color: var(--color-text-primary);
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--color-border-hover);
+  background: var(--color-bg-elevated);
 }
 
 .btn-destructive {
@@ -83,25 +83,10 @@ textarea:focus {
 }
 
 .btn-sm {
-  padding: var(--space-1) var(--space-2);
+  min-height: 28px;
+  min-width: auto;
+  padding: var(--space-1) var(--space-3);
   font-size: var(--font-xs);
-}
-
-/* Reset button */
-.reset-btn {
-  background: transparent;
-  border: 1px solid var(--color-border-default);
-  color: var(--color-text-secondary);
-  border-radius: var(--radius-md);
-  padding: var(--space-2) var(--space-3);
-  font-size: var(--font-sm);
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.reset-btn:hover {
-  border-color: #888;
-  color: var(--color-text-primary);
 }
 
 /* Tags & Cards */

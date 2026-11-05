@@ -48,6 +48,13 @@ label {
   font-size: 10px;
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans, inherit);
+}
+
 input,
 button,
 textarea,

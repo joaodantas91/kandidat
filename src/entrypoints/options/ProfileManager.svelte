@@ -93,45 +93,81 @@
   <ExperienceSection experience={profile?.experience} onDirty={markDirty} />
 
   <div class="form-actions">
-    <button
-      type="submit"
-      class="btn btn-primary"
-      disabled={!isDirty || isSaving}
-    >
-      {isSaving ? 'Saving...' : 'Save Profile'}
-    </button>
-    <button
-      type="button"
-      class="btn btn-secondary"
-      onclick={handleExport}
-    >
-      Export Profile
-    </button>
-    <button
-      type="button"
-      class="btn btn-secondary"
-      onclick={() => importInput?.click()}
-    >
-      Import Profile
-    </button>
-    <input
-      type="file"
-      accept=".json"
-      bind:this={importInput}
-      style="display: none"
-      onchange={(event) => handleImportFiles((event.target as HTMLInputElement).files)}
-    />
-    <button
-      type="button"
-      class="reset-btn"
-      onclick={handleReset}
-    >
-      Reset / Reload
-    </button>
+    <div class="action-group">
+      <button
+        type="submit"
+        class="btn btn-primary"
+        disabled={!isDirty || isSaving}
+      >
+        {isSaving ? 'Saving...' : 'Save Profile'}
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        onclick={handleReset}
+      >
+        Reset Changes
+      </button>
+    </div>
+    <div class="action-group">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        onclick={handleExport}
+      >
+        Export Profile
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        onclick={() => importInput?.click()}
+      >
+        Import Profile
+      </button>
+      <input
+        type="file"
+        accept=".json"
+        bind:this={importInput}
+        style="display: none"
+        onchange={(event) => handleImportFiles((event.target as HTMLInputElement).files)}
+      />
+    </div>
   </div>
 </form>
 
 <style>
   @import '/src/styles/tokens.css';
   @import '/src/styles/components.css';
+
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .action-group {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  @media (max-width: 640px) {
+    .form-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .action-group {
+      width: 100%;
+      justify-content: stretch;
+    }
+
+    .action-group .btn {
+      flex: 1;
+    }
+  }
 </style>

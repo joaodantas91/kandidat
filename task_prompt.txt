@@ -1,0 +1,89 @@
+Implement TASK-32: Standardize Options & Profile Settings Button Sizes & Form Actions Layout.
+
+Objective:
+In `src/entrypoints/options/ProfileManager.svelte`, `src/entrypoints/options/Options.svelte`, and `src/styles/components.css`, standardize all action buttons to use unified design tokens from `design.md`, eliminate mismatched button heights/paddings, remove monospace fonts on action buttons, and separate form actions from data migration actions.
+
+Requirements:
+1. Typography tokens in `src/styles/tokens.css`:
+   - Ensure `--font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;` is defined.
+2. In `src/entrypoints/popup/app.css`:
+   - Set `button, input, select, textarea { font-family: var(--font-sans, inherit); }` so buttons and form controls use clean modern sans typography instead of JetBrains Mono.
+3. In `src/styles/components.css`:
+   - Standardize `.btn`:
+     - `font-family: var(--font-sans, inherit);`
+     - `font-size: var(--font-sm);`
+     - `padding: var(--space-2) var(--space-4);`
+     - `min-height: 38px;`
+     - `min-width: 110px;`
+     - `display: inline-flex;`
+     - `align-items: center;`
+     - `justify-content: center;`
+     - `border-radius: var(--radius-sm);`
+     - `cursor: pointer;`
+     - `transition: all 0.15s ease;`
+   - Primary button `.btn-primary`:
+     - `background: var(--color-accent); color: #111; font-weight: 600; border: 1px solid var(--color-accent);`
+     - `:disabled { opacity: 0.5; cursor: not-allowed; background: var(--color-bg-elevated); color: var(--color-text-muted); border-color: var(--color-border-subtle); }`
+   - Secondary button `.btn-secondary`:
+     - `background: transparent; border: 1px solid var(--color-border-default); color: var(--color-text-primary); font-weight: 500;`
+     - `:hover:not(:disabled) { border-color: var(--color-border-hover); background: var(--color-bg-elevated); }`
+   - Small button `.btn-sm`:
+     - `min-height: 28px; min-width: auto; padding: var(--space-1) var(--space-3); font-size: var(--font-xs);`
+   - Remove legacy `.reset-btn` specific sizing, or make `.reset-btn` an alias for `.btn .btn-secondary` so no mismatched tiny buttons exist.
+4. In `src/entrypoints/options/ProfileManager.svelte`:
+   - Update `.form-actions` container to separate Form Actions (Save / Reset) from Backup Actions (Export / Import):
+     ```svelte
+     <div class="form-actions">
+       <div class="action-group">
+         <button
+           type="submit"
+           class="btn btn-primary"
+           disabled={!isDirty || isSaving}
+         >
+           {isSaving ? 'Saving...' : 'Save Profile'}
+         </button>
+         <button
+           type="button"
+           class="btn btn-secondary"
+           onclick={handleReset}
+         >
+           Reset Changes
+         </button>
+       </div>
+       <div class="action-group">
+         <button
+           type="button"
+           class="btn btn-secondary"
+           onclick={handleExport}
+         >
+           Export Profile
+         </button>
+         <button
+           type="button"
+           class="btn btn-secondary"
+           onclick={() => importInput?.click()}
+         >
+           Import Profile
+         </button>
+         <input
+           type="file"
+           accept=".json"
+           bind:this={importInput}
+           style="display: none"
+           onchange={(event) => handleImportFiles((event.target as HTMLInputElement).files)}
+         />
+       </div>
+     </div>
+     ```
+   - In `<style>`:
+     - `.form-actions { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border-subtle); }`
+     - `.action-group { display: flex; gap: var(--space-2); align-items: center; }`
+     - Responsive fallback: `@media (max-width: 640px) { .form-actions { flex-direction: column; align-items: stretch; } .action-group { width: 100%; justify-content: stretch; } .action-group .btn { flex: 1; } }`
+5. In `src/entrypoints/options/Options.svelte`:
+   - Update "Add Filter" button to `class="btn btn-primary btn-sm"`.
+   - Update "Reset Defaults" button in keywords header to `class="btn btn-secondary btn-sm"`.
+6. Update tests in `src/entrypoints/options/Options.test.ts` (and any other test files affected) so all test assertions reflect the updated button text ("Reset Changes" instead of "Reset / Reload", or button classes).
+7. Run `bunx vitest run && bun run check` to verify 100% test pass rate and 0 typecheck errors with exit code 0.
+8. Strict TypeScript: zero "as any", zero "@ts-ignore".
+9. When tests pass with exit code 0, commit:
+   `git add . && git commit -m "feat(options): standardize button sizes and form actions layout (TASK-32)"`
