@@ -38,12 +38,12 @@
 
   .toast {
     pointer-events: auto;
-    background: var(--background-subtle, #f2f2f7);
-    border: 1px solid var(--border-color, #e0e0e0);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-default);
     border-radius: 6px;
     padding: 10px 16px;
     font-size: 13px;
-    color: var(--foreground-primary, #18181b);
+    color: var(--color-text-primary);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -53,21 +53,21 @@
   }
 
   .toast-info {
-    border-left: 3px solid #3b82f6;
+    border-left: 3px solid var(--color-info);
   }
 
   .toast-success {
-    border-left: 3px solid #10b981;
+    border-left: 3px solid var(--color-success);
   }
 
   .toast-error {
-    border-left: 3px solid #ef4444;
+    border-left: 3px solid var(--color-destructive);
   }
 
   .toast-close {
     background: transparent;
     border: none;
-    color: #6b7280;
+    color: var(--color-text-muted);
     cursor: pointer;
     padding: 0;
     font-size: 14px;
@@ -77,7 +77,7 @@
   }
 
   .toast-close:hover {
-    color: var(--foreground-primary, #18181b);
+    color: var(--color-text-primary);
   }
 
   @keyframes slideIn {
