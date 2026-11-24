@@ -544,3 +544,11 @@ Important form behaviors:
   - **Goal:** Wire the new `adapterRegistry.getSupportedAdapter(document)` into the content script so the correct ATS adapter is selected and its `applyProfile` method is invoked when the QuickFill bar button is pressed.
   - **Files:** `src/entrypoints/contentScript.ts`, `src/core/ats/adapterRegistry.test.ts` (add integration test), `src/lib/QuickFillBar.test.ts` (extend mock verification)
   - **Criteria:** Vitest runs an integration test that supplies mock `document` objects for Lever, Greenhouse, Workday, and Ashby; the content script calls `adapterRegistry.getSupportedAdapter` and then `adapter.applyProfile(mockProfile, document)`. The test asserts that the adapter’s `applyProfile` is called exactly once with the correct profile for each mock page, and that no adapter is called for an unsupported page.
+- [ ] **TASK-66: Content Script – Notify User When No Supported ATS Is Detected**
+  - **Goal:** Show a non‑intrusive toast message (“No supported ATS detected on this page”) when the QuickFill bar button is pressed on a page that `adapterRegistry.getSupportedAdapter` returns `null`.
+  - **Files:** `src/entrypoints/contentScript.ts`, `src/lib/Toast.svelte`, `src/lib/QuickFillBar.test.ts`
+  - **Criteria:** Vitest integration test supplies a mock `document` that matches none of the ATS adapters; it triggers the QuickFill button click and asserts that the toast component is rendered with the exact message and that no adapter’s `applyProfile` method is called.
+- [ ] **TASK-67: ATS Adapter Unit Tests – Verify Field Mapping Logic**
+  - **Goal:** Ensure each ATS adapter (Lever, Greenhouse, Workday, Ashby) correctly identifies and maps form fields from a simulated job application page.
+  - **Files:** `src/core/ats/leverAdapter.test.ts`, `src/core/ats/greenhouseAdapter.test.ts`, `src/core/ats/workdayAdapter.test.ts`, `src/core/ats/ashbyAdapter.test.ts`
+  - **Criteria:** For each adapter, a mock `document` containing a representative set of input elements is provided; the test calls the adapter’s `detectFields` (or equivalent) method and asserts that the returned field map contains the expected keys (e.g., `firstName`, `lastName`, `email`) with correct DOM element references. All four tests must pass in a single `npm test` run.
