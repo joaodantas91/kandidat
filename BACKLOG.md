@@ -1,4 +1,5 @@
-- [ ] **TASK-INV-01: Remediate invariant and UI violations**
+- [x] **TASK-INV-01: Remediate invariant and UI violations**
+- [x] **TASK-INV-01: Remediate invariant and UI violations**
 # Kandidat Project Backlog
 
 Autonomous task queue. The agent picks the first uncompleted task `[ ]`, implements it, verifies that tests pass (`bunx vitest run` and `bun run check`), and marks it completed `[x]`.
