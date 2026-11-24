@@ -1,1 +1,1 @@
-Read .amase-rules.md and implement task TASK-60: **TASK-60: QuickFill Floating Bar – In‑Page Autofill Trigger**. Verify all tests pass with exit code 0. When finished, commit your changes with git.. When finished, commit changes with git.
+Read .amase-rules.md and implement task TASK-61: **TASK-61: Greenhouse ATS Adapter – Page Detection & Field Mapping**. Verify all tests pass with exit code 0. When finished, commit your changes with git.. When finished, commit changes with git.

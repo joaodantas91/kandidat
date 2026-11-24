@@ -10,6 +10,37 @@ import { annotateResumeUploads } from './resumeUpload';
 
 export { splitName };
 
+const HEADING_PATTERNS = {
+  'your-profile': (/your profile|personal info|contact info/i),
+  'experience': (/experience|work history/i),
+  'questions': (/questions|additional info/i),
+  'review': (/review|submit/i),
+};
+
+const PAGE_SELECTORS = {
+  'your-profile': '#your-profile',
+  'experience': '[data-section="experience"]',
+  'questions': '[data-section="questions"]',
+  'review': '[data-section="review"]',
+} as const;
+
+export type GreenhousePage = keyof typeof HEADING_PATTERNS;
+
+export const detectGreenhousePage = (root: ParentNode = document): GreenhousePage | null => {
+  for (const heading of root.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+    const text = (heading as HTMLHeadingElement).textContent?.trim().toLowerCase() ?? '';
+    for (const [key, pattern] of Object.entries(HEADING_PATTERNS)) {
+      if (pattern.test(text)) return key as GreenhousePage;
+    }
+  }
+
+  for (const [key, selector] of Object.entries(PAGE_SELECTORS)) {
+    if (root.querySelector(selector)) return key as GreenhousePage;
+  }
+
+  return null;
+};
+
 const FIRST_NAME_SELECTORS = [
   '#first_name',
   'input[name="first_name"]',
