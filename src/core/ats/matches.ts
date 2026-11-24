@@ -4,4 +4,5 @@ export const ATS_MATCHES = [
   '*://*.myworkdayjobs.com/*',
   '*://*.myworkdaysite.com/*',
   '*://*.workday.com/*',
+  '*://*.ashbyhq.com/*',
 ];

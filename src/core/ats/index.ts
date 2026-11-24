@@ -4,6 +4,7 @@ import { detectAts } from './platform';
 import { fillGreenhouse } from './greenhouse';
 import { fillLever } from './lever';
 import { fillWorkday } from './workday';
+import { fillAshby } from './ashby';
 import type { AtsPlatform } from './types';
 
 const FILLERS: Record<
@@ -13,6 +14,7 @@ const FILLERS: Record<
   lever: fillLever,
   greenhouse: fillGreenhouse,
   workday: fillWorkday,
+  ashby: fillAshby,
 };
 
 export const fillApplication = (

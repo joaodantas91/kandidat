@@ -44,7 +44,7 @@ const fallbackTitle = (root: ParentNode): string =>
   '';
 
 const extractCompany = (
-  platform: 'lever' | 'greenhouse' | 'workday',
+  platform: 'lever' | 'greenhouse' | 'workday' | 'ashby',
   root: ParentNode,
 ): string => {
   switch (platform) {
@@ -66,11 +66,18 @@ const extractCompany = (
       if (direct) return direct;
       return fallbackCompany(root);
     }
+    case 'ashby': {
+      const el = root.querySelector<HTMLElement>('[data-testid*="company"]');
+      return (el?.textContent ?? '').trim();
+    }
+    default: {
+      return '';
+    }
   }
 };
 
 const extractTitle = (
-  platform: 'lever' | 'greenhouse' | 'workday',
+  platform: 'lever' | 'greenhouse' | 'workday' | 'ashby',
   root: ParentNode,
 ): string => {
   switch (platform) {
@@ -92,11 +99,18 @@ const extractTitle = (
       if (direct) return direct;
       return fallbackTitle(root);
     }
+    case 'ashby': {
+      const el = root.querySelector<HTMLElement>('[data-testid*="title"]');
+      return (el?.textContent ?? '').trim();
+    }
+    default: {
+      return '';
+    }
   }
 };
 
 const extractDescription = (
-  platform: 'lever' | 'greenhouse' | 'workday',
+  platform: 'lever' | 'greenhouse' | 'workday' | 'ashby',
   root: ParentNode,
 ): string => {
   switch (platform) {
@@ -113,6 +127,13 @@ const extractDescription = (
         '[data-automation-id="jobDescription"]',
       );
       return (el?.textContent ?? '').trim();
+    }
+    case 'ashby': {
+      const el = root.querySelector<HTMLElement>('[data-testid*="description"]');
+      return (el?.textContent ?? '').trim();
+    }
+    default: {
+      return '';
     }
   }
 };

@@ -4,6 +4,12 @@ const LEVER_HOST = 'jobs.lever.co';
 const GREENHOUSE_HOSTS = ['job-boards.greenhouse.io', 'boards.greenhouse.io'];
 const WORKDAY_HOST_PATTERN = /(^|\.)(myworkdayjobs|myworkdaysite|workday)\.com$/i;
 
+const ASHBY_HOSTS = ['jobs.ashbyhq.com', 'ashbyhq.com'];
+const ASHBY_DOM_SELECTORS = [
+  '[data-testid*="ashby"]',
+  'form[action*="ashbyhq.com"]',
+];
+
 const LEVER_DOM_SELECTORS = [
   '#application-form',
   'form[action*="lever.co"]',
@@ -42,6 +48,11 @@ const ADAPTERS: readonly AtsAdapter[] = [
     matches: (url, root) =>
       WORKDAY_HOST_PATTERN.test(url.hostname) ||
       hasAny(root, WORKDAY_DOM_SELECTORS),
+  },
+  {
+    platform: 'ashby',
+    matches: (url, root) =>
+      ASHBY_HOSTS.includes(url.hostname) || hasAny(root, ASHBY_DOM_SELECTORS),
   },
 ];
 

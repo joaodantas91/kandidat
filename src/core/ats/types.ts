@@ -1,6 +1,6 @@
 import type { Profile } from '../storage/storage';
 
-export type AtsPlatform = 'lever' | 'greenhouse' | 'workday';
+export type AtsPlatform = 'lever' | 'greenhouse' | 'workday' | 'ashby';
 
 export type AtsAdapter = {
   readonly platform: AtsPlatform;
