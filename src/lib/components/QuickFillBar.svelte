@@ -236,6 +236,25 @@
         {/if}
         <span class="quickfill-field-count">
           {totalDetected} field{totalDetected === 1 ? '' : 's'} detected
+          {#if totalDetected >= 3}
+            <span class="confidence-pill" aria-label="High confidence detection">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </span>
+          {:else if totalDetected === 2}
+            <span class="confidence-pill" aria-label="Medium confidence detection">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5v7m0 0l-7 7m7-7v7"/>
+              </svg>
+            </span>
+          {:else if totalDetected === 1}
+            <span class="confidence-pill" aria-label="Low confidence detection">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5v7m0 0l-7 7m7-7v7"/>
+              </svg>
+            </span>
+          {/if}
         </span>
       </div>
       <div class="quickfill-actions">
@@ -544,6 +563,25 @@
   .quickfill-field-count {
     font-size: var(--font-xs);
     color: var(--color-text-muted);
+  }
+
+  .confidence-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--font-xs);
+    color: var(--color-text-secondary);
+    margin-left: var(--space-1);
+  }
+
+  .confidence-pill svg {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
   }
 
   .quickfill-actions {

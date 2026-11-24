@@ -1,1 +1,1 @@
-Read .amase-rules.md and implement task TASK-54: **TASK-54: Ashby ATS Platform Adapter & Custom Field Detection**. Verify all tests pass with exit code 0. When finished, commit your changes with git.. When finished, commit changes with git.
+Read .amase-rules.md and implement task TASK-55: **TASK-55: Inline Form Confidence Pill for Detected Fields**. Verify all tests pass with exit code 0. When finished, commit your changes with git.. When finished, commit changes with git.

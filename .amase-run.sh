@@ -20,6 +20,15 @@ for MODEL in "${MODELS[@]}"; do
     continue
   fi
 
+  # Check cross-worker persistent quota cooldown cache
+  if [[ -f "$ORCHESTRATOR_DIR/scripts/quota_manager.py" ]]; then
+    if ! python3 "$ORCHESTRATOR_DIR/scripts/quota_manager.py" --check "$MODEL" 2>/dev/null; then
+      Q_MSG=$(python3 "$ORCHESTRATOR_DIR/scripts/quota_manager.py" --check "$MODEL" 2>&1 || true)
+      echo "[-] Skipping $MODEL: $Q_MSG"
+      continue
+    fi
+  fi
+
   echo "=========================================================="
   echo "[+] AMASE Worker starting model: $MODEL"
   echo "=========================================================="
@@ -68,6 +77,9 @@ for MODEL in "${MODELS[@]}"; do
     if [[ "$QUOTA_HIT" -eq 1 ]]; then
       echo ""
       echo "[!] Free usage limit reached in provider log for $MODEL. Failing over..."
+      if [[ -f "$ORCHESTRATOR_DIR/scripts/quota_manager.py" ]]; then
+        python3 "$ORCHESTRATOR_DIR/scripts/quota_manager.py" --record "$MODEL" --reason "Free usage limit reached" 2>/dev/null || true
+      fi
       kill -9 "$WORKER_PID" 2>/dev/null || true
       OPENCODE_FREE_EXHAUSTED=1
       break
@@ -126,6 +138,11 @@ for MODEL in "${MODELS[@]}"; do
   fi
 
   echo "[-] Model $MODEL did not commit. Failing over to next fleet model..."
+  if grep -qi "Free usage limit reached\|rate_limit_exceeded\|insufficient_quota\|exceeded your current quota" "$LOG_FILE" 2>/dev/null; then
+    if [[ -f "$ORCHESTRATOR_DIR/scripts/quota_manager.py" ]]; then
+      python3 "$ORCHESTRATOR_DIR/scripts/quota_manager.py" --record "$MODEL" --reason "rate_limit_exceeded" 2>/dev/null || true
+    fi
+  fi
   python3 "$ORCHESTRATOR_DIR/scripts/diagnose-failure.py" "$WORKTREE" "$(basename "$WORKTREE")" "$MODEL" "$LOG_FILE" "$SUB_ELAPSED" 2>/dev/null || true
 done
 
