@@ -1,1 +1,3 @@
 {"timestamp": "2026-11-24T14:48:57.526829-03:00", "task_id": "TASK-54", "role": "builder", "model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b", "duration_seconds": 467, "tokens_in": 82610, "tokens_out": 9498, "commit_hash": "4b7870971b7a", "cost_usd": 0.0, "status": "settled"}
+{"timestamp": "2026-11-24T14:52:59.816372-03:00", "task_id": "AUDIT", "role": "sentinel", "model": "openai/gpt-oss-120b", "duration_seconds": 542, "tokens_in": 1685, "tokens_out": 305, "commit_hash": "", "cost_usd": 0.0, "status": "clean"}
+{"timestamp": "2026-11-24T15:01:22.411321-03:00", "task_id": "PLANNING", "role": "scout", "model": "openai/gpt-oss-120b", "duration_seconds": 543, "tokens_in": 1303, "tokens_out": 760, "commit_hash": "", "cost_usd": 0.0, "status": "planned"}
