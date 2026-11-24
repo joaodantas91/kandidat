@@ -490,3 +490,19 @@ Important form behaviors:
   - **Goal:** Fix crushed 320px width on Options page and restore styling on floating QuickFill bar in Shadow DOM.
   - **Files:** `src/entrypoints/popup/app.css`, `src/entrypoints/options/Options.svelte`, `src/styles/tokens.css`, `src/entrypoints/floating.content.ts`, `src/lib/components/QuickFillBar.svelte`.
   - **Criteria:** Remove fixed 320px from global `html`/`body` in `app.css` (scope to popup only); inject `tokensCss` and `componentsCss` into Shadow DOM root in `floating.content.ts`; define `:root, :host` in `tokens.css`; ensure Options page occupies centered 800px container; `bunx vitest run` and `bun run check` pass with exit code 0.
+
+- [ ] **TASK-54: Ashby ATS Platform Adapter & Custom Field Detection**
+  - **Goal:** Implement dedicated Ashby ATS adapter (`jobs.ashbyhq.com` and Ashby embedded application forms) with field detection and autofill for name, email, phone, location, links, and resume upload annotations.
+  - **Files:** `src/core/ats/types.ts`, `src/core/ats/platform.ts`, `src/core/ats/matches.ts`, `src/core/ats/ashby.ts`, `src/core/ats/ashby.test.ts`, `src/core/ats/index.ts`, `src/entrypoints/popup/App.svelte`.
+  - **Criteria:** Correctly matches Ashby URLs (`jobs.ashbyhq.com`, `ashbyhq.com`) and DOM application containers (`[data-testid*="ashby"]`, `form[action*="ashbyhq.com"]`); fills standard and custom fields; unit tests pass 100%.
+
+- [ ] **TASK-55: Inline Form Confidence Pill for Detected Fields**
+  - **Goal:** Show candidate field match confidence badge in `src/lib/components/QuickFillBar.svelte` (indicating detected candidate fields on the active page).
+  - **Files:** `src/lib/components/QuickFillBar.svelte`, `src/lib/components/QuickFillBar.test.ts`.
+  - **Criteria:** Evaluates detected field count, displays sleek indicator pill following UI tokens; unit tests pass 100%.
+
+- [ ] **TASK-56: Multilingual Diacritic-Folding Heuristic Matcher for Portuguese and Spanish ATS Fields**
+  - **Goal:** Enhance field detection in `src/core/autofill/fieldDetector.ts` and `src/core/ats/fieldMapping.ts` to normalize diacritics using standard `String.prototype.normalize("NFD")`.
+  - **Files:** `src/core/autofill/fieldDetector.ts`, `src/core/ats/fieldMapping.ts`, `src/core/autofill/fieldDetector.test.ts`.
+  - **Criteria:** Diacritic-folding matches Portuguese/Spanish input labels/placeholders seamlessly; unit tests cover Spanish and Portuguese variations.
+
