@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
   import { getProfile, type Profile, type ProfileLinks } from '@/core/storage/storage';
-  import { fillApplication } from '@/core/ats';
+  import { quickFillController } from '@/core/quickFillController';
   import { detectFields, FIELD_KEYS, type DetectedFields } from '@/core/autofill/fieldDetector';
   import { showToast } from '@/lib/toastStore';
   import type { JobContext } from '@/core/ats/jobContext';
@@ -62,7 +62,7 @@
     isFilling = true;
     showPreview = false;
     try {
-      fillApplication(profile, new URL(location.href));
+      await quickFillController.applyActiveProfile(document);
       showToast('Profile filled', 'success');
     } catch {
       showToast('Failed to fill profile', 'error');

@@ -57,9 +57,9 @@ for MODEL in "${MODELS[@]}"; do
   fi
 
   if command -v stdbuf >/dev/null 2>&1; then
-    timeout --kill-after=5s 120s stdbuf -oL -eL "$OPENCODE_BIN" run --print-logs --model "$MODEL" --auto "$PROMPT" 2>&1 | tee "$LOG_FILE" &
+    timeout --kill-after=5s 120s stdbuf -oL -eL "$OPENCODE_BIN" run --log-level WARN --print-logs --model "$MODEL" --auto "$PROMPT" 2>&1 | tee "$LOG_FILE" &
   else
-    timeout --kill-after=5s 120s "$OPENCODE_BIN" run --print-logs --model "$MODEL" --auto "$PROMPT" 2>&1 | tee "$LOG_FILE" &
+    timeout --kill-after=5s 120s "$OPENCODE_BIN" run --log-level WARN --print-logs --model "$MODEL" --auto "$PROMPT" 2>&1 | tee "$LOG_FILE" &
   fi
   WORKER_PID=$!
 
@@ -147,13 +147,17 @@ for MODEL in "${MODELS[@]}"; do
   PREV_FAIL_ERROR=""
   GATE_SCRIPT="$WORKTREE/.amase/test-gate.sh"
   if [[ -x "$GATE_SCRIPT" ]]; then
-    GATE_OUT=$("$GATE_SCRIPT" 2>&1 | tail -n 8 || true)
-    if [[ -n "$GATE_OUT" ]]; then
-      PREV_FAIL_ERROR="Test gate output:\n$GATE_OUT"
+    RAW_GATE_OUT=$("$GATE_SCRIPT" 2>&1 || true)
+    # Extract actual compiler/type/test failure diagnostics (file path, line, and Error message)
+    DIAG_ERR=$(echo "$RAW_GATE_OUT" | grep -iE "error|fail|cannot find|not assignable|does not exist|\.ts:[0-9]+|\.js:[0-9]+" -B 1 -A 2 | tail -n 18 || true)
+    if [[ -n "$DIAG_ERR" ]]; then
+      PREV_FAIL_ERROR="Test gate diagnostics:\n$DIAG_ERR"
+    else
+      PREV_FAIL_ERROR="Test gate output:\n$(echo "$RAW_GATE_OUT" | tail -n 12)"
     fi
   fi
   if [[ -z "$PREV_FAIL_ERROR" && -f "$LOG_FILE" ]]; then
-    LOG_ERR=$(grep -iE "error|fail|cannot find|not assignable|ts[0-9]+" "$LOG_FILE" 2>/dev/null | tail -n 6 || true)
+    LOG_ERR=$(grep -iE "error|fail|cannot find|not assignable|ts[0-9]+" "$LOG_FILE" 2>/dev/null | tail -n 10 || true)
     if [[ -n "$LOG_ERR" ]]; then
       PREV_FAIL_ERROR="Worker log error:\n$LOG_ERR"
     fi
@@ -171,5 +175,6 @@ echo "[-] All fleet models exhausted."
 python3 "$ORCHESTRATOR_DIR/scripts/diagnose-failure.py" "$WORKTREE" "$(basename "$WORKTREE")" "fleet-exhausted" "$LOG_FILE" 2>/dev/null || true
 python3 "$ORCHESTRATOR_DIR/scripts/engine_incident.py" --record --script "scripts/dispatch-worker.sh" --signature "FLEET_EXHAUSTED" --message "All worker fleet models failed without producing a valid git commit for $(basename "$WORKTREE")" --project "$WORKTREE" 2>/dev/null || true
 touch "$WORKTREE/.amase-failed"
-sleep 5
-exit 1
+echo "[-] Auto-closing failed worker tab in 2s..."
+sleep 2
+exit 0
