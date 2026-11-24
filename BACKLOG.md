@@ -514,7 +514,7 @@ Important form behaviors:
   - **Goal:** Add a dropdown in the extension popup that lists stored candidate profiles and updates the active profile on selection.
   - **Files:** `src/entrypoints/popup/Popup.svelte`, `src/core/storage/profileStore.ts`, `src/entrypoints/popup/Popup.test.ts`
   - **Criteria:** The popup renders a `<select>` populated from `profileStore.getAll()`, changing the selection calls `profileStore.setActive(id)`, and a Vitest component test verifies that the DOM reflects the new active profile and that the store state updates accordingly; all tests pass `100%`.
-- [ ] **TASK-59: Lever Adapter – Page Detection & Field Mapping Implementation**
+- [x] **TASK-59: Lever Adapter – Page Detection & Field Mapping Implementation**
   - **Goal:** Enable the Lever adapter to recognize Lever application pages and translate their form fields into the internal autofill schema.
   - **Files:** `src/core/ats/leverAdapter.ts`, `src/core/ats/fieldMapping.ts`, `src/core/ats/leverAdapter.test.ts`
   - **Criteria:** `leverAdapter.isSupportedPage(document)` returns `true` for a simulated Lever DOM (`form[action*="lever.co"]`), and `leverAdapter.getFieldMap(document)` produces a mapping object whose keys match the internal schema (e.g., `{ firstName: "John", lastName: "Doe", email: "john.doe@example.com" }`). All Vitest unit tests pass `100%`.
