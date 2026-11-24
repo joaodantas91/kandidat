@@ -540,3 +540,7 @@ Important form behaviors:
   - **Goal:** Provide a central registry that selects the correct ATS adapter for the current page and exposes `getSupportedAdapter(document)`.
   - **Files:** `src/core/ats/adapterRegistry.ts`, `src/core/ats/adapterRegistry.test.ts`
   - **Criteria:** Unit test supplies mock `document` objects representing Lever, Greenhouse, Workday, and Ashby pages; `getSupportedAdapter` returns the matching adapter instance (or `null` if none); test asserts correct adapter type for each mock and that unsupported pages yield `null`.
+- [ ] **TASK-65: Content Script ATS Adapter Integration**
+  - **Goal:** Wire the new `adapterRegistry.getSupportedAdapter(document)` into the content script so the correct ATS adapter is selected and its `applyProfile` method is invoked when the QuickFill bar button is pressed.
+  - **Files:** `src/entrypoints/contentScript.ts`, `src/core/ats/adapterRegistry.test.ts` (add integration test), `src/lib/QuickFillBar.test.ts` (extend mock verification)
+  - **Criteria:** Vitest runs an integration test that supplies mock `document` objects for Lever, Greenhouse, Workday, and Ashby; the content script calls `adapterRegistry.getSupportedAdapter` and then `adapter.applyProfile(mockProfile, document)`. The test asserts that the adapter’s `applyProfile` is called exactly once with the correct profile for each mock page, and that no adapter is called for an unsupported page.
