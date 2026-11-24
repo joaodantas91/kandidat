@@ -1,1 +1,1 @@
-Read .amase-rules.md and implement task TASK-56: **TASK-56: Multilingual Diacritic-Folding Heuristic Matcher for Portuguese and Spanish ATS Fields**. Verify all tests pass with exit code 0. When finished, commit your changes with git.. When finished, commit changes with git.
+Read .amase-rules.md and implement task TASK-57: **TASK-57: Lever ATS Adapter – Page Detection & Field Mapping**. Verify all tests pass with exit code 0. When finished, commit your changes with git.. When finished, commit changes with git.

@@ -1,6 +1,7 @@
 import type { AtsAdapter } from './types';
 
 const LEVER_HOST = 'jobs.lever.co';
+const LEVER_ALTERNATIVE_HOSTS = ['lever.co'];
 const GREENHOUSE_HOSTS = ['job-boards.greenhouse.io', 'boards.greenhouse.io'];
 const WORKDAY_HOST_PATTERN = /(^|\.)(myworkdayjobs|myworkdaysite|workday)\.com$/i;
 
@@ -35,7 +36,9 @@ const ADAPTERS: readonly AtsAdapter[] = [
   {
     platform: 'lever',
     matches: (url, root) =>
-      url.hostname === LEVER_HOST || hasAny(root, LEVER_DOM_SELECTORS),
+      LEVER_HOST === url.hostname ||
+      LEVER_ALTERNATIVE_HOSTS.includes(url.hostname) ||
+      hasAny(root, LEVER_DOM_SELECTORS),
   },
   {
     platform: 'greenhouse',
