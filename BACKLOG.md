@@ -496,7 +496,7 @@ Important form behaviors:
   - **Files:** `src/core/ats/types.ts`, `src/core/ats/platform.ts`, `src/core/ats/matches.ts`, `src/core/ats/ashby.ts`, `src/core/ats/ashby.test.ts`, `src/core/ats/index.ts`, `src/entrypoints/popup/App.svelte`.
   - **Criteria:** Correctly matches Ashby URLs (`jobs.ashbyhq.com`, `ashbyhq.com`) and DOM application containers (`[data-testid*="ashby"]`, `form[action*="ashbyhq.com"]`); fills standard and custom fields; unit tests pass 100%.
 
-- [ ] **TASK-55: Inline Form Confidence Pill for Detected Fields**
+- [x] **TASK-55: Inline Form Confidence Pill for Detected Fields**
   - **Goal:** Show candidate field match confidence badge in `src/lib/components/QuickFillBar.svelte` (indicating detected candidate fields on the active page).
   - **Files:** `src/lib/components/QuickFillBar.svelte`, `src/lib/components/QuickFillBar.test.ts`.
   - **Criteria:** Evaluates detected field count, displays sleek indicator pill following UI tokens; unit tests pass 100%.
