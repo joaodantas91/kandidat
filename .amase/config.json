@@ -1,0 +1,14 @@
+{
+  "schema_version": 2,
+  "mode": "autonomous",
+  "concurrency": "sequential",
+  "model_tier": "free",
+  "ui": {
+    "builder_visible_tab": true,
+    "target_url": ""
+  },
+  "discovery": {
+    "enabled": true,
+    "max_slices": 2
+  }
+}
