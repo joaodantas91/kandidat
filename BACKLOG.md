@@ -506,3 +506,11 @@ Important form behaviors:
   - **Files:** `src/core/autofill/fieldDetector.ts`, `src/core/ats/fieldMapping.ts`, `src/core/autofill/fieldDetector.test.ts`.
   - **Criteria:** Diacritic-folding matches Portuguese/Spanish input labels/placeholders seamlessly; unit tests cover Spanish and Portuguese variations.
 
+- [ ] **TASK-57: Lever ATS Adapter – Page Detection & Field Mapping**
+  - **Goal:** Enable the extension to recognise Lever application pages, extract their form fields, and map them to the internal autofill schema.
+  - **Files:** `src/core/ats/leverAdapter.ts`, `src/core/ats/fieldMapping.ts`, `src/core/ats/leverAdapter.test.ts`, `src/core/autofill/fieldDetector.test.ts`
+  - **Criteria:** Unit tests simulate a Lever job application DOM (e.g., `form[action*="lever.co"]` with typical field `name="firstName"`), assert that `leverAdapter.isSupportedPage()` returns `true`, and that `leverAdapter.getFieldMap()` produces the correct internal field keys; all tests pass `100%`.
+- [ ] **TASK-58: Popup Profile Selector – Multi‑Profile Switching UI**
+  - **Goal:** Add a dropdown in the extension popup that lists stored candidate profiles and updates the active profile on selection.
+  - **Files:** `src/entrypoints/popup/Popup.svelte`, `src/core/storage/profileStore.ts`, `src/entrypoints/popup/Popup.test.ts`
+  - **Criteria:** The popup renders a `<select>` populated from `profileStore.getAll()`, changing the selection calls `profileStore.setActive(id)`, and a Vitest component test verifies that the DOM reflects the new active profile and that the store state updates accordingly; all tests pass `100%`.
