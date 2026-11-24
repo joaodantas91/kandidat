@@ -536,7 +536,7 @@ Important form behaviors:
   - **Goal:** Add a minimal in‑page floating bar with a “Fill” button that invokes `quickFillController.applyActiveProfile(document)` when clicked.
   - **Files:** `src/lib/QuickFillBar.svelte`, `src/entrypoints/contentScript.ts`, `src/lib/QuickFillBar.test.ts`
   - **Criteria:** Vitest renders the `QuickFillBar` component, simulates a click on the button, mocks `quickFillController.applyActiveProfile` and asserts it was called exactly once; the content script injects the bar into a supported ATS page DOM and the test verifies the bar appears as a child of `document.body`.
-- [ ] **TASK-64: ATS Adapter Registry & Detection Helper**
+- [x] **TASK-64: ATS Adapter Registry & Detection Helper**
   - **Goal:** Provide a central registry that selects the correct ATS adapter for the current page and exposes `getSupportedAdapter(document)`.
   - **Files:** `src/core/ats/adapterRegistry.ts`, `src/core/ats/adapterRegistry.test.ts`
   - **Criteria:** Unit test supplies mock `document` objects representing Lever, Greenhouse, Workday, and Ashby pages; `getSupportedAdapter` returns the matching adapter instance (or `null` if none); test asserts correct adapter type for each mock and that unsupported pages yield `null`.
