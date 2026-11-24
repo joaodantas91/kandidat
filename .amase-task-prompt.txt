@@ -1,1 +1,1 @@
-Read .amase-rules.md and implement task TASK-58: **TASK-58: Popup Profile Selector – Multi‑Profile Switching UI**. Verify all tests pass with exit code 0. When finished, commit your changes with git.. When finished, commit changes with git.
+Read .amase-rules.md and implement task TASK-59: **TASK-59: Lever Adapter – Page Detection & Field Mapping Implementation**. Verify all tests pass with exit code 0. When finished, commit your changes with git.. When finished, commit changes with git.
