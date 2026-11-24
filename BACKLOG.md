@@ -522,7 +522,7 @@ Important form behaviors:
   - **Goal:** Display a floating QuickFill bar on supported ATS pages that, when clicked, autofills the active candidate profile into the detected form fields.
   - **Files:** `src/entrypoints/quickfill/QuickFillBar.svelte`, `src/entrypoints/quickfill/QuickFillBar.test.ts`, `src/core/autofill/quickFillController.ts`
   - **Criteria:** The bar renders only when `autofill.isSupportedPage(document)` is `true`; clicking the “Fill” button calls `quickFillController.applyActiveProfile()` which populates the form fields. Vitest component test verifies visibility toggling, button click invocation, and that the form fields receive the expected values; all tests pass `100%`.
-- [ ] **TASK-61: Greenhouse ATS Adapter – Page Detection & Field Mapping**
+- [x] **TASK-61: Greenhouse ATS Adapter – Page Detection & Field Mapping**
   - **Goal:** Detect Greenhouse job application pages and return a field‑mapping object that aligns Greenhouse form inputs with the extension’s internal candidate schema.
   - **Files:** `src/core/ats/greenhouseAdapter.ts`, `src/core/ats/greenhouseAdapter.test.ts`
   - **Criteria:** `greenhouseAdapter.isSupportedPage(document)` returns `true` for a simulated Greenhouse DOM containing a form with `action` matching `/greenhouse.io/`; `greenhouseAdapter.getFieldMap(document)` produces an object whose keys are the internal schema fields (`firstName`, `lastName`, `email`, etc.) and values are the corresponding input values from the DOM. All Vitest unit tests pass `100%`.
