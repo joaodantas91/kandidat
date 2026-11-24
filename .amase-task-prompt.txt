@@ -1,1 +1,1 @@
-Read .amase-rules.md and implement task TASK-62: **TASK-62: QuickFill Controller – Apply Active Profile to Form Fields**. Verify all tests pass with exit code 0. When finished, commit your changes with git.. When finished, commit changes with git.
+Read .amase-rules.md and implement task TASK-INV-01: **TASK-INV-01: Remediate invariant and UI violations**. Verify all tests pass with exit code 0. When finished, commit your changes with git.. When finished, commit changes with git.

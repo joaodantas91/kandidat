@@ -40,11 +40,11 @@
   .toast-container {
     pointer-events: none;
     position: fixed;
-    top: 24px;
-    right: 24px;
+    top: var(--space-6);
+    right: var(--space-6);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--space-2);
     z-index: 1000;
   }
 
@@ -52,15 +52,15 @@
     pointer-events: auto;
     background: var(--color-bg-elevated);
     border: 1px solid var(--color-border-default);
-    border-radius: 6px;
-    padding: 10px 16px;
-    font-size: 13px;
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--font-md);
     color: var(--color-text-primary);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
   min-width: 240px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 var(--space-2) var(--space-3) rgba(0, 0, 0, 0.15);
   animation: slideIn 0.3s ease-out;
 }
 
@@ -94,8 +94,8 @@
     border: none;
     color: var(--color-text-muted);
     cursor: pointer;
-    padding: 0;
-    font-size: 14px;
+    padding: var(--space-1);
+    font-size: var(--font-sm);
     line-height: 1;
     pointer-events: auto;
     flex-shrink: 0;
@@ -108,7 +108,7 @@
   @keyframes slideIn {
     from {
       opacity: 0;
-      transform: translateY(-8px);
+      transform: translateY(var(--space-2));
     }
     to {
       opacity: 1;

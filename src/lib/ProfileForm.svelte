@@ -67,7 +67,7 @@
 <style>
   form {
     div {
-      margin-bottom: 8px;
+      margin-bottom: var(--space-2);
     }
     label {
       display: block;
