@@ -1,3 +1,4 @@
+- [ ] **TASK-INV-01: Remediate invariant and UI violations**
 # Kandidat Project Backlog
 
 Autonomous task queue. The agent picks the first uncompleted task `[ ]`, implements it, verifies that tests pass (`bunx vitest run` and `bun run check`), and marks it completed `[x]`.
@@ -526,7 +527,7 @@ Important form behaviors:
   - **Goal:** Detect Greenhouse job application pages and return a field‑mapping object that aligns Greenhouse form inputs with the extension’s internal candidate schema.
   - **Files:** `src/core/ats/greenhouseAdapter.ts`, `src/core/ats/greenhouseAdapter.test.ts`
   - **Criteria:** `greenhouseAdapter.isSupportedPage(document)` returns `true` for a simulated Greenhouse DOM containing a form with `action` matching `/greenhouse.io/`; `greenhouseAdapter.getFieldMap(document)` produces an object whose keys are the internal schema fields (`firstName`, `lastName`, `email`, etc.) and values are the corresponding input values from the DOM. All Vitest unit tests pass `100%`.
-- [ ] **TASK-62: QuickFill Controller – Apply Active Profile to Form Fields**
+- [x] **TASK-62: QuickFill Controller – Apply Active Profile to Form Fields**
   - **Goal:** Implement the controller that reads the currently selected candidate profile from storage and populates the detected ATS form fields when invoked.
   - **Files:** `src/core/autofill/quickFillController.ts`, `src/core/autofill/quickFillController.test.ts`
   - **Criteria:** `quickFillController.applyActiveProfile(document)` retrieves the active profile from `src/core/storage/profileStore.ts`, uses the appropriate ATS adapter’s `getFieldMap` to locate form inputs, and sets each input’s `value` accordingly. Vitest test simulates a supported ATS page (e.g., Lever) with empty inputs, mocks an active profile, calls the method, and asserts that each input’s `value` matches the profile data. All tests pass `100%`.
