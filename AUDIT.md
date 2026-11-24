@@ -1,5 +1,37 @@
 **AUDIT.md**
 
-- [INFO] Core invariants verified clean. No new DOM injection vectors, prototype pollution, Manifest V3 permission escalations, or missing input guards were introduced by the recent changes.
+```
+# Sentinel Automated Security & Quality Audit
+## Date: 2026-11-24
+## Analyzed Diff
+- .amase-rules.md (metadata and guardrail updates)
+- .amase-run.sh (added PREV_FAIL_ERROR handling and adaptive prompt augmentation)
 
-- [LOW] The commit deletes the existing `AUDIT.md` file, removing the historical audit trail required for compliance and traceability. While this does not constitute a security vulnerability, it impedes auditability. **Remediation:** Restore the prior audit entries (e.g., by reverting the file deletion) or append new findings instead of deleting the file.
+---
+
+### Findings
+
+[INFO] **DOM Injection Risks**
+- No HTML/DOM manipulation code introduced. No usage of `innerHTML`, `outerHTML`, or template literals that are injected into the DOM. ✅
+
+[INFO] **Prototype Pollution / Unsafe Setter Overrides**
+- The changes are limited to shell script logic and markdown documentation. No JavaScript prototype modifications or setter overrides were added. ✅
+
+[INFO] **Manifest V3 Permission Escalation**
+- No modifications to `manifest.json` or any Chrome extension manifest files were present in this diff. ✅
+
+[INFO] **Code Duplication (PONYTAIL Rung 2)**
+- No new helper functions or utilities were added to the source tree. The diff only touches documentation and a runner script, so no duplication with `src/core/` utilities. ✅
+
+[INFO] **Missing Input Guards on Form Autofill Fields**
+- No form handling or input processing code was introduced. No new autofill fields are present. ✅
+
+---
+
+### Summary
+
+Core invariants verified clean. No security, permission, or quality regressions detected in the submitted changes.
+
+--- 
+
+*Audit performed by Sentinel (QA, Security & MV3 Auditor).*
