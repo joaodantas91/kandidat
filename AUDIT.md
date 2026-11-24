@@ -1,49 +1,8 @@
-# AUDIT.md
+[-] Fleet model nvidia/nvidia/nemotron-3.5-lightning-30b-a3b failed: Command '['/home/joao/.bun/bin/opencode', 'run', '--model', 'nvidia/nvidia/nemotron-3.5-lightning-30b-a3b', '# Persona: Sentinel (QA, Security & MV3 Auditor)\n\n## Purpose\nContinuous verification, DOM safety auditing, and Manifest V3 security fence.\n\n## Responsibilities\n1. **Security Fencing:** Guard against prototype pollution when injecting native value setters.\n2. **Resource Hygiene:** Verify `MutationObserver` cleanup and `disconnect()` calls to prevent memory leaks in long-running job portal SPAs.\n3. **Chrome Web Store Compliance:** Ensure no external eval, no remote scripts, and minimal required permissions in `wxt.config.ts`.\n4. **Automated Verification:** Executes full suite verification and static analysis before branches merge into `main`.\n\n## Autonomous Escalation Protocol (Machine-Readable Contract)\n1. **Output Contract:** Whenever an audit runs, write findings to `AUDIT.md` in the project root with exact tags: `[CRITICAL]`, `[HIGH]`, `[MEDIUM]`, or `[LOW]`.\n2. **Autonomous Escalation:** If any `[CRITICAL]` or `[HIGH]` vulnerability is identified:\n   - Immediately notify the Orchestrator via Orca orchestration mail:\n     `orca orchestration send --to run:<run_id> --type escalation --subject "Sentinel Alert: <Vulnerability Title>" --body "<Remediation Spec>"`\n3. **Verification Gate:** Once a remediation branch is dispatched and submitted, Sentinel runs regression checks and signs off by writing `[RESOLVED]` in `AUDIT.md`.\n\n\nYou are Sentinel. Audit this recent git diff for:\n1. DOM injection risks (innerHTML, outerHTML, unescaped templates)\n2. Prototype pollution or unsafe setter overrides\n3. Manifest V3 permission escalation or broad host patterns (<all_urls>)\n4. Code duplication (PONYTAIL Rung 2): Are new helpers reinventing utilities that already exist in src/core/?\n5. Missing input guards on form autofill fields\n\nDIFF TO AUDIT:\ndiff --git a/.amase-rules.md b/.amase-rules.md\nindex f00856b..546bc6e 100644\n--- a/.amase-rules.md\n+++ b/.amase-rules.md\n@@ -1,5 +1,5 @@\n # AMASE Scoped Agent: builder\n-Timestamp: 2026-11-24T14:41:10-03:00\n+Timestamp: 2026-11-24T15:01:23-03:00\n Target Project: /home/joao/dev/kandidat\n \n ## PROJECT SCOPE BOUNDARIES (MANDATORY & ENFORCED):\n@@ -49,8 +49,9 @@ Executes vertical slice tasks inside dedicated Orca child worktrees.\n    - Accessible labels on all fields; clean SVGs only (zero emoji icons).\n 3. **Context Diet (Chisle):** Minimal diffs, single responsibility per commit. Read line ranges, avoid full file dumps.\n 4. **Caveman Communication:** Terse status updates: `[thing] [action] [reason]. [next step].` No filler.\n-5. **Quality Gate:** Code is never done until `bunx vitest run` passes with exit code 0 and `bun run check` reports 0 errors.\n-6. **Execution Model:** Runs on the $0 Free Fleet (`opencode/deepseek-v4.1-flash-free` or LiteLLM `:4000` -> Groq `gpt-oss-120b`). Coordinator never writes code.\n+5. **Quality Gate:** Code is never done until all project tests pass cleanly (e.g. `bunx vitest run` or equivalent) and typecheck reports 0 errors (`bun run check` / `tsc --noEmit`).\n+6. **Cross-Module Type Exhaustiveness:** When updating or expanding shared types, unions, or enums (e.g. ATS platform types, status states), search the entire codebase (`grep -rn`) for all switch statements, record mappings, and pattern checks. Update EVERY affected consumer across all modules before declaring completion.\n+7. **Execution Model:** Runs on the $0 Free Fleet (`opencode/nemotron-3.5-lightning-free`, `openrouter/free`, `nvidia`). Coordinator never writes code.\n \n \n ## CODEBASE AST SYMBOL MAP\n@@ -71,6 +72,8 @@ src/core/ai/answerer.ts: function resolveFetch() (L85)\n src/core/ai/answerer.ts: function extractErrorMessage() (L95)\n src/core/ai/answerer.ts: function readErrorDetail() (L110)\n src/core/ai/answerer.ts: function answerQuestion() (L125)\n+src/core/ats/ashby.ts: const findInput = fn (L52)\n+src/core/ats/ashby.ts: type AshbyProfile (L97)\n src/core/ats/confirmation.ts: type Confirmation (L1)\n src/core/ats/confirmation.ts: const isLeverConfirmation = fn (L16)\n src/core/ats/confirmation.ts: const isGreenhouseConfirmation = fn (L22)\n@@ -110,8 +113,8 @@ src/core/ats/lever.test.ts: const input = fn (L22)\n src/core/ats/lever.test.ts: const mountFixture = fn (L25)\n src/core/ats/lever.ts: type LeverProfile (L11)\n src/core/ats/lever.ts: const findInput = fn (L60)\n-src/core/ats/platform.ts: const hasAny = fn (L25)\n-src/core/ats/platform.ts: const parseUrl = fn (L48)\n+src/core/ats/platform.ts: const hasAny = fn (L31)\n+src/core/ats/platform.ts: const parseUrl = fn (L59)\n src/core/ats/questions.test.ts: type OpenEndedQuestion (L4)\n src/core/ats/questions.test.ts: const input = fn (L16)\n src/core/ats/questions.test.ts: const mountFixture = fn (L19)\n@@ -248,16 +251,17 @@ src/lib/toastStore.ts: function showToast() (L9)\n src/lib/toastStore.ts: function dismissToast() (L25)\n src/lib/toastStore.ts: function dismissAllToasts() (L32)\n src/lib/components/ShortcutModal.test.ts: const wait = fn (L5)\n-# 194 symbols\n+# 196 symbols\n \n ## ADAPTIVE EXPERIENCE GUARDRAILS (LEARNED FROM RECENT FAILURES):\n - [ADAPTIVE GUARDRAIL: COMPILER_ERROR PREVIOUSLY DETECTED] Always verify types and run local test suite before committing.\n - [ADAPTIVE GUARDRAIL: SOCKET_STALL PREVIOUSLY DETECTED] Do not run interactive or long-running commands that block standard input.\n ## BUILDER BOUNDARIES & FORBIDDEN ACTIONS:\n - ALLOWED: Edit source and test files relevant to the active task.\n+- MANDATORY EXHAUSTIVENESS: If you expand or modify shared types, unions, or enums, search and update ALL files across the repository that use them (switch statements, record mappings, type matches).\n - FORBIDDEN: NEVER modify dependency manifests (package.json) or add unapproved external packages without instruction.\n - FORBIDDEN: NEVER touch .amase/scope.md.\n - EXIT GATE: All tests in .amase/test-gat\n\nFormat your response following the AUDIT.md contract:\n- [CRITICAL] / [HIGH] / [MEDIUM] / [LOW] / [INFO]\nIf clean, report \'Core invariants verified clean\'.\n']' timed out after 60 seconds
+Audit complete. The diff touches only `.amase-rules.md` (timestamp, wording, added exhaustiveness rule, symbol map line shifts). No source code changed.
 
-## Audit Target: TASK-REFACTOR-02 (Commit 92696d4)
-**Auditor:** Sentinel (scout-fleet: Groq GPT-OSS 120B)  
-**Status:** **PASS** (Zero Critical / Zero High)
+No DOM injection risks, no prototype pollution, no MV3 permission escalation, no code duplication, no missing input guards.
 
-| Severity | Category | Description | Recommendation |
-|---|---|---|---|
-| **[LOW]** | **Code Duplication** | `parseProfileFormData` in `./profile/formUtils` parses FormData for profile sections. | Logic is UI DOM form parsing specific; keep aligned with `storage.ts`. |
-| **[MEDIUM]** | **Missing Input Guards** | Subcomponents bind to raw form values before calling `setProfile`. | Storage schema validation in `storage.ts` already normalizes and trims fields. Future task can add client-side format validators. |
-| **[INFO]** | **DOM Injection Risks** | Declarative Svelte 5 markup; no `innerHTML` or unescaped HTML injection. | Core invariants verified clean. |
-| **[INFO]** | **Prototype Pollution** | Zero prototype modifications or unsafe setters. | Core invariants verified clean. |
-| **[INFO]** | **Manifest V3 Permissions** | Zero permission escalation. Storage permission only. | Core invariants verified clean. |
+[INFO] `.amase-rules.md` updated: added Cross-Module Type Exhaustiveness rule; symbol count 194→196; Execution Model rotated; Quality Gate wording relaxed to allow equivalent test/typecheck commands.
 
----
-
-## Audit Target: TASK-DS-01 (Commit b0bf6a9)
-**Auditor:** Sentinel  
-**Status:** **PASS**
-
-
-## Findings
-
-### 1. DOM Injection Risks
-- **Status:** Clean
-- **Analysis:** The diff modifies `BACKLOG.md` (documentation) and `Options.svelte`. The visible change in `Options.svelte` is a minor adjustment to a `placeholder` attribute string. No `innerHTML`, `outerHTML`, `document.write`, or unescaped template literals injecting user data into the DOM are present in the diff.
-
-### 2. Prototype Pollution / Unsafe Setters
-- **Status:** Clean
-- **Analysis:** No native value setter overrides (`Object.defineProperty` on `HTMLInputElement.prototype.value`, etc.) are introduced. No prototype manipulation detected.
-
-### 3. Manifest V3 Permission Escalation
-- **Status:** Clean
-- **Analysis:** No changes to `wxt.config.ts`, `manifest.json`, or permission declarations. No `<all_urls>` host patterns added.
-
-### 4. Code Duplication (PONYTAIL Rung 2)
-- **Status:** Clean
-- **Analysis:** The diff does not introduce new utility functions or helpers. The `BACKLOG.md` changes outline a future refactoring task (`TASK-REFACTOR-02`) but do not implement code that would duplicate existing `src/core/` utilities.
-
-### 5. Input Guards on Form Autofill Fields
-- **Status:** Clean
-- **Analysis:** The diff does not modify autofill logic, field detection, or input validation guards. The change to `Options.svelte` is cosmetic (placeholder text).
-
-## Summary
-**Core invariants verified clean.**
-
-No `[CRITICAL]`, `[HIGH]`, `[MEDIUM]`, or `[LOW]` vulnerabilities identified in the provided diff. The changes are limited to documentation updates and a minor UI string adjustment, posing no security or stability risks.
-
-**[RESOLVED]**
+Core invariants verified clean.
