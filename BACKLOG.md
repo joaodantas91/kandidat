@@ -506,7 +506,7 @@ Important form behaviors:
   - **Files:** `src/core/autofill/fieldDetector.ts`, `src/core/ats/fieldMapping.ts`, `src/core/autofill/fieldDetector.test.ts`.
   - **Criteria:** Diacritic-folding matches Portuguese/Spanish input labels/placeholders seamlessly; unit tests cover Spanish and Portuguese variations.
 
-- [ ] **TASK-57: Lever ATS Adapter – Page Detection & Field Mapping**
+- [x] **TASK-57: Lever ATS Adapter – Page Detection & Field Mapping**
   - **Goal:** Enable the extension to recognise Lever application pages, extract their form fields, and map them to the internal autofill schema.
   - **Files:** `src/core/ats/leverAdapter.ts`, `src/core/ats/fieldMapping.ts`, `src/core/ats/leverAdapter.test.ts`, `src/core/autofill/fieldDetector.test.ts`
   - **Criteria:** Unit tests simulate a Lever job application DOM (e.g., `form[action*="lever.co"]` with typical field `name="firstName"`), assert that `leverAdapter.isSupportedPage()` returns `true`, and that `leverAdapter.getFieldMap()` produces the correct internal field keys; all tests pass `100%`.
