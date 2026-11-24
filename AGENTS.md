@@ -1,3 +1,9 @@
+# AMASE Coordinator Protocol
+When an AI assistant or coordinator is opened in this repository:
+- Run `amase status` to inspect project and backlog state.
+- Run `amase` in the terminal to execute backlog tasks autonomously.
+- NEVER modify or write code directly in the assistant session; child workers execute tasks in isolated worktrees via the $0 Free Fleet.
+
 # Candidate Swarm Directives
 
 ## 1. CAVEMAN (Communication)
