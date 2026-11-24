@@ -501,7 +501,7 @@ Important form behaviors:
   - **Files:** `src/lib/components/QuickFillBar.svelte`, `src/lib/components/QuickFillBar.test.ts`.
   - **Criteria:** Evaluates detected field count, displays sleek indicator pill following UI tokens; unit tests pass 100%.
 
-- [ ] **TASK-56: Multilingual Diacritic-Folding Heuristic Matcher for Portuguese and Spanish ATS Fields**
+- [x] **TASK-56: Multilingual Diacritic-Folding Heuristic Matcher for Portuguese and Spanish ATS Fields**
   - **Goal:** Enhance field detection in `src/core/autofill/fieldDetector.ts` and `src/core/ats/fieldMapping.ts` to normalize diacritics using standard `String.prototype.normalize("NFD")`.
   - **Files:** `src/core/autofill/fieldDetector.ts`, `src/core/ats/fieldMapping.ts`, `src/core/autofill/fieldDetector.test.ts`.
   - **Criteria:** Diacritic-folding matches Portuguese/Spanish input labels/placeholders seamlessly; unit tests cover Spanish and Portuguese variations.
