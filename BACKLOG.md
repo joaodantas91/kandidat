@@ -514,3 +514,11 @@ Important form behaviors:
   - **Goal:** Add a dropdown in the extension popup that lists stored candidate profiles and updates the active profile on selection.
   - **Files:** `src/entrypoints/popup/Popup.svelte`, `src/core/storage/profileStore.ts`, `src/entrypoints/popup/Popup.test.ts`
   - **Criteria:** The popup renders a `<select>` populated from `profileStore.getAll()`, changing the selection calls `profileStore.setActive(id)`, and a Vitest component test verifies that the DOM reflects the new active profile and that the store state updates accordingly; all tests pass `100%`.
+- [ ] **TASK-59: Lever Adapter – Page Detection & Field Mapping Implementation**
+  - **Goal:** Enable the Lever adapter to recognize Lever application pages and translate their form fields into the internal autofill schema.
+  - **Files:** `src/core/ats/leverAdapter.ts`, `src/core/ats/fieldMapping.ts`, `src/core/ats/leverAdapter.test.ts`
+  - **Criteria:** `leverAdapter.isSupportedPage(document)` returns `true` for a simulated Lever DOM (`form[action*="lever.co"]`), and `leverAdapter.getFieldMap(document)` produces a mapping object whose keys match the internal schema (e.g., `{ firstName: "John", lastName: "Doe", email: "john.doe@example.com" }`). All Vitest unit tests pass `100%`.
+- [ ] **TASK-60: QuickFill Floating Bar – In‑Page Autofill Trigger**
+  - **Goal:** Display a floating QuickFill bar on supported ATS pages that, when clicked, autofills the active candidate profile into the detected form fields.
+  - **Files:** `src/entrypoints/quickfill/QuickFillBar.svelte`, `src/entrypoints/quickfill/QuickFillBar.test.ts`, `src/core/autofill/quickFillController.ts`
+  - **Criteria:** The bar renders only when `autofill.isSupportedPage(document)` is `true`; clicking the “Fill” button calls `quickFillController.applyActiveProfile()` which populates the form fields. Vitest component test verifies visibility toggling, button click invocation, and that the form fields receive the expected values; all tests pass `100%`.
