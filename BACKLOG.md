@@ -491,7 +491,7 @@ Important form behaviors:
   - **Files:** `src/entrypoints/popup/app.css`, `src/entrypoints/options/Options.svelte`, `src/styles/tokens.css`, `src/entrypoints/floating.content.ts`, `src/lib/components/QuickFillBar.svelte`.
   - **Criteria:** Remove fixed 320px from global `html`/`body` in `app.css` (scope to popup only); inject `tokensCss` and `componentsCss` into Shadow DOM root in `floating.content.ts`; define `:root, :host` in `tokens.css`; ensure Options page occupies centered 800px container; `bunx vitest run` and `bun run check` pass with exit code 0.
 
-- [ ] **TASK-54: Ashby ATS Platform Adapter & Custom Field Detection**
+- [x] **TASK-54: Ashby ATS Platform Adapter & Custom Field Detection**
   - **Goal:** Implement dedicated Ashby ATS adapter (`jobs.ashbyhq.com` and Ashby embedded application forms) with field detection and autofill for name, email, phone, location, links, and resume upload annotations.
   - **Files:** `src/core/ats/types.ts`, `src/core/ats/platform.ts`, `src/core/ats/matches.ts`, `src/core/ats/ashby.ts`, `src/core/ats/ashby.test.ts`, `src/core/ats/index.ts`, `src/entrypoints/popup/App.svelte`.
   - **Criteria:** Correctly matches Ashby URLs (`jobs.ashbyhq.com`, `ashbyhq.com`) and DOM application containers (`[data-testid*="ashby"]`, `form[action*="ashbyhq.com"]`); fills standard and custom fields; unit tests pass 100%.
