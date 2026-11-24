@@ -4,6 +4,7 @@ import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { setProfile, getProfile, getFloatingBarPosition } from '@/core/storage/storage';
 import QuickFillBar from './QuickFillBar.svelte';
 import { detectFields } from '@/core/autofill/fieldDetector';
+import { quickFillController } from '@/core/quickFillController';
 
 vi.mock('@/core/autofill/fieldDetector', () => ({
   detectFields: vi.fn((root: Document) => ({
@@ -12,6 +13,12 @@ vi.mock('@/core/autofill/fieldDetector', () => ({
     phone: root.querySelector('input[name="phone"]') as HTMLInputElement,
     linkedin: root.querySelector('input[name="linkedin"]') as HTMLInputElement,
   })),
+}));
+
+vi.mock('@/core/quickFillController', () => ({
+  quickFillController: {
+    applyActiveProfile: vi.fn(),
+  },
 }));
 
 describe('QuickFillBar.svelte', () => {
@@ -175,6 +182,25 @@ describe('QuickFillBar.svelte', () => {
     const fillBtn = target.querySelector('.btn-primary.btn-sm');
     expect(fillBtn).not.toBeNull();
     expect(fillBtn?.textContent).toBe('Fill Form');
+
+    unmount(comp);
+  });
+
+  it('clicking fill button calls applyActiveProfile exactly once', async () => {
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    await setProfile({ name: 'John Doe', email: 'john@example.com' });
+
+    document.body.innerHTML = '<input name="fullName" value="John Doe" />';
+
+    const comp = mount(QuickFillBar, { target });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const fillBtn = target.querySelector('.btn-primary.btn-sm') as HTMLButtonElement;
+    fillBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(quickFillController.applyActiveProfile).toHaveBeenCalledTimes(1);
 
     unmount(comp);
   });
