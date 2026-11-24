@@ -530,3 +530,11 @@ Important form behaviors:
   - **Goal:** Implement the controller that reads the currently selected candidate profile from storage and populates the detected ATS form fields when invoked.
   - **Files:** `src/core/autofill/quickFillController.ts`, `src/core/autofill/quickFillController.test.ts`
   - **Criteria:** `quickFillController.applyActiveProfile(document)` retrieves the active profile from `src/core/storage/profileStore.ts`, uses the appropriate ATS adapter’s `getFieldMap` to locate form inputs, and sets each input’s `value` accordingly. Vitest test simulates a supported ATS page (e.g., Lever) with empty inputs, mocks an active profile, calls the method, and asserts that each input’s `value` matches the profile data. All tests pass `100%`.
+- [ ] **TASK-63: QuickFill Floating Bar UI – Trigger Autofill**
+  - **Goal:** Add a minimal in‑page floating bar with a “Fill” button that invokes `quickFillController.applyActiveProfile(document)` when clicked.
+  - **Files:** `src/lib/QuickFillBar.svelte`, `src/entrypoints/contentScript.ts`, `src/lib/QuickFillBar.test.ts`
+  - **Criteria:** Vitest renders the `QuickFillBar` component, simulates a click on the button, mocks `quickFillController.applyActiveProfile` and asserts it was called exactly once; the content script injects the bar into a supported ATS page DOM and the test verifies the bar appears as a child of `document.body`.
+- [ ] **TASK-64: ATS Adapter Registry & Detection Helper**
+  - **Goal:** Provide a central registry that selects the correct ATS adapter for the current page and exposes `getSupportedAdapter(document)`.
+  - **Files:** `src/core/ats/adapterRegistry.ts`, `src/core/ats/adapterRegistry.test.ts`
+  - **Criteria:** Unit test supplies mock `document` objects representing Lever, Greenhouse, Workday, and Ashby pages; `getSupportedAdapter` returns the matching adapter instance (or `null` if none); test asserts correct adapter type for each mock and that unsupported pages yield `null`.
