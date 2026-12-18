@@ -48,23 +48,17 @@ Current results on this machine:
 ## Architecture
 
 ```mermaid
-flowchart LR
-    Profile[Browser storage<br/>local profile + settings] --> Entry
-
-    subgraph Extension[Kandidat extension]
-        Entry[WXT entrypoints] --> Popup[Popup<br/>Fill Current Form]
-        Entry --> Floating[Floating content script<br/>QuickFillBar + shortcuts]
-        Entry --> Options[Options<br/>profiles, language, filters]
-        Entry --> LinkedIn[LinkedIn content script<br/>blacklist filter]
-        Popup --> ATS
-        Floating --> ATS
-        ATS[ATS adapters<br/>Greenhouse · Lever · Workday · Ashby] --> Detect[Field detector<br/>i18n + heuristics]
-        Detect --> Setter[Native value setter + events]
-    end
-
-    Options --> Profile
-    Floating --> Profile
-    LinkedIn --> Settings[Settings<br/>blacklist + preferences]
+graph LR
+    Storage[Browser storage profile and settings] --> Popup
+    Storage --> Floating
+    Storage --> Options
+    Popup[Popup fill button] --> ATS
+    Floating[Floating quick fill bar] --> ATS
+    ATS[ATS adapters Greenhouse Lever Workday Ashby] --> Detector[Field detector]
+    Detector --> Setter[Native value setter and events]
+    Options[Options profiles and filters] --> Settings[Settings blacklist and preferences]
+    Floating --> Settings
+    LinkedIn[LinkedIn blacklist filter] --> Settings
 ```
 
 ### Project structure
